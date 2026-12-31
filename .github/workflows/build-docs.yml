@@ -102,6 +102,7 @@ jobs:
       docs_branch: ${{ steps.decide.outputs.docs_branch }}
       latest:      ${{ steps.decide.outputs.latest }}
       eol:         ${{ steps.decide.outputs.eol }}
+      prefix:      ${{ steps.decide.outputs.prefix }}
 
     steps:
       - name: Check out publishing policy from the default branch
