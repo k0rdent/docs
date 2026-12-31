@@ -11,10 +11,10 @@
   },
   {
     "version": "v1.13.0",
-    "title": "v1.13.0 (latest)",
+    "title": "v1.13.0",
     "aliases": [
-      "latest",
-      "stable"
+      "stable",
+      "latest"
     ]
   }
 ]
