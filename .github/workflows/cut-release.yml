@@ -1,0 +1,190 @@
+name: cut-release.yml - Cut a new release branch and publish it
+
+# ---------------------------------------------------------------------------
+# THE STANDARD MIRANTIS DOCS CI. THE SAME FILE IN EVERY MIRANTIS DOCS REPO.
+# Master copy: docs-fleet/ci/workflows/cut-release.yml (see ci/README.md). Do not edit a
+# repo's copy: change the master, then copy it to every repo. Everything that
+# differs between sites is a setting in .github/docs-ci.yml.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Manual release cut: turn the current default branch into a new release
+# version and publish it.
+#
+# This is deliberately a button rather than an automatic reaction to anything.
+# Cutting a release is a decision, and it is the one operation that changes
+# what "latest" means.
+#
+# Why it must finish the job itself: pushes made with GITHUB_TOKEN do not
+# create workflow runs ("with the exception of workflow_dispatch and
+# repository_dispatch, other GITHUB_TOKEN-triggered events do not create
+# workflow runs at all"). So creating the release branch here will NOT set
+# caller.yml going. The publish job below therefore calls build-docs.yml
+# directly, reusing exactly the same path an ordinary push takes — no
+# duplicated publishing logic.
+#
+# Demotion of the outgoing latest is NOT handled here. build-docs.yml does it
+# on every latest deploy, so a promotion self-heals however it was triggered.
+# ---------------------------------------------------------------------------
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'New version, such as 1.5.0 or preview. It becomes the branch release-v<version>, so do not type release-v yourself.'
+        required: true
+        type: string
+      promote:
+        description: 'Make this the new latest/stable'
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+
+  cut:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      branch: ${{ steps.cut.outputs.branch }}
+
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Validate the requested version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+
+          # The version becomes the branch release-v<version> and the URL
+          # folder /<version>/. Whatever is typed is used as given; the
+          # name's shape is not judged. (What actually gets published is
+          # decided by exact match against the publish list in docs-ci.yml,
+          # not by what a name looks like.) Git itself refuses names that
+          # are not valid branch names. Only two things stop the run here:
+          #   - next, latest or stable: already folders on the site;
+          #   - a branch that already exists: cutting it again would
+          #     overwrite a published version.
+          BRANCH="release-v$VERSION"
+          case "$VERSION" in
+            next|latest|stable)
+              echo "::error::release-v$VERSION would collide with the /$VERSION/ folder on the site"
+              exit 1 ;;
+          esac
+
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "::error::$BRANCH already exists. Cutting it again would rewrite published history."
+            exit 1
+          fi
+          if VERSION_BRANCH="$BRANCH" yq -e \
+               '.publish[] | select(. == strenv(VERSION_BRANCH))' \
+               .github/docs-ci.yml >/dev/null 2>&1; then
+            echo "::error::$BRANCH is already listed in docs-ci.yml"
+            exit 1
+          fi
+          echo "Will cut $BRANCH"
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Gate — the default branch must build clean
+        run: |
+          set -euo pipefail
+          # Never cut a release from a tree that does not build. This is the
+          # one moment where the cost of catching it is lowest.
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          mkdocs build --strict
+          rm -rf site
+
+      - name: Cut the branch and update the policy file
+        id: cut
+        env:
+          VERSION: ${{ inputs.version }}
+          PROMOTE: ${{ inputs.promote }}
+        run: |
+          set -euo pipefail
+          BRANCH="release-v$VERSION"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # --- the release branch -----------------------------------------
+          # A release branch carries the docs and nothing else that runs. Only
+          # caller.yml stays, because for push events GitHub runs the workflow
+          # from the branch pushed to. docs-ci.yml is removed because only the
+          # copy on the default branch is authoritative, and a stale duplicate
+          # here would invite someone to edit the wrong one.
+          git checkout -q -b "$BRANCH"
+          find .github/workflows -type f ! -name caller.yml -delete
+          rm -f .github/docs-ci.yml
+          git add -A
+          git commit -q -m "Cut $BRANCH from ${GITHUB_REF_NAME}
+
+          Keeps caller.yml only; all publishing logic lives in build-docs.yml
+          on the default branch."
+
+          # --- the policy file, on the default branch ---------------------
+          git checkout -q "$GITHUB_REF_NAME"
+          # Handle both `publish:` (block list) and `publish: []` (the
+          # flow-style empty the file ships with). Matching only the former
+          # meant the very first cut inserted nothing at all, silently leaving
+          # the new branch unpublished while `latest` already pointed at it.
+          awk -v b="  - $BRANCH" '
+            /^publish:[[:space:]]*\[\][[:space:]]*$/ && !d { print "publish:"; print b; d=1; next }
+            { print }
+            /^publish:[[:space:]]*$/ && !d { print b; d=1 }
+          ' .github/docs-ci.yml > .ci.tmp && mv .ci.tmp .github/docs-ci.yml
+          # Never push a policy file that does not actually list the branch.
+          if ! grep -q -- "- $BRANCH" .github/docs-ci.yml; then
+            echo "::error::Could not add $BRANCH to publish: in docs-ci.yml"
+            exit 1
+          fi
+          if [ "$PROMOTE" = "true" ]; then
+            # Match `latest:` with or without a value. The file ships with a
+            # bare `latest:`, and a pattern requiring a space after the colon
+            # silently promoted nothing on the first cut (0.36.0).
+            sed -i -E "s|^latest:([[:space:]].*)?$|latest: $BRANCH|" .github/docs-ci.yml
+            # Never push a promotion that did not happen.
+            if ! grep -qx "latest: $BRANCH" .github/docs-ci.yml; then
+              echo "::error::Could not set latest: $BRANCH in docs-ci.yml"
+              exit 1
+            fi
+            MSG="Publish $VERSION and make it latest"
+          else
+            MSG="Publish $VERSION (not promoted to latest)"
+          fi
+          git add .github/docs-ci.yml
+          git commit -q -m "$MSG"
+
+          # --- push, default branch FIRST ---------------------------------
+          # build-docs.yml reads docs-ci.yml from the default branch, so the
+          # policy must be in place before anything builds the new branch.
+          git push origin "$GITHUB_REF_NAME"
+          git push origin "$BRANCH"
+
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "Cut $BRANCH and updated docs-ci.yml."
+
+  # Reuse the ordinary publish path rather than reimplementing it. `./` works
+  # here because this workflow lives on the default branch alongside
+  # build-docs.yml — unlike caller.yml, which sits on release branches where
+  # that file does not exist and must therefore spell out owner/repo/ref.
+  publish:
+    needs: cut
+    uses: ./.github/workflows/build-docs.yml
+    with:
+      branch: ${{ needs.cut.outputs.branch }}
+    secrets: inherit
+    permissions:
+      contents: write
+      pages: write
+      id-token: write

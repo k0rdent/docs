@@ -1,0 +1,120 @@
+name: rebuild-site.yml - Rebuild every published docs version
+
+# ---------------------------------------------------------------------------
+# THE STANDARD MIRANTIS DOCS CI. THE SAME FILE IN EVERY MIRANTIS DOCS REPO.
+# Master copy: docs-fleet/ci/workflows/rebuild-site.yml (see ci/README.md). Do not edit a
+# repo's copy: change the master, then copy it to every repo. Everything that
+# differs between sites is a setting in .github/docs-ci.yml.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Destructive, manual, and deliberately hard to fire by accident: wipe the
+# docs branch and rebuild every version listed in docs-ci.yml from scratch.
+#
+# This is NOT how ordinary publishing works. Rebuilding all versions on every
+# push would be wasteful and, worse, would couple failure domains — the oldest
+# branches pin a years-old toolchain, and the day one of their dependencies
+# rots, a one-word fix to the current release would stop being publishable.
+# Ordinary pushes rebuild only the branch that changed.
+#
+# As a button, though, a full rebuild is the right tool for:
+#   - recovering from a corrupted or partially-written docs branch
+#   - clearing accumulated cruft that no version owns any more
+#   - adopting a change to the SEO/canonical pass across every version at once
+#
+# The site is blank from the moment the branch is wiped until the rebuild
+# finishes — roughly a minute or two per version, serialized. That is accepted:
+# by the time anyone presses this button, the site is already broken.
+#
+# On sites copied to a web server (a `deploy:` target in docs-ci.yml), the
+# server follows gh-pages after every version's build, so readers see the
+# versions disappear and come back one by one too. Same trade-off, same
+# reason: press it only when the site needs it.
+#
+# The branch is emptied, never deleted. Deleting the branch GitHub Pages
+# publishes from switches Pages off, and turning it back on needs admin rights
+# that GITHUB_TOKEN cannot have. Force-pushing an empty, parentless commit is
+# the same full wipe — no history or files survive — but the branch never
+# stops existing, so the Pages configuration is untouched.
+# ---------------------------------------------------------------------------
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type DELETE to confirm wiping the published static site branch (docs_branch in docs-ci.yml, normally gh-pages)'
+        required: true
+        type: string
+
+jobs:
+
+  wipe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v6
+
+      - name: Require explicit confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          if [ "$CONFIRM" != "DELETE" ]; then
+            echo "::error::Refusing to run: type DELETE to confirm. (got: '$CONFIRM')"
+            exit 1
+          fi
+
+      - name: Plan the rebuild
+        id: plan
+        run: |
+          set -euo pipefail
+          # Same source of truth as everything else. Order follows docs-ci.yml,
+          # though the concurrency group in build-docs.yml serializes the
+          # actual deploys regardless.
+          MATRIX=$(yq -o=json -I=0 '[.next] + .publish' .github/docs-ci.yml)
+          echo "Rebuilding: $MATRIX"
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+
+      - name: Wipe the docs branch
+        run: |
+          set -euo pipefail
+          DOCS_BRANCH=$(yq -r '.docs_branch' .github/docs-ci.yml)
+
+          # Record where it was, so the old state can be recovered from the
+          # reflog/objects if this turns out to have been a mistake.
+          SHA=$(git ls-remote origin "refs/heads/$DOCS_BRANCH" | cut -f1)
+          if [ -n "$SHA" ]; then
+            echo "::notice::Wiping $DOCS_BRANCH at $SHA — recoverable from this SHA until GitHub garbage-collects it."
+          fi
+
+          # Empty and parentless: nothing of the old branch survives, but the
+          # branch itself (and Pages' setting that points at it) does.
+          EMPTY=$(git -c user.name="github-actions[bot]" \
+                      -c user.email="github-actions[bot]@users.noreply.github.com" \
+                      commit-tree "$(git mktree </dev/null)" \
+                      -m "Wipe $DOCS_BRANCH for a full rebuild")
+          git push --force origin "$EMPTY:refs/heads/$DOCS_BRANCH"
+
+  # One call to the ordinary publish path per version. The docs-publish
+  # concurrency group inside build-docs.yml serializes these automatically, so
+  # no max-parallel is needed here. fail-fast is off: one branch whose pinned
+  # toolchain has rotted must not prevent the rest of the site existing.
+  rebuild:
+    needs: wipe
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: ${{ fromJSON(needs.wipe.outputs.matrix) }}
+    uses: ./.github/workflows/build-docs.yml
+    with:
+      branch: ${{ matrix.branch }}
+    secrets: inherit
+    permissions:
+      contents: write
+      pages: write
+      id-token: write

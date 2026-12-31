@@ -1,0 +1,105 @@
+# .github/docs-ci.yml: how THIS docs site is published. The only per-site file the docs CI reads.
+#
+# STANDARD TEMPLATE. Master: docs-fleet/ci/docs-ci.yml (see ci/README.md). Each docs repo keeps its
+# own filled-in copy at .github/docs-ci.yml. The workflows in .github/workflows/ are identical in every
+# repo (except caller.yml's one `uses:` line); everything that makes this site different is here.
+#
+# One principle: everything about how this site is published is decided here, and the CI does no
+# inferring of its own. If the published site is wrong, this file is wrong.
+#
+# Only the copy on the default branch (main) counts. The release button removes this file from the
+# release branches it cuts, so there is never a second copy to edit by mistake.
+#
+# Say why. A comment beside any non-obvious entry ("withdrawn 2026-11-23 because ...") outlives the
+# person who knew the reason.
+
+# ---------------------------------------------------------------------------------------------------
+# WHERE THE SITE LIVES
+#
+# site_root: the site's address, WITHOUT any version folder, ending in /. mike adds the version
+#   itself, so a value ending in /latest/ would produce canonical URLs like /latest/1.4.1/ that don't
+#   exist (the CI refuses one). It becomes site_url for every build, canonical URLs, robots.txt and
+#   the sitemap. Empty only for a brand-new site that has no address yet (it publishes, with a warning).
+# docs_branch: the branch the built site is stored in. Always gh-pages.
+# ---------------------------------------------------------------------------------------------------
+site_root: https://docs.k0rdent.io/
+docs_branch: gh-pages
+
+# ---------------------------------------------------------------------------------------------------
+# THE WEB SERVER (sites on docs.mirantis.com)
+#
+# After every publish, the CI copies the whole of gh-pages to this folder on the server over SSH, so
+# the server matches gh-pages exactly: new versions appear, removed ones go. The SSH key is the
+# DOCS_SSH_KEY repository secret (the private key, base64-encoded, as every site stores it today).
+#
+# root is EMPTIED of anything gh-pages doesn't have, so it must be this site's own folder: absolute,
+# ending in /, never / itself (the CI refuses anything else). https://docs.mirantis.com/<dir>/ is
+# served from /var/www/<dir>/.
+#
+# Sites served by GitHub Pages straight from gh-pages (k0rdent AI staging; k0rdent OSS) leave the
+# whole `deploy:` block out, or all three values empty: then nothing is copied.
+# ---------------------------------------------------------------------------------------------------
+# k0rdent OSS is served by GitHub Pages straight from gh-pages (custom domain docs.k0rdent.io, set
+# by the CNAME file on gh-pages), so there is no server to copy to.
+deploy:
+  host:
+  user:
+  root:
+# ---------------------------------------------------------------------------------------------------
+# THE TWO DESIGNATIONS
+#
+# next: the branch built to /next/. Hidden from the version menu, never indexed, behind a login on
+#   docs.mirantis.com. Always main.
+next: main
+
+# latest: the release branch that is current. It is built to /<version>/ and also gets:
+#   - the /latest/ and /stable/ addresses (copies), and the site root redirects to /latest/
+#   - the title "<version> (latest)" in the version menu
+#   - the only copy search engines may index (every other version is marked noindex)
+# It must also be listed in `publish:`. The release button sets it. Changing it by hand IS the whole
+# promotion: the addresses move, both titles correct themselves, the root redirect follows. Empty
+# until the first release; until then the site root redirects to /next/.
+latest: release-v1.13.0
+
+# ---------------------------------------------------------------------------------------------------
+# WHAT IS PUBLISHED
+#
+# publish: every release branch on the site, each built to /<version>/ (release-v1.3.2 -> /1.3.2/,
+#   release-vpreview -> /preview/). A branch is published IF AND ONLY IF it is listed here. To
+#   unpublish a version, delete or comment out its line: the next run removes it from gh-pages and
+#   from the server, and the branch itself is untouched, so restoring it is one line. The release
+#   button adds new branches here (and keeps the older ones).
+# ---------------------------------------------------------------------------------------------------
+publish:
+  - release-v1.13.0
+  - release-v1.12.0
+  - release-v1.11.0
+  - release-v1.10.0
+  - release-v1.9.0
+  - release-v1.8.0
+  - release-v1.7.0
+  - release-v1.6.0
+  - release-v1.5.0
+  - release-v1.4.0
+  - release-v1.3.1
+  - release-v1.3.0
+  - release-v1.2.0
+  - release-v1.1.1
+  - release-v1.0.0
+  # unpublished-release-v0.1.0 to v0.3.0 were never published.
+
+# ---------------------------------------------------------------------------------------------------
+# OPTIONAL
+#
+# eol: release branches past end of life. Each stays published, titled "<version> (EOL)" and listed
+#   last in the version menu. Adding or removing a branch here takes effect on the next run of any
+#   branch; nothing needs rebuilding. A branch can't be both `latest` and EOL. (Generalises MSR's
+#   hand-made "4.0 (EOL)", 2026-07, for every site; John, 2026-12-19.)
+# eol:
+#   - release-v4.0
+
+# version_prefix: text put in front of every version folder's name. Default: none, so release-v1.3.2
+#   is published at /1.3.2/. Only k0rdent OSS sets it ("v": /v1.3.2/), because its 16 versions were
+#   published with a "v" long before this CI, and their public links must keep working (John,
+#   2026-12-31). Don't set it on a new site; changing it on an existing one moves every version.
+version_prefix: v   # the published folders are /v1.13.0/ etc. (John, 2026-12-31)

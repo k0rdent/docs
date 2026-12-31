@@ -70,6 +70,30 @@ For full documentation visit [mkdocs.org](https://www.mkdocs.org).
 
 
 
+## How the site is published
+
+The docs are published at <https://docs.k0rdent.io/> by GitHub Pages, from the `gh-pages` branch, by
+the standard docs CI (the same workflows as the Mirantis docs sites). Everything specific to this
+site is in `.github/docs-ci.yml`:
+
+* `next: main`: `main` builds the unreleased docs, published as the hidden version `next`.
+* `latest:` names the latest release branch (today `release-v1.13.0`). It is also published as
+  `latest` and `stable`, the site root redirects to it, and it is the only version search engines
+  index.
+* `publish:` lists every release branch that is published. A branch not listed is not built, and a
+  version removed from the list is removed from the site on the next run.
+* `version_prefix: v` keeps this site's version folders as `/v1.13.0/` and so on.
+
+What happens:
+
+* Every pull request runs a strict build (`.github/workflows/caller.yml`, which hands off to
+  `.github/workflows/build-docs.yml` on `main`). A failure is the red X on the PR.
+* A push to `main` or a listed release branch builds that branch with
+  [mike](https://github.com/jimporter/mike) onto `gh-pages`; GitHub Pages serves it a minute or so
+  later.
+* To cut a release, run the **cut-release** workflow (Actions tab): it creates the release branch
+  from `main` and updates `latest` and `publish` in `.github/docs-ci.yml`.
+
 # Documentation Standards
 
 By default, we follow the [Kubernetes documentation style guide](https://kubernetes.io/docs/contribute/style/style-guide/). 
