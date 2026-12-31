@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /next/
+Sitemap: https://docs.k0rdent.io/sitemap.xml
