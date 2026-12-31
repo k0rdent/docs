@@ -1,13 +1,16 @@
-site_name: Documentation
+site_name: k0rdent Documentation
 site_description: Documentation for k0rdent.
 site_author: Mirantis, Inc.
 # Required for sitemap.xml to be generated with absolute page URLs. Material's
 # version selector fetches the target version's sitemap.xml to find the
 # equivalent page; without it the sitemap is empty and switching versions always
-# lands on the home page. mike rewrites this per version (site_url + version).
+# lands on the home page. In CI this value is replaced by site_root from
+# .github/docs-ci.yml, and mike appends the version folder.
 site_url: https://docs.k0rdent.io/
 
 docs_dir: docs/
+# The repository link in the header and the "Edit this page" button. k0rdent is open source: readers
+# fork the docs and send PRs. The only Mirantis docs site that sets these (fleet standard, 2026-12-24).
 repo_name: k0rdent/kcm
 repo_url: https://github.com/k0rdent/kcm
 edit_uri: https://github.com/k0rdent/docs/edit/release-v1.13.0/docs/
@@ -17,62 +20,69 @@ copyright:
 
 theme:
   name: "material"
-  highlightjs: true
   language: "en"
   custom_dir: docs/custom_theme
 
-  favicon: img/k0rdent-logo-mark-inverted.svg
-  logo: img/k0rdent-logo-horizontal-inverted.svg
+  favicon: img/k0rdent-logo-mark-inverted.svg   # k0rdent's own mark (agreed exception)
+  # The product logo, shown in the phone menu. Same line on every Mirantis docs site; the file
+  # is the per-site part: here the k0rdent mark.
+  logo: img/product-logo.svg
 
+  font:
+    text: Overpass   # as on every Mirantis docs site; the header text is set in it
+    code: Roboto Mono   # as on every Mirantis docs site
+
+  # Night mode only, as on every Mirantis docs site: Material's slate scheme with indigo,
+  # and the product accent from extra.accent (stylesheets/mirantis-docs.css). A single
+  # mapping, not a list, so Material renders no light/dark toggle.
   palette:
-    - scheme: default
-      toggle:
-        icon: material/toggle-switch
-        name: Switch to light mode
-    - scheme: slate
-      toggle:
-        icon: material/toggle-switch-off-outline
-        name: Switch to dark mode
+    scheme: slate
+    primary: indigo
+    accent: custom
+  # The standard feature set, plus content.action.edit ("Edit this page"), which only k0rdent
+  # OSS has: its repo is public. Breadcrumbs and Previous/Next come from custom_theme/main.html.
   features:
-    - toc.autohide
     - search.suggest
     - search.highlight
     - content.code.copy
-    - navigation.tracking   # Anchor tracking
-    - toc.follow            # Sidebar is automatically scrolled so that the active anchor is always visible
-    - search.suggest        # Search suggestions
-    - search.highlight      # Search highlights all occurrences after following the link
+    - content.tabs.link
     - content.action.edit
-    - content.action.view
-    - navigation.path       # Not working, for sponsors only
+    - navigation.instant          # page changes without a full reload
+    - navigation.instant.progress
+    - navigation.tracking         # the address follows the heading you are reading
+    - navigation.top              # "Back to top" button
     - navigation.indexes
-    # - navigation.tabs
-    # - navigation.tabs.sticky
+    - toc.follow
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/mirantis-docs.css   # the standard Mirantis docs look
+  - stylesheets/header.css          # the standard Mirantis docs header
 
 extra_javascript:
-  - javascripts/feedback.js
+  - javascripts/header.js       # the standard Mirantis docs header
+  # Plausible analytics, docs.k0rdent.io site.
   - javascripts/plausible.js
+  # Renders the API reference page. Site-wide on purpose: a per-page script
+  # block does not survive navigation.instant. It loads the renderer only on the
+  # page that has the mount element, so every other page pays nothing. See the file.
+  - javascripts/api-reference.js
+
+hooks:
+  # Keeps pages hidden by exclude_docs out of llms.txt (fleet standard). See the file.
+  - hooks/llmstxt_skip_hidden.py
 
 plugins:
+  # llms.txt: a plain-text index of every page, for AI tools, plus llms-full.txt (every page in
+  # one file) and a Markdown copy of each page beside its HTML. The CI points /latest/'s copies at
+  # /latest/ and puts llms.txt at the site root. One catch-all section on purpose: a second copy
+  # of the nav here would drift. Standard on every Mirantis docs site (docs-fleet/theme/README.md).
+  - llmstxt:
+      full_output: llms-full.txt
+      sections:
+        Documentation:
+          - "*.md"
   - search
-  - ezglossary:
-      section_config:
-        - name: demo
-          inline_refs: short
-  - macros:
-      j2_variable_start_string: "{{{"
-      j2_variable_end_string: "}}}"
-  - exclude:
-      glob:
-        - "*.etag"
-        - Dockerfile.serve-dev
-        - Makefile*
-        - requirements_pip.txt
-        - requirements.txt
-  - include-markdown
+  # Sends readers of a moved or renamed page to its new address, as on every Mirantis docs site.
   - redirects:
       redirect_maps:
         why-k0rdent.md: concepts/why-k0rdent.md
@@ -121,7 +131,22 @@ plugins:
         admin/upgrade/upgrade-to-1-1-0.md: admin/upgrade/upgrade-to-1-1-1.md
         admin/access/credentials/credentials-propogation.md: admin/access/credentials/credentials-propagation.md
         credentials-propogation.md: admin/access/credentials/credentials-propagation.md
-
+  # k0rdent's own plugins, which its pages rely on:
+  - ezglossary:
+      section_config:
+        - name: demo
+          inline_refs: short
+  - macros:
+      j2_variable_start_string: "{{{"
+      j2_variable_end_string: "}}}"
+  - exclude:
+      glob:
+        - "*.etag"
+        - Dockerfile.serve-dev
+        - Makefile*
+        - requirements_pip.txt
+        - requirements.txt
+  - include-markdown
 
 nav:
   - Welcome to the docs: index.md
@@ -330,59 +355,67 @@ nav:
 
 markdown_extensions:
   - callouts
+  - admonition   # callouts (markdown-callouts) emits admonition markup and needs this registered
+  - md_in_html
   - tables
+  - footnotes
+  - attr_list
+  - abbr
+  - def_list
   - pymdownx.details
   - pymdownx.highlight: {}
-  - pymdownx.superfences: {}
-  - pymdownx.inlinehilite: {}
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.caret
+  - pymdownx.betterem
+  - pymdownx.smartsymbols:
+      # Plain "95th", not a superscript "th": technical docs read better without it, and the
+      # MKE, MSR and k0rdent AI sites never had it.
+      ordinal_numbers: false
+      # Plain "2/3", not "⅔": in technical text a slash between numbers is usually "2 of 3"
+      # (found on MKE, "scenario 2/3", 2026-12-30).
+      fractions: false
+  - pymdownx.magiclink
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
   - toc:
+      title: On This Page   # the right-hand menu's title, as on every Mirantis docs site
       permalink: "#"
       toc_depth: 3
-  - def_list
 
 extra:
-  docs_repo_name: k0rdent/docs
-  repo_url: https://github.com/k0rdent/kcm
+  # The header text (custom_theme/partials/header.html): "k0rdent Documentation", no Mirantis
+  # wordmark, and the repository link (agreed exceptions for k0rdent OSS).
+  header:
+    product: k0rdent
+    wordmark: false
+    repo_link: true
+  # The product accent colour (stylesheets/mirantis-docs.css): the blue of the k0rdent logo.
+  accent: "#1DA7FD"
+  accent_text: "#000"
+  # The header's repository link fetches the repo's stars and latest release from GitHub.
+  csp_connect: ["https://api.github.com"]
+  # The API reference page (custom_theme/api-reference.html, javascripts/api-reference.js).
+  api_reference:
+    spec: openapi/k0rdent-api-1.6.0.json
+    download: json
   generator: false
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/k0rdent/kcm
-      name: k0rdent on GitHub
-    - icon: fontawesome/brands/x-twitter
-      link: https://x.com/k0rdent
-      name: k0rdent on X
-    - icon: fontawesome/brands/bluesky
-      link: https://bsky.app/profile/k0rdent.bsky.social
-      name: k0rdent on BlueSky
-    - icon: fontawesome/brands/youtube
-      link: https://www.youtube.com/channel/UChXQ6kbvjnAtdZAQpl7Fo4A
-      name: k0rdent on YouTube
-    - icon: fontawesome/brands/linkedin
-      link: https://www.linkedin.com/company/k0rdent/
-      name: k0rdent on LinkedIn
   version:
     provider: mike
     default: stable
-  analytics:
-    feedback:
-      title: Was this page helpful?
-      ratings:
-        - icon: material/heart
-          name: This page was helpful
-          data: 1
-          note: >-
-            Thanks for your feedback!
-        - icon: material/heart-broken
-          name: This page could be improved
-          data: 0
-          note: >-
-            Thanks for your feedback! Help us improve this page by
-            using our <a href="https://github.com/k0rdent/docs/issues/new" target="_blank" rel="noopener">feedback form</a>.
   docsVersionInfo:
     k0rdentName: k0rdent
     k0rdentVersion: 1-13-0
