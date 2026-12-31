@@ -1,0 +1,49 @@
+{% extends "main.html" %}
+
+{#
+  THE STANDARD API REFERENCE PAGE TEMPLATE. THE SAME FILE IN EVERY MIRANTIS DOCS REPO
+  THAT HAS A SCALAR API PAGE. Master: docs-fleet/theme/custom_theme/api-reference.html.
+  Per-site settings, in mkdocs.yml:
+
+    extra:
+      api_reference:
+        spec: openapi/openapi.yaml   # the specification, relative to docs/ (this is the default)
+        download: none               # the spec's Download button: none (default), yaml or json
+        show_internal: false         # show operations flagged x-internal (default false)
+
+  The API reference page. Selected per page with `template: api-reference.html`
+  in that page's front matter.
+
+  WIDTH. Material's content column is capped for prose line length. Scalar is a
+  two-column reference with its own operation list, and inside that column it
+  is unreadable. The content block is replaced wholesale and the theme's own
+  sidebars and table of contents are hidden for this page.
+
+  ⚠ THE RENDERING CODE IS NOT HERE, AND MUST NOT BE MOVED BACK.
+
+  It lived in a {% block scripts %} in this file until 2026-12-05, and the
+  reference appeared on a direct load or a refresh and never when a reader
+  arrived by a link. navigation.instant swaps the content region and does not
+  bring across a page's scripts block, so on arrival by link neither the
+  renderer nor the code calling it was on the page at all. Measured in a
+  browser: the mount div was present, the renderer's script tag was absent.
+
+  It now lives in docs/javascripts/api-reference.js, loaded site-wide through
+  extra_javascript, which survives instant navigation. The 3.7 MB renderer is
+  still fetched on this page alone, injected on demand when that script finds
+  the mount element below.
+
+  This template therefore carries only the mount element and the two URLs the
+  script needs, which are written here because `| url` must be resolved
+  relative to this page by the template engine.
+#}
+
+{% block content %}
+  {% set api = config.extra.api_reference or {} %}
+  <div class="k0-api-reference"
+       id="k0-api-reference"
+       data-spec="{{ (api.spec or 'openapi/openapi.yaml') | url }}"
+       data-download="{{ api.download or 'none' }}"
+       data-show-internal="{{ 'true' if api.show_internal else 'false' }}"
+       data-bundle="{{ 'javascripts/vendor/scalar-api-reference-1.63.0.js' | url }}"></div>
+{% endblock %}

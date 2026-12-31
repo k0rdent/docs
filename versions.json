@@ -4,7 +4,10 @@
     "title": "next",
     "aliases": [
       "head"
-    ]
+    ],
+    "properties": {
+      "hidden": true
+    }
   },
   {
     "version": "v1.13.0",

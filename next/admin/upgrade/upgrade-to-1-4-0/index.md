@@ -1,0 +1,3 @@
+# Upgrade to v1.4.0
+
+This version doesn't require any special actions. Follow the main upgrade instructions [here](https://docs.k0rdent.io/next/admin/upgrade/index.md).
