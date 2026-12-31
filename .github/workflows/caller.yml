@@ -1,49 +1,77 @@
-name: Deploy Docs Enqueuer
+name: caller.yml - Hand a docs push or PR to build-docs.yml
+
+# ---------------------------------------------------------------------------
+# THE STANDARD MIRANTIS DOCS CI. THE SAME FILE IN EVERY MIRANTIS DOCS REPO,
+# EXCEPT ONE LINE: the `uses:` line below names this repository.
+# Master copy: docs-fleet/ci/workflows/caller.yml (see ci/README.md). Do not edit a
+# repo's copy: change the master, then copy it to every repo. Everything that
+# differs between sites is a setting in .github/docs-ci.yml.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# THIS FILE IS FROZEN. Keep it trivial.
+#
+# A copy lives on every branch that publishes docs — the default branch and
+# every release-v* branch. For `push` events GitHub runs the copy belonging to
+# the branch that was pushed to, and for `pull_request` events the copy on the
+# branch the PR targets, which is why this cannot live on the default branch
+# alone. Changing it therefore means editing every branch, so it must
+# contain nothing that is likely to change. All real logic lives in
+# build-docs.yml on the default branch, which can be edited in one place.
+#
+# Three things are here only because they CANNOT be moved into the shared
+# workflow:
+#
+#   1. `uses:` accepts no contexts or expressions, so owner/repo/ref must be a
+#      literal. The relative forms (./ and $/) resolve to the caller's own
+#      commit, where build-docs.yml does not exist.
+#
+#   2. `permissions:` is a ceiling — a called workflow may only reduce what the
+#      caller grants, never raise it. Widening later would cost an edit to
+#      every branch, so this grants the superset of what build-docs.yml might
+#      plausibly need, and build-docs.yml narrows it per job.
+#
+#   3. The `on:` filter. It is intentionally static (a name pattern, not the
+#      publish list) so it never needs updating. Which branches are actually
+#      published is decided by .github/docs-ci.yml on the default branch;
+#      build-docs.yml exits cleanly for anything not listed there.
+#
+# There is deliberately NO `concurrency:` block here. Serialization is declared
+# in build-docs.yml. Using the same concurrency group in both the caller and
+# the called workflow makes a running job cancel itself.
+# ---------------------------------------------------------------------------
 
 on:
-  workflow_dispatch: # Nick added so I can test
   push:
     branches:
-      - '**'  # Trigger on push to any branch (universal file)
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+      - main
+      - 'release-v*'
+  # PRs *into* these branches get a strict build and a pass/fail check;
+  # nothing is published. build-docs.yml tells the two apart by event name.
+  # (For a PR, the branch input below is the merge ref, e.g. 123/merge; it is
+  # not on the publish list, and the PR check does not use it.)
+  pull_request:
+    branches:
+      - main
+      - 'release-v*'
+  workflow_dispatch:   # manual rebuild of whichever branch is selected
 
 jobs:
-  enqueue:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Check if this is a valid release branch
-        id: check
-        run: |
-          BRANCH=${GITHUB_REF#refs/heads/}
-          if ! [[ "$BRANCH" =~ ^(main|release-v[0-9]+(\.[0-9]+)*)$ ]]; then
-            echo "Branch $BRANCH is not a valid release branch. Exiting."
-            exit 0
-          fi
-          echo "Branch $BRANCH is valid, proceeding with enqueue."
-          echo "BRANCH_NAME=$BRANCH" >> "$GITHUB_OUTPUT"
-        
-      - name: Configure git identity
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Checkout the workflow-queue branch
-        uses: actions/checkout@v6
-        with:
-          ref: workflow-queue
-          fetch-depth: 0
-
-      - name: Add the branch name to the queue
-        run: |
-          BRANCH=${{ steps.check.outputs.BRANCH_NAME }}
-          touch queue.txt
-          echo "$BRANCH" >> queue.txt
-          git add queue.txt
-          git commit -m "Enqueue $BRANCH" || echo "No changes to commit."
-          git push origin workflow-queue
-          
+  docs:
+    # ⚠ THE ONE PER-REPO LINE IN THE STANDARD CI. Replace OWNER/REPO with this
+    # repository (e.g. Mirantis/gateway-on-demand-docs). It must be spelled out
+    # because of point 1 above. Keep `@main` (the default branch).
+    uses: k0rdent/docs/.github/workflows/build-docs.yml@main
+    with:
+      branch: ${{ github.ref_name }}
+    secrets: inherit
+    permissions:
+      contents: write        # commit and push to gh-pages
+      pages: write           # GitHub Pages deployment
+      id-token: write        # OIDC for the Pages deploy
+      issues: write          # unused today (was the old docs-warnings issue); harmless, and
+                             # widening later would mean editing every release branch
+      pull-requests: write   # read PR context; comment on PRs if we add that
+      deployments: write     # Pages deployments / environments
+      actions: read          # read workflow + artifact metadata
+      checks: write          # publish check runs, if we add them
