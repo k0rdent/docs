@@ -1,0 +1,126 @@
+{#-
+  The standard Mirantis docs page template. THE SAME FILE IN EVERY MIRANTIS DOCS REPO.
+  Master copy: docs-fleet/theme/custom_theme/main.html (see theme/README.md). Do not edit
+  a repo's copy; anything that differs per site is a setting in mkdocs.yml:
+
+    extra:
+      accent: "#a78bfa"          # the product accent colour (required)
+      accent_text: "#000"        # text on the accent, e.g. the hovered feedback tab (default #000)
+      jira_feedback: 23810080    # Jira issue collector for the "Report doc issue" tab (optional)
+      csp_connect: []            # extra hosts this site's scripts may send data to (optional)
+
+  There is deliberately NO robots meta tag here: indexing is decided per version by the
+  docs CI (noindex on /next and plain version folders, /latest indexable). A tag baked in
+  here at build time would defeat that.
+-#}
+{% extends "base.html" %}
+
+{# Breadcrumbs above the page title. Replaces navigation.path, which is not available in
+   Material 9.5. A section links to its index page, the same way the left nav does with
+   navigation.indexes, so a section overview page must be named index.md. #}
+{% block content %}
+  {% if page and not page.is_homepage %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ nav.homepage.url | url }}">Home</a></li>
+        {% for section in page.ancestors | reverse %}
+          {% set index = section.children | selectattr("is_index") | first %}
+          {% if index != page %}
+            <li>
+              {% if index %}
+                <a href="{{ index.url | url }}">{{ section.title }}</a>
+              {% else %}
+                {{ section.title }}
+              {% endif %}
+            </li>
+          {% endif %}
+        {% endfor %}
+        <li aria-current="page">{{ page.title }}</li>
+      </ol>
+    </nav>
+  {% endif %}
+
+  {{ super() }}
+
+  {# Previous and Next links at the end of the article, in nav order. Replaces
+     navigation.footer, which puts them in the site footer. Hidden on a page with front
+     matter "hide: [footer]", the same switch the theme uses. #}
+  {% set hidden = page and page.meta and page.meta.hide and "footer" in page.meta.hide %}
+  {% if page and not hidden and (page.previous_page or page.next_page) %}
+    <nav class="related-pages" aria-label="Previous and next pages">
+      {% if page.previous_page %}
+        <a class="prev-page" href="{{ page.previous_page.url | url }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span class="page-info">
+            <span class="context">Previous</span>
+            <span class="title">{{ page.previous_page.title }}</span>
+          </span>
+        </a>
+      {% endif %}
+      {% if page.next_page %}
+        <a class="next-page" href="{{ page.next_page.url | url }}">
+          <span class="page-info">
+            <span class="context">Next</span>
+            <span class="title">{{ page.next_page.title }}</span>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+
+  {# The product accent (stylesheets/mirantis-docs.css). #}
+  <style>
+    :root {
+      --mdt-accent: {{ config.extra.accent | d("#526cfe") }};
+      --mdt-accent-text: {{ config.extra.accent_text | d("#000") }};
+    }
+  </style>
+
+  {#
+    Restrict where this site's JavaScript may send data. ONLY connect-src is declared, so
+    scripts, styles, fonts, images and frames are unaffected. Allowed: this origin (search
+    index, version list, API specification); plausible.io (analytics, javascripts/plausible.js);
+    Sentry's ingest host (error reports, javascripts/sentry.js); mirantis.jira.com when the
+    site has the feedback tab; and any hosts in extra.csp_connect. It also keeps the vendored
+    Scalar renderer, on sites with an API page, from calling api.scalar.com. Anything added
+    is a decision about where reader data may go.
+  #}
+  {% set connect = ["'self'", "https://plausible.io", "https://o1310511.ingest.us.sentry.io"] %}
+  {% if config.extra.jira_feedback %}{% set connect = connect + ["https://mirantis.jira.com"] %}{% endif %}
+  {% set connect = connect + (config.extra.csp_connect or []) %}
+  <meta http-equiv="Content-Security-Policy" content="connect-src {{ connect | join(' ') }};">
+
+  {#
+    The standard header's label is set in Overpass 500, to match the stroke weight of the
+    MIRANTIS wordmark. Material's font.text setting downloads only Overpass 300/400/700, so
+    without these lines the browser silently falls back to 400. Required by the header.
+  #}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;600&display=swap">
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+
+  {# Mark nav links that leave this site, for the arrow in stylesheets/mirantis-docs.css. In
+     script, not CSS: instant loading rewrites every link to a full address, so an href test
+     cannot tell internal links from external ones. Runs on every page change. #}
+  <script>
+    document$.subscribe(function () {
+      document.querySelectorAll(".md-nav__link[href]").forEach(function (a) {
+        if (a.host !== location.host) a.classList.add("md-nav__link--external");
+      });
+    });
+  </script>
+
+  {# The "Report doc issue" tab: the Jira issue collector named by extra.jira_feedback. #}
+  {% if config.extra.jira_feedback %}
+    <script defer type="text/javascript" src="https://mirantis.jira.com/s/4ed53ccf16578ed4b1d4b6b7efa13491-T/en_USltmd6x/65007/316/1.4.25/_/download/batch/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector/com.atlassian.jira.collector.plugin.jira-issue-collector-plugin:issuecollector.js?locale=en-US&collectorId={{ config.extra.jira_feedback }}"></script>
+  {% endif %}
+{% endblock %}
