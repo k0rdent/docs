@@ -1,0 +1,648 @@
+name: build-docs.yml - Publish one docs version, or check a PR
+
+# ---------------------------------------------------------------------------
+# THE STANDARD MIRANTIS DOCS BUILD. THE SAME FILE IN EVERY MIRANTIS DOCS REPO.
+# Master copy: docs-fleet/ci/workflows/build-docs.yml (see ci/README.md). Do
+# not edit a repo's copy: change the master, then copy it to every repo.
+# Everything that differs between sites is a setting in .github/docs-ci.yml.
+#
+# The shared docs build. Called by caller.yml, a frozen copy of which lives on
+# every publishable branch. All logic lives here, on the default branch, so it
+# can be changed in one place.
+#
+# What one run does, in order:
+#   validate        pull requests only: strict build, nothing published
+#   policy          read docs-ci.yml; decide this branch's role
+#   publish         build with mike onto gh-pages; set version titles
+#                   (latest, EOL);
+#                   remove unlisted versions; canonical/noindex, robots.txt,
+#                   sitemap; fail the run (after publishing) on warnings
+#   target, copy    copy gh-pages to the web server, when docs-ci.yml has a
+#                   `deploy:` target (not for GitHub Pages sites)
+#
+# Everything repo-specific is read from .github/docs-ci.yml on the default
+# branch. This workflow decides nothing on its own: it looks up the branch in
+# that file and obeys what it finds. If the published site is wrong, the file
+# is wrong.
+#
+# One run publishes exactly one branch. Runs are serialized on a single
+# concurrency group because they all commit to the same gh-pages branch.
+#
+# Pull requests take a different path: a strict build of the PR, nothing
+# published. The `github` context in a called workflow is the caller's, so
+# github.event_name tells the two apart without caller.yml passing anything.
+# ---------------------------------------------------------------------------
+
+on:
+  workflow_call:
+    inputs:
+      branch:
+        description: Branch to build and publish
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to build and publish
+        required: true
+        type: string
+
+jobs:
+
+  # -------------------------------------------------------------------------
+  # Pull requests only: a strict build of the PR's own head commit, with the
+  # toolchain that commit pins. Publishes nothing and takes no place in the
+  # publish queue. A failure here is the red X on the PR — GitHub attaches the
+  # check automatically, so there is no API call to make.
+  #
+  # --strict turns every MkDocs warning (broken internal link, missing nav
+  # page, unresolvable include) into a failure.
+  # -------------------------------------------------------------------------
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Strict build with this branch's own toolchain
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          mkdocs build --strict
+
+  # -------------------------------------------------------------------------
+  # Read the policy file and work out this branch's role. Deliberately a
+  # separate job so that a push to an unpublished branch costs one quick
+  # lookup and never queues behind a real build.
+  # -------------------------------------------------------------------------
+  policy:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      role:        ${{ steps.decide.outputs.role }}
+      dir:         ${{ steps.decide.outputs.dir }}
+      title:       ${{ steps.decide.outputs.title }}
+      site_root:   ${{ steps.decide.outputs.site_root }}
+      docs_branch: ${{ steps.decide.outputs.docs_branch }}
+      latest:      ${{ steps.decide.outputs.latest }}
+      eol:         ${{ steps.decide.outputs.eol }}
+
+    steps:
+      - name: Check out publishing policy from the default branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/docs-ci.yml
+          sparse-checkout-cone-mode: false
+
+      - name: Decide this branch's role
+        id: decide
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          set -euo pipefail
+          P=.github/docs-ci.yml
+
+          SITE_ROOT=$(yq -r '.site_root'   "$P")
+          DOCS_BRANCH=$(yq -r '.docs_branch' "$P")
+          NEXT=$(yq -r '.next'   "$P")
+          LATEST=$(yq -r '.latest' "$P")
+          export LATEST
+          # Optional settings; absent means the default.
+          EOL=$(yq -o=json -I=0 '[.eol[]?]' "$P")                  # e.g. ["release-v4.0"]
+          PREFIX=$(yq -r '.version_prefix // ""' "$P")             # e.g. "v" (k0rdent OSS)
+
+          # --- validate the policy file itself ---------------------------
+          # These fail the run loudly rather than publishing something
+          # incoherent.
+          # `latest` may legitimately be empty before the first release is
+          # cut: until a release-v* branch exists there is nothing that could
+          # be latest, and `next` publishes regardless. Only enforce the
+          # must-be-in-publish rule once a value is actually set.
+          if [ -n "$LATEST" ] && [ "$LATEST" != "null" ]; then
+            if ! yq -e '.publish[] | select(. == strenv(LATEST))' "$P" >/dev/null 2>&1; then
+              echo "::error file=$P::latest ($LATEST) is not listed in publish"
+              exit 1
+            fi
+          else
+            LATEST=""
+            export LATEST
+            echo "No latest designated — publishing next only."
+          fi
+          case "$SITE_ROOT" in
+            */latest/|*/stable/|*/next/)
+              echo "::error file=$P::site_root must be the site root with no version segment; mike appends the version itself"
+              exit 1 ;;
+          esac
+          # A brand-new site may not know its address yet (GitHub Pages has no
+          # URL until this workflow has created gh-pages). Publish anyway,
+          # leaving site_url as mkdocs.yml has it, and say so. (From Gateway.)
+          if [ -z "$SITE_ROOT" ] || [ "$SITE_ROOT" = "null" ]; then
+            echo "::warning file=$P::site_root is not set, so canonical URLs, robots.txt and sitemap.xml will be wrong. Put the site's address in site_root."
+            SITE_ROOT=""
+          fi
+          # A version cannot be both the current one and end-of-life.
+          if [ -n "$LATEST" ] && printf '%s' "$EOL" | jq -e --arg l "$LATEST" 'index($l)' >/dev/null; then
+            echo "::error file=$P::latest ($LATEST) is also listed in eol"
+            exit 1
+          fi
+
+          # --- classify the branch ---------------------------------------
+          if [ "$BRANCH" = "$NEXT" ]; then
+            ROLE=next;    DIR=next;                 TITLE=next
+          elif yq -e '.publish[] | select(. == strenv(BRANCH))' "$P" >/dev/null 2>&1; then
+            # The folder is the branch minus release-v, plus version_prefix
+            # (release-v1.3.2 -> 1.3.2, or v1.3.2 where version_prefix is v).
+            DIR="${PREFIX}${BRANCH#release-v}"
+            if [ "$BRANCH" = "$LATEST" ]; then
+              ROLE=latest;  TITLE="$DIR (latest)"
+            elif printf '%s' "$EOL" | jq -e --arg b "$BRANCH" 'index($b)' >/dev/null; then
+              ROLE=version; TITLE="$DIR (EOL)"
+            else
+              ROLE=version; TITLE="$DIR"
+            fi
+          else
+            ROLE=skip;    DIR="";                   TITLE=""
+            echo "$BRANCH is not listed in $P — nothing to publish."
+          fi
+
+          echo "Role: $ROLE  Dir: $DIR  Title: $TITLE"
+          {
+            echo "role=$ROLE"
+            echo "dir=$DIR"
+            echo "title=$TITLE"
+            echo "site_root=$SITE_ROOT"
+            echo "docs_branch=$DOCS_BRANCH"
+            echo "latest=$LATEST"
+            echo "eol=$EOL"
+            echo "prefix=$PREFIX"
+          } >> "$GITHUB_OUTPUT"
+
+  # -------------------------------------------------------------------------
+  # Build and publish. Serialized across the whole repository: every run
+  # commits to the same gh-pages branch, so only one may hold it at a time.
+  #
+  # queue: max allows up to 100 runs to wait rather than the default of one
+  # (which silently cancels the pending run when a third arrives — the reason
+  # the old queue.txt/cron machinery had to exist).
+  #
+  # NOTE: job-level concurrency inside a *called* workflow is not explicitly
+  # documented. Verify serialization empirically before freezing caller.yml
+  # onto the release branches; if it does not engage, this block moves into
+  # caller.yml instead.
+  # -------------------------------------------------------------------------
+  publish:
+    needs: policy
+    if: needs.policy.outputs.role != 'skip'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: docs-publish
+      cancel-in-progress: false
+      queue: max
+
+    env:
+      ROLE:        ${{ needs.policy.outputs.role }}
+      DIR:         ${{ needs.policy.outputs.dir }}
+      TITLE:       ${{ needs.policy.outputs.title }}
+      SITE_ROOT:   ${{ needs.policy.outputs.site_root }}
+      DOCS_BRANCH: ${{ needs.policy.outputs.docs_branch }}
+      LATEST:      ${{ needs.policy.outputs.latest }}
+      EOL:         ${{ needs.policy.outputs.eol }}
+      PREFIX:      ${{ needs.policy.outputs.prefix }}
+
+    steps:
+      - name: Check out the branch being built
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.branch }}
+          # Full history: mike commits onto gh-pages and pushes, which is
+          # unreliable from a shallow clone.
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Install this branch's own toolchain
+        run: |
+          set -euo pipefail
+          # Each branch pins its own requirements.txt and mkdocs.yml, so every
+          # published version renders with the toolchain it was authored
+          # against. This install is per-branch by design and cannot be shared.
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Point site_url at the configured site root
+        run: |
+          set -euo pipefail
+          # mkdocs builds using site_url from THIS branch's mkdocs.yml, and
+          # mike appends the version segment to whatever it finds. Left alone
+          # that makes site_url a thirteenth source of truth living in twelve
+          # frozen files — and the value currently on most branches already
+          # ends in /latest/, yielding canonical URLs like /latest/1.4.1/ that
+          # do not exist.
+          #
+          # Patch the checked-out working copy only: nothing is committed and
+          # no branch is edited, so site_root in docs-ci.yml is the single
+          # value that governs the build. This also supplies a site_url to the
+          # older branches that have none at all.
+          #
+          # Line surgery rather than `yq -i`, which reserializes the entire
+          # file (532 -> 518 lines on main) and would be run against twelve
+          # mkdocs.yml files we do not control.
+          if [ -z "$SITE_ROOT" ]; then
+            echo "site_root not set in docs-ci.yml; leaving site_url as mkdocs.yml has it."
+            exit 0
+          fi
+          sed -i '/^site_url:/d' mkdocs.yml
+          printf '\nsite_url: %s\n' "$SITE_ROOT" >> mkdocs.yml
+          echo "site_url set to: $SITE_ROOT"
+
+      - name: Configure git identity
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch the docs branch
+        run: |
+          set -euo pipefail
+          if git fetch origin "$DOCS_BRANCH"; then
+            git branch -f "$DOCS_BRANCH" "origin/$DOCS_BRANCH"
+          else
+            echo "$DOCS_BRANCH does not exist yet — mike will create it."
+          fi
+
+      # NO CHECK FOR WRITERS' NOTES HERE, ON PURPOSE (John, 2026-12-21). A
+      # gate that refuses to publish while a page holds a question would block
+      # a release-day publish on something no executive cares about, and it
+      # only catches questions written in one special syntax, which people
+      # don't remember. Before a release is cut, a person reads the branch for
+      # leftover questions and decides what to do with them; that is the check.
+      # (Staging had such a gate 2026-11-14 to 11-24; its script is still at
+      # scripts/no-editor-notes-in-published-docs.py there, to run by hand.)
+
+      - name: Deploy this version
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+
+          # The build output is kept for the warning check at the end of this
+          # job. pipefail keeps a failed build failing despite the tee.
+          {
+          case "$ROLE" in
+            next)
+              mike deploy --push --ignore-remote-status \
+                   --prop-set hidden=true "$DIR"
+              # Before the first release there is no latest to redirect the
+              # site root to, so the root would serve nothing. Point it at
+              # next until a latest exists; the first latest deploy moves it.
+              if [ -z "$LATEST" ]; then
+                mike set-default --push "$DIR"
+              fi
+              ;;
+            latest)
+              mike deploy --push --ignore-remote-status \
+                   -t "$TITLE" --update-aliases --alias-type=copy \
+                   "$DIR" latest stable
+              mike set-default --push latest
+              ;;
+            version)
+              mike deploy --push --ignore-remote-status \
+                   -t "$TITLE" --update-aliases "$DIR"
+              ;;
+          esac
+          } 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Set every version's title (latest, EOL)
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          git fetch origin "$DOCS_BRANCH"
+
+          # The title in the version menu follows docs-ci.yml, for EVERY
+          # published version, on every run:
+          #   the `latest` branch          "<version> (latest)"
+          #   a branch listed in `eol`     "<version> (EOL)"
+          #   any other                    "<version>"
+          #
+          # Why every version, every run: mike writes only the title of the
+          # version it is deploying. So when `latest` moves, the outgoing
+          # version kept "(latest)" until something rebuilt it, and the menu
+          # showed two latest entries (a real bug this CI shipped with). The
+          # same would happen to a version added to `eol` without a rebuild.
+          # Correcting all of them here means any change to docs-ci.yml takes
+          # effect on the next run of any branch, however it got there.
+          LATEST_DIR="${PREFIX}${LATEST#release-v}"
+          git show "origin/$DOCS_BRANCH:versions.json" \
+            | jq -r '.[] | [.version, .title] | @tsv' \
+            | while IFS=$'\t' read -r V T; do
+                [ "$V" = "next" ] && continue
+                if [ -n "$LATEST" ] && [ "$V" = "$LATEST_DIR" ]; then
+                  WANT="$V (latest)"
+                # eol lists branch names; V is the folder name (the branch
+                # minus any release-v, plus version_prefix). Compare folder
+                # names, exactly.
+                elif printf '%s' "$EOL" | jq -e --arg v "$V" --arg p "$PREFIX" 'map($p + sub("^release-v"; "")) | index($v)' >/dev/null; then
+                  WANT="$V (EOL)"
+                else
+                  WANT="$V"
+                fi
+                if [ "$T" != "$WANT" ]; then
+                  echo "Retitling $V: '$T' -> '$WANT'"
+                  mike retitle --push "$V" "$WANT"
+                fi
+              done
+
+      - name: Remove versions no longer listed in docs-ci.yml
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          git fetch origin "$DOCS_BRANCH"
+
+          # Desired set: `next` plus the folder of every published branch.
+          WANT=$(git show "origin/${{ github.event.repository.default_branch }}:.github/docs-ci.yml" \
+                 | yq -r '["next"] + [.publish[] | strenv(PREFIX) + sub("^release-v"; "")] | .[]' \
+                 | sort -u)
+          HAVE=$(git show "origin/$DOCS_BRANCH:versions.json" | jq -r '.[].version' | sort -u)
+
+          for V in $(comm -13 <(echo "$WANT") <(echo "$HAVE")); do
+            echo "Unpublishing $V (not listed in docs-ci.yml)"
+            mike delete --push "$V"
+          done
+
+      # -----------------------------------------------------------------
+      # Search-engine policy: /latest/ is the only indexed copy.
+      #
+      # Applied only to the directories written by THIS run, so gh-pages
+      # churn stays proportional to what actually changed.
+      # -----------------------------------------------------------------
+      - name: Apply canonical and noindex policy
+        run: |
+          set -euo pipefail
+          git fetch origin "$DOCS_BRANCH"
+          rm -rf /tmp/ghp
+          git worktree add /tmp/ghp "origin/$DOCS_BRANCH" --detach
+          cd /tmp/ghp
+
+          noindex() {   # add a robots meta to every page under $1
+            [ -d "$1" ] || return 0
+            find "$1" -name '*.html' -print0 | xargs -0 -r sed -i \
+              's|<head>|<head><meta name="robots" content="noindex, follow">|I'
+          }
+
+          case "$ROLE" in
+            next)
+              noindex next ;;
+            version)
+              noindex "$DIR" ;;
+            latest)
+              # The versioned copy and /stable/ are duplicates of /latest/.
+              noindex "$DIR"
+              noindex stable
+              # mike stamps canonical URLs with the version; /latest/ must
+              # point at itself so the evergreen URL is the one that ranks.
+              # Also fixes latest/sitemap.xml, and the llms.txt files and
+              # page .md copies (llmstxt plugin), which are the same rewrite.
+              find latest -type f \( -name '*.html' -o -name 'sitemap.xml' \
+                                   -o -name 'llms*.txt' -o -name '*.md' \) -print0 \
+                | xargs -0 -r sed -i "s|${SITE_ROOT}${DIR}/|${SITE_ROOT}latest/|g"
+              ;;
+          esac
+
+          # End-of-life versions go to the bottom of the version menu. mike
+          # sorts versions.json newest first on every deploy, so this is
+          # re-applied on every run; the order of the others is untouched.
+          # (Generalises MSR's hand-made "4.0 (EOL)" reorder script, 2026-07.)
+          if [ "$EOL" != "[]" ]; then
+            jq --argjson eol "$EOL" --arg p "$PREFIX" '
+              ($eol | map($p + sub("^release-v"; ""))) as $e
+              | [ .[] | select(.version as $v | $e | index($v) | not) ]
+                + [ .[] | select(.version as $v | $e | index($v)) ]
+            ' versions.json > versions.json.tmp && mv versions.json.tmp versions.json
+          fi
+
+          # Root-level SEO files. Rewritten every run; both are tiny.
+          SITE_PATH=$(printf '%s' "$SITE_ROOT" | sed -E 's|^https?://[^/]+||')
+          {
+            echo 'User-agent: *'
+            echo "Disallow: ${SITE_PATH}next/"
+            echo "Sitemap: ${SITE_ROOT}sitemap.xml"
+          } > robots.txt
+          {
+            echo '<?xml version="1.0" encoding="UTF-8"?>'
+            echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            echo '  <sitemap>'
+            echo "    <loc>${SITE_ROOT}latest/sitemap.xml</loc>"
+            echo '  </sitemap>'
+            echo '</sitemapindex>'
+          } > sitemap.xml
+
+          # llms.txt at the site root, where AI tools look for it: a copy of
+          # the current version's (latest's, or next's before the first
+          # release). A site without the llmstxt plugin has none; nothing
+          # is copied.
+          SRC=next; [ -n "$LATEST" ] && SRC=latest
+          for f in llms.txt llms-full.txt; do
+            if [ -f "$SRC/$f" ]; then cp "$SRC/$f" "$f"; fi
+          done
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No SEO changes to commit."
+          else
+            git commit -m "Apply canonical/noindex policy for ${DIR}"
+            git push origin "HEAD:$DOCS_BRANCH"
+          fi
+
+      # Last on purpose: everything above has already published. Warnings do
+      # not stop the site updating, but they turn this run red, so whoever
+      # pushed or merged gets GitHub's failed-run notification. This is the
+      # check that covers every contributor, fork PRs included, because it
+      # runs on the merge rather than on the PR.
+      #
+      # WARNING is the threshold --strict uses. INFO is routine noise (plugin
+      # setup, build timing, pages outside the nav) and is ignored.
+      - name: Fail the run if the build produced warnings
+        run: |
+          set -euo pipefail
+          WARNINGS=$(grep '^WARNING' "$RUNNER_TEMP/build.log" || true)
+          if [ -z "$WARNINGS" ]; then
+            echo "No build warnings."
+            exit 0
+          fi
+          COUNT=$(printf '%s\n' "$WARNINGS" | wc -l)
+          {
+            echo "### ${COUNT} build warning(s) — published anyway, please fix"
+            echo '```'
+            printf '%s\n' "$WARNINGS"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$WARNINGS" | while IFS= read -r line; do
+            echo "::warning::${line}"
+          done
+          echo "::error::${COUNT} build warning(s). The site was published; fix and push again."
+          exit 1
+
+  # -------------------------------------------------------------------------
+  # COPY gh-pages TO THE WEB SERVER (docs.mirantis.com).
+  #
+  # Only for sites with a `deploy:` target in docs-ci.yml. Sites served by
+  # GitHub Pages straight from gh-pages (staging; k0rdent OSS) leave it empty,
+  # and these two jobs do nothing.
+  #
+  # What is copied is the whole of gh-pages, in one pass, so the server
+  # becomes an exact match of it: new versions appear, removed versions go.
+  # There is no list of versions here, deliberately. A hand-kept list beside
+  # `publish:` is what silently failed to publish k0rdent AI 1.3.1 and 1.3.2
+  # (2026-12-18), and what made MKE need a separate delete button.
+  #
+  # Runs when `publish` failed as well as when it succeeded: its last step
+  # fails the run on build warnings AFTER gh-pages has been updated, and the
+  # server must match gh-pages either way. If an earlier step failed,
+  # gh-pages is unchanged and the copy repeats identical bytes, harmlessly.
+  #
+  # No further safety check on the content (John, 2026-12-19): every failure
+  # already turns the run red and leaves the site as it was; recovery is fix
+  # and re-run, and gh-pages' history keeps every past state.
+  #
+  # Part of this file, not a separate workflow, so that no file needs to name
+  # its own repository (only caller.yml must) and there is no question of
+  # which branch's copy of a second workflow a release build would run.
+  # To re-copy by hand: run this workflow from the Actions tab on `main`.
+  # -------------------------------------------------------------------------
+
+  # Read the target on a GitHub-hosted runner, which has yq. The self-hosted
+  # runner that does the copy may not.
+  target:
+    needs: [policy, publish]
+    if: >-
+      always() &&
+      needs.policy.outputs.role != 'skip' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      host: ${{ steps.read.outputs.host }}
+      user: ${{ steps.read.outputs.user }}
+      root: ${{ steps.read.outputs.root }}
+    steps:
+      - name: Check out publishing policy from the default branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/docs-ci.yml
+          sparse-checkout-cone-mode: false
+
+      - name: Read the deploy target
+        id: read
+        run: |
+          set -euo pipefail
+          P=.github/docs-ci.yml
+          HOST=$(yq -r '.deploy.host // ""' "$P")
+          USER=$(yq -r '.deploy.user // ""' "$P")
+          ROOT=$(yq -r '.deploy.root // ""' "$P")
+
+          if [ -z "$HOST" ] && [ -z "$USER" ] && [ -z "$ROOT" ]; then
+            echo "No deploy target in docs-ci.yml: this site is served from gh-pages directly. Nothing to copy."
+          elif [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$ROOT" ]; then
+            echo "::error file=$P::deploy.host, deploy.user and deploy.root must be all set or all empty"
+            exit 1
+          else
+            # The copy deletes whatever in ROOT is not on gh-pages, so refuse
+            # anything but an absolute directory below / (never / itself).
+            case "$ROOT" in
+              /*/) ;;
+              *) echo "::error file=$P::deploy.root must be an absolute path ending in /, and not / itself (got '$ROOT')"; exit 1 ;;
+            esac
+            echo "Will copy gh-pages to ${USER}@${HOST}:${ROOT}"
+          fi
+          {
+            echo "host=$HOST"
+            echo "user=$USER"
+            echo "root=$ROOT"
+          } >> "$GITHUB_OUTPUT"
+
+  copy:
+    needs: [policy, target]
+    if: always() && needs.target.result == 'success' && needs.target.outputs.host != ''
+    # Mirantis' self-hosted runner: the web server accepts SSH from it, and may
+    # refuse a GitHub-hosted runner.
+    runs-on: arc-runner-set-mirantis-private
+    permissions:
+      contents: read
+    # One copy at a time. Each mirrors the whole of gh-pages, so a later copy
+    # simply supersedes an earlier one.
+    concurrency:
+      group: docs-server-copy
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - name: Check out the built site
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.policy.outputs.docs_branch || 'gh-pages' }}
+          path: site
+
+      - name: Make the web server match gh-pages
+        env:
+          DOCS_SSH_KEY: ${{ secrets.DOCS_SSH_KEY }}
+          DOCS_HOST: ${{ needs.target.outputs.host }}
+          DOCS_USER: ${{ needs.target.outputs.user }}
+          DOCS_ROOT: ${{ needs.target.outputs.root }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$DOCS_SSH_KEY" ]; then
+            echo "::error::The DOCS_SSH_KEY repository secret is not set, so nothing can be copied to the web server."
+            exit 1
+          fi
+          command -v rsync >/dev/null || { sudo apt-get update && sudo apt-get install -y rsync; }
+
+          # The secret holds the private key base64-encoded. That is how
+          # k0rdent AI, MKE and MSR have always stored it and read it
+          # (`base64 -di`), so the standard does the same.
+          install -m 700 -d ~/.ssh
+          KEY=~/.ssh/docs_deploy_key
+          printf '%s' "$DOCS_SSH_KEY" | base64 -di > "$KEY"
+          chmod 600 "$KEY"
+          ssh-keygen -l -f "$KEY"
+
+          # Host key checking is off, as it always has been for these sites.
+          # To turn it on: put the server's `ssh-keyscan` line in a
+          # known_hosts file and drop these two options.
+          SSH="ssh -i $KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+          # rsync creates only the last folder level; the first publish of a
+          # new site needs the whole path.
+          $SSH "${DOCS_USER}@${DOCS_HOST}" "mkdir -p '${DOCS_ROOT}'"
+
+          # --delete-after: remove what gh-pages no longer has only AFTER
+          #   everything new has arrived, so a reader never meets a page whose
+          #   files are half gone (from k0rdent AI, 2026-12-18).
+          # --exclude='/.*': skip dot-files at the top: gh-pages' .git and
+          #   .nojekyll, and anything the server keeps there (an .htaccess),
+          #   which excluded files also protects from deletion.
+          rsync -rv --delete-after --exclude='/.*' -e "$SSH" \
+                site/ "${DOCS_USER}@${DOCS_HOST}:${DOCS_ROOT}"
