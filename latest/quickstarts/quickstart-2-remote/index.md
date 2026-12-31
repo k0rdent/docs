@@ -9,15 +9,15 @@ The remote machines that will be part of the cluster must meet the following pre
 1. Internet connectivity must be available on all remote machines.
 1. Network connectivity must exist between the management cluster and the remote hosts’ networks.
 
-If you haven't yet created a management node and installed k0rdent, go back to [QuickStart 1 - Management node and cluster](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
+If you haven't yet created a management node and installed k0rdent, go back to [QuickStart 1 - Management node and cluster](https://docs.k0rdent.io/latest/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
 
-Note that if you have already done one of the other quickstarts, such as our AWS QuickStart ([QuickStart 2 - AWS target environment](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-aws/index.md)) or ([QuickStart 2 - Azure target environment](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-azure/index.md)), you can use the same management cluster, continuing here with steps to add the ability to manage remote clusters. The k0rdent management cluster can accommodate multiple provider and credential setups, enabling management of multiple infrastructures. A big benefit of k0rdent is that it provides a single point of control and visibility across multiple clusters on multiple clouds and infrastructures.
+Note that if you have already done one of the other quickstarts, such as our AWS QuickStart ([QuickStart 2 - AWS target environment](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-aws/index.md)) or ([QuickStart 2 - Azure target environment](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-azure/index.md)), you can use the same management cluster, continuing here with steps to add the ability to manage remote clusters. The k0rdent management cluster can accommodate multiple provider and credential setups, enabling management of multiple infrastructures. A big benefit of k0rdent is that it provides a single point of control and visibility across multiple clusters on multiple clouds and infrastructures.
 
 Before proceeding, make sure your management cluster meets the following requirements:
 
-1. A filesystem with [appropriate limits](https://docs.k0rdent.io/v1.13.0/troubleshooting/known-issues-remote/#control-plane-pods-are-in-crashloopbackoff-too-many-open-files-error) set.
+1. A filesystem with [appropriate limits](https://docs.k0rdent.io/latest/troubleshooting/known-issues-remote/#control-plane-pods-are-in-crashloopbackoff-too-many-open-files-error) set.
 1. CSI provider installed and properly configured for persistent storage to support Persistent Volumes.
-1. A [default storage class](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/) is configured on the management cluster to support Persistent Volumes. Make sure the storage class is [configured and working properly](https://docs.k0rdent.io/v1.13.0/appendix/storageclass/index.md).
+1. A [default storage class](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/) is configured on the management cluster to support Persistent Volumes. Make sure the storage class is [configured and working properly](https://docs.k0rdent.io/latest/appendix/storageclass/index.md).
 1. If the API server will be exposed as a `LoadBalancer` (default), ensure the appropriate cloud provider is installed on the management cluster.
 
 ## Create a Secret object containing the private SSH key to access remote machines
@@ -108,7 +108,7 @@ Now we create the k0rdent `ClusterIdentity` resource template `ConfigMap`. As in
 
 Note
 
-The `ConfigMap` name, in this case, needs to be exactly `remote-ssh-key-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+The `ConfigMap` name, in this case, needs to be exactly `remote-ssh-key-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
 ```
 cat > remote-ssh-key-resource-template.yaml << EOF
@@ -272,13 +272,13 @@ clusterdeployment.k0rdent.mirantis.com "my-remote-clusterdeployment1" deleted
 
 ## Troubleshooting
 
-If you encounter any issues during the deployment process, check out the [Troubleshooting guide](https://docs.k0rdent.io/v1.13.0/troubleshooting/known-issues-remote/index.md) for steps to debug and known issues related to remote cluster deployments.
+If you encounter any issues during the deployment process, check out the [Troubleshooting guide](https://docs.k0rdent.io/latest/troubleshooting/known-issues-remote/index.md) for steps to debug and known issues related to remote cluster deployments.
 
 ## Next Steps
 
 Now that you've finished the QuickStart, we have some suggestions for what to do next:
 
-Check out the [Administrator Guide](https://docs.k0rdent.io/v1.13.0/admin/index.md) ...
+Check out the [Administrator Guide](https://docs.k0rdent.io/latest/admin/index.md) ...
 
 - For a more detailed view of k0rdent setup for production
 - For details about setting up k0rdent to manage clusters on VMware and OpenStack

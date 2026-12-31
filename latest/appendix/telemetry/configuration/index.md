@@ -1,10 +1,10 @@
 # Configuring telemetry
 
-k0rdent enables you to configure telemetry either by using the `--set` flag to set helm values during installation or by editing the [Management](https://docs.k0rdent.io/v1.13.0/reference/crds/#management) object for an existing management cluster, as shown in the [Extended Management Configuration](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-telemetry).
+k0rdent enables you to configure telemetry either by using the `--set` flag to set helm values during installation or by editing the [Management](https://docs.k0rdent.io/latest/reference/crds/#management) object for an existing management cluster, as shown in the [Extended Management Configuration](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-telemetry).
 
 ## Main settings block
 
-Telemetry is configured under the `telemetry` block of the `kcm-regional` chart (see [Components segregation](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/components-segregation/index.md)).
+Telemetry is configured under the `telemetry` block of the `kcm-regional` chart (see [Components segregation](https://docs.k0rdent.io/latest/admin/regional-clusters/components-segregation/index.md)).
 
 In a `managements` object set the following:
 

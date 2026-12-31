@@ -102,7 +102,7 @@ spec:
       rootVolumeSize: 32
 ```
 
-Note that built-in templates ship in the `kcm-system` namespace. For multi-namespace distribution, see [Template Life Cycle Management](https://docs.k0rdent.io/v1.13.0/reference/template/#template-life-cycle-management).
+Note that built-in templates ship in the `kcm-system` namespace. For multi-namespace distribution, see [Template Life Cycle Management](https://docs.k0rdent.io/latest/reference/template/#template-life-cycle-management).
 
 Once you have a source, you can define the template to reference it. How you do that depends on the source type.
 

@@ -4,7 +4,7 @@ k0rdent can deploy child clusters on OpenStack virtual machines. Follow these st
 
 1. Install k0rdent
 
-   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
+   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
 
 1. OpenStack CLI (optional)
 
@@ -54,7 +54,7 @@ k0rdent can deploy child clusters on OpenStack virtual machines. Follow these st
 
    Note
 
-   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
    Apply the YAML to your cluster:
 
@@ -97,7 +97,7 @@ k0rdent can deploy child clusters on OpenStack virtual machines. Follow these st
 
    Note
 
-   The `ConfigMap` name, in this case, needs to be exactly `openstack-cloud-config-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+   The `ConfigMap` name, in this case, needs to be exactly `openstack-cloud-config-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
    ```
    apiVersion: v1
@@ -262,7 +262,7 @@ k0rdent can deploy child clusters on OpenStack virtual machines. Follow these st
 
    When deploying clusters with `openstack-standalone-cp` template version `1-0-12` or newer, the `identityRef.name` parameter is ignored and can be omitted. For older template versions, this parameter is required and must match the name of the `Secret` containing the `clouds.yaml` configuration.
 
-   You can adjust `flavor`, `image name` and `region name` to match your OpenStack environment. For more information about the configuration options, see the [OpenStack Template Parameters Reference](https://docs.k0rdent.io/v1.13.0/reference/template/template-openstack/index.md).
+   You can adjust `flavor`, `image name` and `region name` to match your OpenStack environment. For more information about the configuration options, see the [OpenStack Template Parameters Reference](https://docs.k0rdent.io/latest/reference/template/template-openstack/index.md).
 
    Apply the YAML to your management cluster:
 

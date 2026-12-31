@@ -9,10 +9,10 @@ k0rdent State Management (KSM) provides capabilities to manage workloads for k0r
 
 Get started with the basic documentation:
 
-- [KSM Providers](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-providers/index.md)
-- [Built-In Provider](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-built-in-provider/index.md)
-- [Build-Your-Own CD Provider](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-byo-provider/index.md)
-- [Service State Verification](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-service-state-verification/index.md)
-- [Service Templates](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-service-templates/index.md)
-- [Deploy services to multiple clusters](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-multiclusterservice/index.md)
-- [Deploy services to management cluster](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-self-management/index.md)
+- [KSM Providers](https://docs.k0rdent.io/latest/admin/ksm/ksm-providers/index.md)
+- [Built-In Provider](https://docs.k0rdent.io/latest/admin/ksm/ksm-built-in-provider/index.md)
+- [Build-Your-Own CD Provider](https://docs.k0rdent.io/latest/admin/ksm/ksm-byo-provider/index.md)
+- [Service State Verification](https://docs.k0rdent.io/latest/admin/ksm/ksm-service-state-verification/index.md)
+- [Service Templates](https://docs.k0rdent.io/latest/admin/ksm/ksm-service-templates/index.md)
+- [Deploy services to multiple clusters](https://docs.k0rdent.io/latest/admin/ksm/ksm-multiclusterservice/index.md)
+- [Deploy services to management cluster](https://docs.k0rdent.io/latest/admin/ksm/ksm-self-management/index.md)

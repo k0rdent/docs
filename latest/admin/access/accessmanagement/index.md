@@ -188,5 +188,5 @@ The deprecated fields will be removed in a future API version. Use `resources` f
 
 For more details, see:
 
-- [Credential Distribution System](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/credentials-propagation/#the-credential-distribution-system)
-- [Template Life Cycle Management](https://docs.k0rdent.io/v1.13.0/reference/template/#template-life-cycle-management)
+- [Credential Distribution System](https://docs.k0rdent.io/latest/admin/access/credentials/credentials-propagation/#the-credential-distribution-system)
+- [Template Life Cycle Management](https://docs.k0rdent.io/latest/reference/template/#template-life-cycle-management)

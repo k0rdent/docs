@@ -4,11 +4,11 @@ k0rdent can deploy child clusters using KubeVirt. Follow these steps to configur
 
 1. Install k0rdent
 
-   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
+   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
 
 1. Prepare the KubeVirt Infrastructure Cluster
 
-   Follow the instructions in [KubeVirt Infrastructure Cluster Preparation](https://docs.k0rdent.io/v1.13.0/appendix/kubevirt-infra/index.md) to prepare your KubeVirt Infrastructure Cluster.
+   Follow the instructions in [KubeVirt Infrastructure Cluster Preparation](https://docs.k0rdent.io/latest/appendix/kubevirt-infra/index.md) to prepare your KubeVirt Infrastructure Cluster.
 
 1. `virtctl` CLI (optional)
 
@@ -73,7 +73,7 @@ k0rdent can deploy child clusters using KubeVirt. Follow these steps to configur
 
    Note
 
-   The `ConfigMap` name must be exactly `$SECRET_NAME-resource-template` (in this case, `kubevirt-kubeconfig-resource-template`). See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+   The `ConfigMap` name must be exactly `$SECRET_NAME-resource-template` (in this case, `kubevirt-kubeconfig-resource-template`). See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
    ```
    cat > kubevirt-kubeconfig-resource-template.yaml << EOF

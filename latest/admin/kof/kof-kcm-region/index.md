@@ -6,13 +6,13 @@ How to proceed with KOF and regions depends on whether you already have a KOF re
 
 ### Existing KOF Regional Cluster
 
-If you already have a [KOF regional cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#regional-cluster) and you want to create a KCM Region using this cluster, apply these steps:
+If you already have a [KOF regional cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#regional-cluster) and you want to create a KCM Region using this cluster, apply these steps:
 
 1. Add the `k0rdent.mirantis.com/kcm-region-cluster: "true"` label to the `.metadata.labels` field of the KOF regional `ClusterDeployment`.
 
    If this `ClusterDeployment` has `.spec.config.clusterLabels`, add the label there instead.
 
-1. Apply the steps in [Regional Cluster Registration](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/regional-cluster-registration/index.md) to register the KOF regional cluster in a new KCM Region with `cert-manager` disabled to avoid conflict with KOF's `cert-manager`:
+1. Apply the steps in [Regional Cluster Registration](https://docs.k0rdent.io/latest/admin/regional-clusters/regional-cluster-registration/index.md) to register the KOF regional cluster in a new KCM Region with `cert-manager` disabled to avoid conflict with KOF's `cert-manager`:
 
    ```
    kind: Region
@@ -25,13 +25,13 @@ If you already have a [KOF regional cluster](https://docs.k0rdent.io/v1.13.0/adm
              enabled: false
    ```
 
-1. Apply the steps in [Create a Credential in a Region](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/creating-credential-in-region/index.md).
+1. Apply the steps in [Create a Credential in a Region](https://docs.k0rdent.io/latest/admin/regional-clusters/creating-credential-in-region/index.md).
 
 1. Apply the steps in [Deploying Child Clusters in a KCM Region](#deploying-child-clusters-in-a-kcm-region).
 
 ### KCM Region Installation
 
-To install KOF on a KCM Regional Cluster, you first need to set up all required components. Please follow this documentation to create a [KCM Region Cluster](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/creating-credential-in-region/index.md).
+To install KOF on a KCM Regional Cluster, you first need to set up all required components. Please follow this documentation to create a [KCM Region Cluster](https://docs.k0rdent.io/latest/admin/regional-clusters/creating-credential-in-region/index.md).
 
 When setting up a KCM Regional cluster to work with KOF, make sure the correct labels are applied for resource propagation:
 
@@ -73,7 +73,7 @@ Note
 
 A KCM Regional cluster cannot be extended with a KOF child role, but you can deploy a separate KOF child cluster within the same KCM Region if needed.
 
-Make sure to apply all the main [KOF Regional Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#regional-cluster) steps for this `ClusterDeployment`.
+Make sure to apply all the main [KOF Regional Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#regional-cluster) steps for this `ClusterDeployment`.
 
 ### Istio Installation
 
@@ -119,7 +119,7 @@ spec:
 ...
 ```
 
-Make sure to apply all the main [KOF Child Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#child-cluster) steps for this `ClusterDeployment`.
+Make sure to apply all the main [KOF Child Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#child-cluster) steps for this `ClusterDeployment`.
 
 Note
 

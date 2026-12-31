@@ -58,7 +58,7 @@ Minimal `govc` configuration requires setting: `GOVC_URL`, `GOVC_USERNAME`, `GOV
 
 ### Configuring some of k0s, k0smotron parameters
 
-- `k0s.arch` (string): Defines K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
+- `k0s.arch` (string): Defines K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
 - `k0s.cpArgs` only standalone (array of strings): A list of extra arguments to be passed to k0s controller. See: <https://docs.k0sproject.io/stable/cli/k0s_controller>.
 - `k0s.workerArgs` (array of strings): A list of extra arguments for configuring the k0s worker node. See: <https://docs.k0sproject.io/stable/cli/k0s_worker>.
 - `k0smotron.controllerPlaneFlags` only hosted (array of strings): The `controllerPlaneFlags` parameter enables you to configure additional flags for the k0s control plane and to override existing flags. The default flags are kept unless they are explicitly overriden. Flags with arguments must be specified as a single string, such as `--some-flag=argument`.

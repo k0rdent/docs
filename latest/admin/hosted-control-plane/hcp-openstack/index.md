@@ -6,10 +6,10 @@ Follow these steps to set up a k0smotron-hosted control plane on OpenStack:
 
    Before proceeding, make sure you have the following:
 
-   - A management Kubernetes cluster (Kubernetes v1.28 or later) deployed on OpenStack with [k0rdent installed](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md).
+   - A management Kubernetes cluster (Kubernetes v1.28 or later) deployed on OpenStack with [k0rdent installed](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md).
    - An OpenStack Cloud Controller Manager installed to manage Services with the `Load Balancer` type.
    - A [default storage class](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/) configured on the management cluster to support Persistent Volumes.
-   - An OpenStack Credential object and resource-template ConfigMap must exist in the namespace where the cluster will be deployed. Refer to steps 4–6 in the [OpenStack management cluster preparation guide](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/openstack/index.md).
+   - An OpenStack Credential object and resource-template ConfigMap must exist in the namespace where the cluster will be deployed. Refer to steps 4–6 in the [OpenStack management cluster preparation guide](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/openstack/index.md).
    - The name of the existing network and subnet where the worker nodes will be deployed.
    - The name of the existing router that will be used to deploy the worker nodes.
    - (Optional) The name of the existing security group to attach to the worker nodes.
@@ -87,7 +87,7 @@ Follow these steps to set up a k0smotron-hosted control plane on OpenStack:
 
    When deploying clusters with `openstack-hosted-cp` template version `1-0-2` or newer, the `identityRef.name` parameter is ignored and can be omitted. For older template versions, this parameter is required and must match the name of the `Secret` containing the `clouds.yaml` configuration.
 
-   You can adjust `flavor`, `image name`, `region name`, `network`, `subnet` and `router` configuration to match your OpenStack environment. For more information about the configuration options, see the [Template reference for openstack](https://docs.k0rdent.io/v1.13.0/reference/template/template-openstack/index.md)
+   You can adjust `flavor`, `image name`, `region name`, `network`, `subnet` and `router` configuration to match your OpenStack environment. For more information about the configuration options, see the [Template reference for openstack](https://docs.k0rdent.io/latest/reference/template/template-openstack/index.md)
 
    Alternatively, you can generate the `ClusterDeployment` manifest.
 
@@ -130,7 +130,7 @@ Follow these steps to set up a k0smotron-hosted control plane on OpenStack:
              name: "{{.status.network.name}}"
    ```
 
-   For more information on these and other available parameters, see the [Template reference for openstack](https://docs.k0rdent.io/v1.13.0/reference/template/template-openstack/index.md).
+   For more information on these and other available parameters, see the [Template reference for openstack](https://docs.k0rdent.io/latest/reference/template/template-openstack/index.md).
 
    Save this template as `clusterdeployment.yaml.tpl`, then generate your manifest using the following command:
 

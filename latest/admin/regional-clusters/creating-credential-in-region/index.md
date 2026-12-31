@@ -14,7 +14,7 @@ Each `Credential` maps 1:1 to a Region. If `spec.region` is empty, the `Credenti
 
 Warning
 
-Starting from k0rdent v1.5.0 the ClusterIdentity resources for regional Credential are synced with the regional cluster. Which means, when the regional Credential object references some ClusterIdentity as `identityRef` (for example `AWSClusterStaticIdentity`) this identity object and all referenced objects (for example, `Secrets`) will be copied from the management to the regional cluster. To get more information follow [Regional Credential Distribution](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/credentials-propagation/#regional-credential-distribution).
+Starting from k0rdent v1.5.0 the ClusterIdentity resources for regional Credential are synced with the regional cluster. Which means, when the regional Credential object references some ClusterIdentity as `identityRef` (for example `AWSClusterStaticIdentity`) this identity object and all referenced objects (for example, `Secrets`) will be copied from the management to the regional cluster. To get more information follow [Regional Credential Distribution](https://docs.k0rdent.io/latest/admin/access/credentials/credentials-propagation/#regional-credential-distribution).
 
 Before k0rdent v1.5.0 you should manually create `ClusterIdentity` resources for regional Credential in the **regional** cluster, and **not the management cluster**.
 
@@ -30,7 +30,7 @@ Depending on the provider, you need to create `ClusterIdentity` resources to all
 
    Note
 
-   The `Secret` name needs to follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+   The `Secret` name needs to follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
    ```
    apiVersion: v1
@@ -84,7 +84,7 @@ Now we create `ClusterIdentity` resource template `ConfigMap`. As in prior steps
 
 Note
 
-The `ConfigMap` name needs to be exactly the `.spec.identityRef.name` from the `Credential` object + the `-resource-template` string suffix. See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+The `ConfigMap` name needs to be exactly the `.spec.identityRef.name` from the `Credential` object + the `-resource-template` string suffix. See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
 ```
 apiVersion: v1
@@ -185,6 +185,6 @@ status:
   ready: true
 ```
 
-To get more details about Credential usage, follow the instructions in the [Credential System](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/index.md). For other providers, see the specific credential setup instructions for your [target infrastructure](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/index.md).
+To get more details about Credential usage, follow the instructions in the [Credential System](https://docs.k0rdent.io/latest/admin/access/credentials/index.md). For other providers, see the specific credential setup instructions for your [target infrastructure](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/index.md).
 
-Once the `Credential` is ready, you can proceed with [Deploying Clusters in Region](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/deploying-clusters-in-region/index.md).
+Once the `Credential` is ready, you can proceed with [Deploying Clusters in Region](https://docs.k0rdent.io/latest/admin/regional-clusters/deploying-clusters-in-region/index.md).

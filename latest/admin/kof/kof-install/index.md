@@ -8,11 +8,11 @@ KOF may be installed using different options for each aspect:
 | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Cloud**                                                                                                  | AWS / Azure / OpenStack and others                                                                                                                                                                                                                                                                                  |
 | **Air Gap**                                                                                                | Enabled / Disabled                                                                                                                                                                                                                                                                                                  |
-| **[Multi-tenancy](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-multi-tenancy/index.md)** with SSO and ACL | Enabled / Disabled                                                                                                                                                                                                                                                                                                  |
-| **[Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md)** integration                  | Enabled / Disabled                                                                                                                                                                                                                                                                                                  |
-| **Connect clusters**                                                                                       | - [Istio](#istio) - [Auto DNS](#dns-auto-config) - [Manual DNS](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/#manual-dns-config)                                                                                                                                                                      |
-| **KOF Regional**                                                                                           | - [its own ClusterDeployment](#regional-cluster) - shared with [KCM Region](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-kcm-region/index.md) - shared with Management ([Regionless](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#regionless)) - just a ConfigMap                                        |
-| Store KOF data **from Management to**                                                                      | - [Management](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management) - [Regional](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-regional) - [Third-party](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-third-party) - None |
+| **[Multi-tenancy](https://docs.k0rdent.io/latest/admin/kof/kof-multi-tenancy/index.md)** with SSO and ACL | Enabled / Disabled                                                                                                                                                                                                                                                                                                  |
+| **[Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md)** integration                  | Enabled / Disabled                                                                                                                                                                                                                                                                                                  |
+| **Connect clusters**                                                                                       | - [Istio](#istio) - [Auto DNS](#dns-auto-config) - [Manual DNS](https://docs.k0rdent.io/latest/admin/kof/kof-verification/#manual-dns-config)                                                                                                                                                                      |
+| **KOF Regional**                                                                                           | - [its own ClusterDeployment](#regional-cluster) - shared with [KCM Region](https://docs.k0rdent.io/latest/admin/kof/kof-kcm-region/index.md) - shared with Management ([Regionless](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#regionless)) - just a ConfigMap                                        |
+| Store KOF data **from Management to**                                                                      | - [Management](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management) - [Regional](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-regional) - [Third-party](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-third-party) - None |
 
 Each aspect is independent of the others with the only exception being: the regionless setup always stores KOF data from all clusters (including the management cluster) to the management cluster.
 
@@ -22,19 +22,19 @@ It's better to select the right option for each aspect from the start.
 
 Before beginning KOF installation, you should have the following components in place:
 
-- A k0rdent management cluster - You can get instructions to create one in the [quickstart guide](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
-- You will also need your infrastructure provider credentials, such as those shown in the [guide for AWS](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-aws/index.md).
+- A k0rdent management cluster - You can get instructions to create one in the [quickstart guide](https://docs.k0rdent.io/latest/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
+- You will also need your infrastructure provider credentials, such as those shown in the [guide for AWS](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-aws/index.md).
   - Note that you should skip the "Create your `ClusterDeployment`" and later sections.
 - Finally, select one of the options:
   - [DNS auto-config](#dns-auto-config) to automate the process for all regional clusters.
-  - [Manual DNS config](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/#manual-dns-config) is applied later for each regional cluster separately and manually.
+  - [Manual DNS config](https://docs.k0rdent.io/latest/admin/kof/kof-verification/#manual-dns-config) is applied later for each regional cluster separately and manually.
   - [Istio](#istio) service mesh for secure connectivity between clusters. This is the only option which does not need access to create external DNS records for service endpoints such as `kof.example.com`.
 
-For information on long-term storage planning, review the [KOF Retention and Replication](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md) guide.
+For information on long-term storage planning, review the [KOF Retention and Replication](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md) guide.
 
 ### DNS auto-config
 
-To avoid [manual configuration of DNS records](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/#manual-dns-config) for service endpoints later, you can automate the process now using [external-dns](https://kubernetes-sigs.github.io/external-dns/latest/). Examples by cloud provider:
+To avoid [manual configuration of DNS records](https://docs.k0rdent.io/latest/admin/kof/kof-verification/#manual-dns-config) for service endpoints later, you can automate the process now using [external-dns](https://kubernetes-sigs.github.io/external-dns/latest/). Examples by cloud provider:
 
 AWS
 
@@ -98,7 +98,7 @@ For example the `external-dns-openstack-credentials` could be created by applyin
 
 ### Istio
 
-If you've selected to skip both [DNS auto-config](#dns-auto-config) now and [Manual DNS config](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/#manual-dns-config) later, you can apply these steps to enable the [Istio](https://istio.io/) service mesh:
+If you've selected to skip both [DNS auto-config](#dns-auto-config) now and [Manual DNS config](https://docs.k0rdent.io/latest/admin/kof/kof-verification/#manual-dns-config) later, you can apply these steps to enable the [Istio](https://istio.io/) service mesh:
 
 Istio
 
@@ -115,7 +115,7 @@ Istio
    kubectl label namespace kof istio-injection=enabled
    ```
 
-1. If you want to enable the [Regionless](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#regionless) setup with Istio, add few `--set` lines from that section to the step 4 below.
+1. If you want to enable the [Regionless](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#regionless) setup with Istio, add few `--set` lines from that section to the step 4 below.
 
 1. Install the `k0rdent/istio` charts to the management cluster:
 
@@ -137,7 +137,7 @@ Istio
 
 Note
 
-Grafana installation and automatic configuration are now disabled in KOF by default. Please check the [Using KOF without Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/index.md) and [Grafana in KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md) guides.
+Grafana installation and automatic configuration are now disabled in KOF by default. Please check the [Using KOF without Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-using/index.md) and [Grafana in KOF](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md) guides.
 
 ## Management Cluster
 
@@ -145,7 +145,7 @@ To install KOF on the management cluster, look through the default values of the
 
 1. Create an empty `kof-values.yaml` file.
 
-1. Check requirements to the [storage class](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#storage-class-requirements-for-victoriametrics-cluster).
+1. Check requirements to the [storage class](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#storage-class-requirements-for-victoriametrics-cluster).
 
    If you want to use a [default storage class](https://kubernetes.io/docs/concepts/storage/storage-classes/#default-storageclass), but `kubectl get sc` shows no `(default)`, create it. Otherwise you can use a non-default storage class in the `kof-values.yaml` file:
 
@@ -239,7 +239,7 @@ To install KOF on the management cluster, look through the default values of the
 
    To enable the Regionless setup:
 
-   Append the values from the [Regionless](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#regionless) section now.
+   Append the values from the [Regionless](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#regionless) section now.
 
    Self-signed / insecure TLS:
 
@@ -284,7 +284,7 @@ To install KOF on the management cluster, look through the default values of the
 
    For example, if all your regional clusters will use OpenStack, you may set the OpenStack-specific values described in step 10 of the [Regional Cluster](#regional-cluster) section under the `storage:` key here.
 
-   See also the [KOF Retention and Replication](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md) guide.
+   See also the [KOF Retention and Replication](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md) guide.
 
    To customize collectors for all child clusters at once now:
 
@@ -300,7 +300,7 @@ To install KOF on the management cluster, look through the default values of the
 
    Check the [examples of OpenTelemetry collectors custom configuration](https://github.com/k0rdent/kof/blob/v1.10.0/docs/collectors.md#example).
 
-1. If you're upgrading KOF from an earlier version, check the [Upgrading KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/index.md) guide.
+1. If you're upgrading KOF from an earlier version, check the [Upgrading KOF](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/index.md) guide.
 
 1. Using Gateway API instead of deprecated Nginx Ingress
 
@@ -335,15 +335,15 @@ To install KOF on the management cluster, look through the default values of the
    kubectl get pod -n kof
    ```
 
-1. Check options to store metrics of the management cluster in the [Storing KOF data](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/index.md) guide.
+1. Check options to store metrics of the management cluster in the [Storing KOF data](https://docs.k0rdent.io/latest/admin/kof/kof-storing/index.md) guide.
 
 ## Regional Cluster
 
-If you have not applied the [Regionless](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#regionless) setup option, you need one or more regional clusters.
+If you have not applied the [Regionless](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#regionless) setup option, you need one or more regional clusters.
 
 Note
 
-To use the similarly named [KCM Regional Clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) with KOF, please apply the [KCM Region With KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-kcm-region/index.md) guide on top of the steps below.
+To use the similarly named [KCM Regional Clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) with KOF, please apply the [KCM Region With KOF](https://docs.k0rdent.io/latest/admin/kof/kof-kcm-region/index.md) guide on top of the steps below.
 
 To install KOF on the regional cluster, apply this example for AWS, or use it as a reference:
 
@@ -542,13 +542,13 @@ To install KOF on the regional cluster, apply this example for AWS, or use it as
 
 1. This `ClusterDeployment` uses propagation of its `.metadata.labels` to the resulting `Cluster` because there are no `.spec.config.clusterLabels` here. If you add them, please copy `.metadata.labels` as well.
 
-1. The `aws-standalone-cp` template provides the [default storage class](https://kubernetes.io/docs/concepts/storage/storage-classes/#default-storageclass) `ebs-csi-default-sc` for AWS. The [k0rdent quickstart guide](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-azure/#create-the-configmap-resource-template-object) provides the default storage class `managed-csi` for Azure. If you want to use a non-default storage class, add it to the `regional-cluster.yaml` file in the `.spec.config.clusterAnnotations`:
+1. The `aws-standalone-cp` template provides the [default storage class](https://kubernetes.io/docs/concepts/storage/storage-classes/#default-storageclass) `ebs-csi-default-sc` for AWS. The [k0rdent quickstart guide](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-azure/#create-the-configmap-resource-template-object) provides the default storage class `managed-csi` for Azure. If you want to use a non-default storage class, add it to the `regional-cluster.yaml` file in the `.spec.config.clusterAnnotations`:
 
    ```
    k0rdent.mirantis.com/kof-storage-class: <EXAMPLE_STORAGE_CLASS>
    ```
 
-1. The `kof-operator` creates and configures `PromxyServerGroup` and `GrafanaDatasource` (if [enabled](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md)) [automatically](https://github.com/k0rdent/kof/blob/v1.10.0/kof-operator/internal/controller/clusterdeployment_kof_cluster_role.go). It uses the endpoints listed below by default. If you want to disable the built-in metrics, logs, and traces to use your own existing instances instead, add custom endpoints to the `regional-cluster.yaml` file in the `.spec.config.clusterAnnotations`:
+1. The `kof-operator` creates and configures `PromxyServerGroup` and `GrafanaDatasource` (if [enabled](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md)) [automatically](https://github.com/k0rdent/kof/blob/v1.10.0/kof-operator/internal/controller/clusterdeployment_kof_cluster_role.go). It uses the endpoints listed below by default. If you want to disable the built-in metrics, logs, and traces to use your own existing instances instead, add custom endpoints to the `regional-cluster.yaml` file in the `.spec.config.clusterAnnotations`:
 
    Endpoints
 
@@ -629,7 +629,7 @@ To install KOF on the regional cluster, apply this example for AWS, or use it as
          replicaCount: 2
    ```
 
-   See also the [KOF Retention and Replication](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md) guide.
+   See also the [KOF Retention and Replication](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md) guide.
 
    OpenStack extra requirement for DNS auto-config
 
@@ -691,7 +691,7 @@ To install KOF on the regional cluster, apply this example for AWS, or use it as
 
 Note
 
-To use the new [KCM Regional Clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) with KOF, please apply the [KCM Region With KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-kcm-region/index.md) guide on top of the steps below.
+To use the new [KCM Regional Clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) with KOF, please apply the [KCM Region With KOF](https://docs.k0rdent.io/latest/admin/kof/kof-kcm-region/index.md) guide on top of the steps below.
 
 To install KOF on the actual cluster to be monitored, apply this example for AWS, or use it as a reference:
 
@@ -828,7 +828,7 @@ To install KOF on the actual cluster to be monitored, apply this example for AWS
        k0rdent.mirantis.com/istio-role: member
    ```
 
-   There is no need to create a gateway in the child cluster using the `k0rdent.mirantis.com/istio-gateway: "true"` label. The child cluster uses the gateway in the regional cluster to [store KOF data](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/index.md).
+   There is no need to create a gateway in the child cluster using the `k0rdent.mirantis.com/istio-gateway: "true"` label. The child cluster uses the gateway in the regional cluster to [store KOF data](https://docs.k0rdent.io/latest/admin/kof/kof-storing/index.md).
 
 1. This `ClusterDeployment` uses propagation of its `.metadata.labels` to the resulting `Cluster` because there are no `.spec.config.clusterLabels` here. If you add them, please copy `.metadata.labels` as well.
 
@@ -895,4 +895,4 @@ To install KOF on the actual cluster to be monitored, apply this example for AWS
      cld -n kcm-system $CHILD_CLUSTER_NAME
    ```
 
-Now that you have installed KOF, please [verify it](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/index.md).
+Now that you have installed KOF, please [verify it](https://docs.k0rdent.io/latest/admin/kof/kof-verification/index.md).

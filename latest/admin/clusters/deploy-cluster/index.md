@@ -23,11 +23,11 @@ Follow these steps to deploy a standalone Kubernetes cluster tailored to your sp
 
    If the `Credential` you need doesn't yet exist, go ahead and create it.
 
-   Start by creating a `Credential` object that includes all required authentication details for your chosen infrastructure provider. Follow the instructions in the [chapter about credential management](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/index.md), as well as the specific instructions for your [target infrastructure](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/index.md).
+   Start by creating a `Credential` object that includes all required authentication details for your chosen infrastructure provider. Follow the instructions in the [chapter about credential management](https://docs.k0rdent.io/latest/admin/access/credentials/index.md), as well as the specific instructions for your [target infrastructure](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/index.md).
 
    Note
 
-   A `Credential` may optionally specify the `spec.region` field. When set, all `ClusterDeployment` objects that reference this `Credential` will be deployed to the corresponding regional cluster. Learn more in [Creating a Credential in a Region](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/creating-credential-in-region/index.md).
+   A `Credential` may optionally specify the `spec.region` field. When set, all `ClusterDeployment` objects that reference this `Credential` will be deployed to the corresponding regional cluster. Learn more in [Creating a Credential in a Region](https://docs.k0rdent.io/latest/admin/regional-clusters/creating-credential-in-region/index.md).
 
    Tip
 
@@ -72,7 +72,7 @@ Follow these steps to deploy a standalone Kubernetes cluster tailored to your sp
    kubectl describe clustertemplate aws-standalone-cp-1-0-43 -n kcm-system
    ```
 
-1. [Optional] Create `ClusterAuthentication` object to configure authentication for the kubernetes cluster. For details about the IAM configuration, see [Cluster Identity and Authorization Management](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-iam-setup/index.md).
+1. [Optional] Create `ClusterAuthentication` object to configure authentication for the kubernetes cluster. For details about the IAM configuration, see [Cluster Identity and Authorization Management](https://docs.k0rdent.io/latest/admin/clusters/cluster-iam-setup/index.md).
 
 1. Create a ClusterDeployment YAML Configuration
 
@@ -101,7 +101,7 @@ Follow these steps to deploy a standalone Kubernetes cluster tailored to your sp
        <cluster-configuration>
    ```
 
-   You will of course want to replace the placeholders with actual values. (For more information about `dryRun` see [Understanding the Dry Run](https://docs.k0rdent.io/v1.13.0/appendix/appendix-dryrun/index.md).) For example, this is a simple AWS infrastructure provider `ClusterDeployment`:
+   You will of course want to replace the placeholders with actual values. (For more information about `dryRun` see [Understanding the Dry Run](https://docs.k0rdent.io/latest/appendix/appendix-dryrun/index.md).) For example, this is a simple AWS infrastructure provider `ClusterDeployment`:
 
    ```
    apiVersion: k0rdent.mirantis.com/v1beta1
@@ -125,7 +125,7 @@ Follow these steps to deploy a standalone Kubernetes cluster tailored to your sp
          rootVolumeSize: 32
    ```
 
-   > NOTE * The `.spec.credential` value should match the `.metadata.name` value of a created `Credential` object. * The `.spec.clusterAuth` value should match the `.metadata.name` value of the `ClusterAuthentication` object. For more information about authentication configuration in k0rdent follow [Cluster Identity and Authorization Management](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-iam-setup/index.md).
+   > NOTE * The `.spec.credential` value should match the `.metadata.name` value of a created `Credential` object. * The `.spec.clusterAuth` value should match the `.metadata.name` value of the `ClusterAuthentication` object. For more information about authentication configuration in k0rdent follow [Cluster Identity and Authorization Management](https://docs.k0rdent.io/latest/admin/clusters/cluster-iam-setup/index.md).
 
    Tip
 

@@ -117,4 +117,4 @@ PolicyRule:
 
 Creating `ServiceTemplate` objects enables new workloads on created clusters, so this is something that you will want to keep track of, either enabling creation on a case-by-case basis or keeping that as something to be handled by admins in the `kcm-system` namespace.
 
-For more information on the `ClusterRoles` available in k0rdent see the [roles summary](https://docs.k0rdent.io/v1.13.0/admin/access/rbac/roles-summary/index.md).
+For more information on the `ClusterRoles` available in k0rdent see the [roles summary](https://docs.k0rdent.io/latest/admin/access/rbac/roles-summary/index.md).

@@ -48,7 +48,7 @@ By default, the following PVCs are deployed across the nodes:
 
 - **vmstorage-db**: 10Gi per node Each node is provisioned with its own `vmstorage-db` PVC for storing Victoria Metrics data.
 - **vmselect-cachedir**: 2Gi per node Each node has a dedicated `vmselect-cachedir` PVC for caching in VMSelect.
-- **grafana-vm-pvc**: 1Gi Used for Grafana, if [enabled](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md).
+- **grafana-vm-pvc**: 1Gi Used for Grafana, if [enabled](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md).
 
 ## Recommendations for Cluster Scaling
 

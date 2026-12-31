@@ -14,7 +14,7 @@ The `StateManagementProvider` ensures that `ServiceSet` objects produced by k0rd
 - **Suspend Capability**: Can temporarily suspend provider reconciliation
 - **RBAC Management**: Automatically manages required RBAC permissions
 
-It is also possible to [Build Your Own KSM Provider](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-byo-provider/index.md)
+It is also possible to [Build Your Own KSM Provider](https://docs.k0rdent.io/latest/admin/ksm/ksm-byo-provider/index.md)
 
 Here is an example of built-in `StateManagementProvider` object:
 

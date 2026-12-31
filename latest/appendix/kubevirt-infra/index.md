@@ -2,7 +2,7 @@
 
 Note
 
-The KubeVirt provider is available starting from k0rdent 1.7.0. See [Enable KubeVirt Provider](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-1-7-0/#enable-kubevirt-provider) for instructions on how to enable the KubeVirt provider on an existing management cluster after upgrading to 1.7.0.
+The KubeVirt provider is available starting from k0rdent 1.7.0. See [Enable KubeVirt Provider](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-1-7-0/#enable-kubevirt-provider) for instructions on how to enable the KubeVirt provider on an existing management cluster after upgrading to 1.7.0.
 
 k0rdent supports using KubeVirt to create and manage clusters backed by [KubeVirt](https://kubevirt.io/) virtual machines (VMs). For KubeVirt deployments you must prepare a dedicated infrastructure cluster that will host the KubeVirt VMs (**the KubeVirt Infrastructure Cluster**). In most cases this cluster is different from the management or regional cluster, which is useful when the management or regional cluster must remain isolated from heavy VM workloads.
 
@@ -47,7 +47,7 @@ The KubeVirt Infrastructure Cluster must meet the following requirements:
 
 1. **Create the namespace where the cluster will be deployed**
 
-   Due to a [known issue in the KubeVirt CAPI provider](https://docs.k0rdent.io/v1.13.0/troubleshooting/known-issues-kubevirt/#the-kubevirtcluster-deployment-fails-on-proto-integer-overflow-error), the namespace where workload clusters are deployed must be created in advance.
+   Due to a [known issue in the KubeVirt CAPI provider](https://docs.k0rdent.io/latest/troubleshooting/known-issues-kubevirt/#the-kubevirtcluster-deployment-fails-on-proto-integer-overflow-error), the namespace where workload clusters are deployed must be created in advance.
 
    For example, to create the `kcm-system` namespace, run:
 

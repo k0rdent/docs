@@ -2,9 +2,9 @@
 
 In this QuickStart guide, we'll be gathering information and performing preparatory steps to enable k0rdent (running on your management node) to manage clusters on Amazon Web Services (AWS), and we'll deploy our first child cluster.
 
-As noted in the [Guide to QuickStarts](https://docs.k0rdent.io/v1.13.0/quickstarts/index.md), you'll need administrative access to an AWS account to complete this step. If you haven't yet created a management node and installed k0rdent, go back to [QuickStart 1 - Management node and cluster](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
+As noted in the [Guide to QuickStarts](https://docs.k0rdent.io/latest/quickstarts/index.md), you'll need administrative access to an AWS account to complete this step. If you haven't yet created a management node and installed k0rdent, go back to [QuickStart 1 - Management node and cluster](https://docs.k0rdent.io/latest/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
 
-Note that if you have already done one of the other quickstarts, such as our Azure QuickStart ([QuickStart 2 - Azure target environment](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-azure/index.md)), you can use the same management cluster, continuing here with steps to add the ability to manage clusters on AWS. The k0rdent management cluster can accommodate multiple provider and credential setups, enabling management of multiple infrastructures. And even if your management node is external to AWS (for example, it could be on an Azure virtual machine), as long as you permit outbound traffic to all IP addresses from the management node, this should work fine. A big benefit of k0rdent is that it provides a single point of control and visibility across multiple clusters on multiple clouds and infrastructures.
+Note that if you have already done one of the other quickstarts, such as our Azure QuickStart ([QuickStart 2 - Azure target environment](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-azure/index.md)), you can use the same management cluster, continuing here with steps to add the ability to manage clusters on AWS. The k0rdent management cluster can accommodate multiple provider and credential setups, enabling management of multiple infrastructures. And even if your management node is external to AWS (for example, it could be on an Azure virtual machine), as long as you permit outbound traffic to all IP addresses from the management node, this should work fine. A big benefit of k0rdent is that it provides a single point of control and visibility across multiple clusters on multiple clouds and infrastructures.
 
 Note
 
@@ -16,7 +16,7 @@ Note
 
 If you're working on a shared AWS account, please ensure that the k0rdent user is not already set up before creating a new one.
 
-Creating a k0rdent user with minimal required permissions is one of several principle-of-least-privilege mechanisms used to help ensure security as organizations work with Kubernetes at progressively greater scales. For more on k0rdent security best practices, please see the [Administrator Guide](https://docs.k0rdent.io/v1.13.0/admin/index.md).
+Creating a k0rdent user with minimal required permissions is one of several principle-of-least-privilege mechanisms used to help ensure security as organizations work with Kubernetes at progressively greater scales. For more on k0rdent security best practices, please see the [Administrator Guide](https://docs.k0rdent.io/latest/admin/index.md).
 
 ## Install the AWS CLI
 
@@ -225,7 +225,7 @@ Next, we create a `Secret` containing credentials for the k0rdent user and apply
 
 Note
 
-The `Secret` name, in this case, needs to be exactly `aws-cluster-identity-secret`. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+The `Secret` name, in this case, needs to be exactly `aws-cluster-identity-secret`. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
 ```
 apiVersion: v1
@@ -307,7 +307,7 @@ Now we create the k0rdent Cluster Identity resource template `ConfigMap`. As in 
 
 Note
 
-The `ConfigMap` name, in this case, needs to be exactly `aws-cluster-identity-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+The `ConfigMap` name, in this case, needs to be exactly `aws-cluster-identity-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
 ```
 apiVersion: v1
@@ -456,7 +456,7 @@ clusterdeployment.k0rdent.mirantis.com "my-aws-clusterdeployment1" deleted
 
 Now that you've finished the k0rdent QuickStart, we have some suggestions for what to do next:
 
-Check out the [Administrator Guide](https://docs.k0rdent.io/v1.13.0/admin/index.md) ...
+Check out the [Administrator Guide](https://docs.k0rdent.io/latest/admin/index.md) ...
 
 - For a more detailed view of k0rdent setup for production
 - For details about setting up k0rdent to manage clusters on VMware and OpenStack

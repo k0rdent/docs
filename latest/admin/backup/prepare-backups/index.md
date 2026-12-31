@@ -6,7 +6,7 @@ The following instructions are tailored for AWS. Please adapt them to your chose
 
 Before you create a manual one-off or scheduled backup, review the steps below and update your configuration accordingly:
 
-1. Verify whether the `velero` plugins have been installed as suggested in [Velero installation](https://docs.k0rdent.io/v1.13.0/admin/backup/customization/#velero-installation). If the `velero` plugins with the desired [storage option](https://velero.io/docs/supported-providers/) are already configured, please skip the next step.
+1. Verify whether the `velero` plugins have been installed as suggested in [Velero installation](https://docs.k0rdent.io/latest/admin/backup/customization/#velero-installation). If the `velero` plugins with the desired [storage option](https://velero.io/docs/supported-providers/) are already configured, please skip the next step.
 
 1. If no `velero` plugins have yet been installed in your k0rdent cluster, start by editing the `kcm` `management` object so that the velero plugin details are filled in under `spec.core.kcm`:
 
@@ -36,7 +36,7 @@ Before you create a manual one-off or scheduled backup, review the steps below a
      # ...
    ```
 
-   For the [regional cluster](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) case, edit the corresponding `region` object in a similar way:
+   For the [regional cluster](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) case, edit the corresponding `region` object in a similar way:
 
    ```
    kubectl edit regions <region-name>
@@ -141,7 +141,7 @@ Before you create a manual one-off or scheduled backup, review the steps below a
    EOF
    ```
 
-   For the [regional cluster](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) case, do exactly this step on the regional cluster.
+   For the [regional cluster](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) case, do exactly this step on the regional cluster.
 
    Note, that all of the management and regional cluster must have the same `BackupStorageLocation` specification with the same credentials.
 

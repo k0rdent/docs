@@ -6,13 +6,13 @@ Follow these steps to set up a k0smotron-hosted control plane on vSphere.
 
    Before you start, make sure you have the following:
 
-   - A management Kubernetes cluster (Kubernetes v1.28+) deployed on vSphere with [k0rdent installed](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md).
+   - A management Kubernetes cluster (Kubernetes v1.28+) deployed on vSphere with [k0rdent installed](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md).
 
    All control plane components for managed clusters will reside in the management cluster, so make sure the management cluster has sufficient resources (CPU, memory, and storage) to handle these workloads.
 
 1. Create the `ClusterDeployment` Manifest
 
-   The `ClusterDeployment` manifest for vSphere-hosted control planes is similar to standalone control plane deployments. For a detailed list of parameters, refer to our discussion of [Template parameters for vSphere](https://docs.k0rdent.io/v1.13.0/reference/template/template-vsphere/index.md).
+   The `ClusterDeployment` manifest for vSphere-hosted control planes is similar to standalone control plane deployments. For a detailed list of parameters, refer to our discussion of [Template parameters for vSphere](https://docs.k0rdent.io/latest/reference/template/template-vsphere/index.md).
 
    Important
 
@@ -72,4 +72,4 @@ Follow these steps to set up a k0smotron-hosted control plane on vSphere.
          kube-vip.io/loadbalancerIPs: "172.16.0.10"
    ```
 
-For more information on these parameters, see the [Template reference for vsphere](https://docs.k0rdent.io/v1.13.0/reference/template/template-vsphere/index.md).
+For more information on these parameters, see the [Template reference for vsphere](https://docs.k0rdent.io/latest/reference/template/template-vsphere/index.md).

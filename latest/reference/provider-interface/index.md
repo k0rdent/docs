@@ -157,6 +157,6 @@ kubectl describe pi cluster-api-provider-aws
 
 ## Related Documentation
 
-- [Cluster Identity Distribution](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/cluster-identity-distribution/index.md) — how `ProviderInterface` enables credential propagation across namespaces and regions
-- [Credentials Propagation](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/credentials-propagation/index.md) — broader credentials management overview
-- [Bring Your Own Templates](https://docs.k0rdent.io/v1.13.0/reference/template/template-byo/index.md) — creating custom provider templates that include a `ProviderInterface`
+- [Cluster Identity Distribution](https://docs.k0rdent.io/latest/admin/access/credentials/cluster-identity-distribution/index.md) — how `ProviderInterface` enables credential propagation across namespaces and regions
+- [Credentials Propagation](https://docs.k0rdent.io/latest/admin/access/credentials/credentials-propagation/index.md) — broader credentials management overview
+- [Bring Your Own Templates](https://docs.k0rdent.io/latest/reference/template/template-byo/index.md) — creating custom provider templates that include a `ProviderInterface`

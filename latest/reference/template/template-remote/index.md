@@ -67,7 +67,7 @@ Enabling encryption at rest affects newly written data. Existing etcd objects ar
 ### K0s Parameters
 
 - `k0s.version` (string): Specifies the version of the k0s Kubernetes distribution. Example: `"v1.32.2+k0s.0"`.
-- `k0s.arch` (string): Defines K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
+- `k0s.arch` (string): Defines K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
 - `k0s.api.extraArgs`: Additional arguments to pass to the Kubernetes API server. Example: `{"--some-arg": "value"}`.
 - `k0s.api.sans` (array of strings): Extra Subject Alternative Names (IP addresses or DNS names) for the Kubernetes API server certificate, in addition to the ones k0smotron generates. Values must be unique. Example: `["203.0.113.10"]`.
 - `k0s.network`: Network settings for the k0s cluster. Example: `{"dns": "8.8.8.8"}`.

@@ -12,7 +12,7 @@ To solve these problems in k0rdent we're using the Sveltos controller, which can
 
 Note
 
-CCM template examples can be found in `*-credentials.yaml` [here](https://github.com/k0rdent/kcm/tree/main/config/dev). Look for the `ConfigMap` object that has the `projectsveltos.io/template: "true"` annotation and `*-resource-template` as the object name. This `ConfigMap` name needs to follow a specific pattern. See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+CCM template examples can be found in `*-credentials.yaml` [here](https://github.com/k0rdent/kcm/tree/main/config/dev). Look for the `ConfigMap` object that has the `projectsveltos.io/template: "true"` annotation and `*-resource-template` as the object name. This `ConfigMap` name needs to follow a specific pattern. See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
 This eliminates the need to pass anything credentials-related to `cloud-init` and makes it possible to rotate credentials automatically without the need for instance redeployment.
 
@@ -80,11 +80,11 @@ The KCM controller copies the specified `Credential` objects from the **system n
 
 Note
 
-Starting from v1.5.0 KCM controller also copies all the cluster identity resources and all the referenced identity objects across namespaces. Follow [Cluster Identity Distribution System](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/cluster-identity-distribution/index.md) for details.
+Starting from v1.5.0 KCM controller also copies all the cluster identity resources and all the referenced identity objects across namespaces. Follow [Cluster Identity Distribution System](https://docs.k0rdent.io/latest/admin/access/credentials/cluster-identity-distribution/index.md) for details.
 
 Info
 
-Access rules can also include `Cluster` and `Service` Template Chains (`ClusterTemplateChain` objects and `ServiceTemplateChain` objects) to distribute templates to target namespaces. For more details, read: [Template Life Cycle Management](https://docs.k0rdent.io/v1.13.0/reference/template/index.md).
+Access rules can also include `Cluster` and `Service` Template Chains (`ClusterTemplateChain` objects and `ServiceTemplateChain` objects) to distribute templates to target namespaces. For more details, read: [Template Life Cycle Management](https://docs.k0rdent.io/latest/reference/template/index.md).
 
 ### How to Configure Credential Distribution
 
@@ -117,7 +117,7 @@ In this example, the `aws-demo` and `azure-demo` `Credential` objects will be di
 
 Note
 
-The previous configuration format, which lists `Credential` names in the `credentials` field of an access rule, is deprecated but still supported for backward compatibility. For details, see [Access Management Resource](https://docs.k0rdent.io/v1.13.0/admin/access/accessmanagement/#backward-compatibility).
+The previous configuration format, which lists `Credential` names in the `credentials` field of an access rule, is deprecated but still supported for backward compatibility. For details, see [Access Management Resource](https://docs.k0rdent.io/latest/admin/access/accessmanagement/#backward-compatibility).
 
 ### Regional Credential Distribution
 
@@ -146,7 +146,7 @@ and `AWSClusterStaticIdentity` references the `aws-cluster-identity-secret` secr
 
 Note
 
-The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
 ```
 apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
@@ -165,4 +165,4 @@ The KCM controller will do the following:
 
 Warning
 
-For Cluster Identity distribution to function correctly, the corresponding ProviderInterface must be properly configured. Providers included with k0rdent already have a preconfigured ProviderInterface as part of the ProviderTemplate. If you are using a custom or Bring-Your-Own provider, you must properly configure the ProviderInterface to enable Cluster Identity distribution. For detailed instructions, refer to the [Cluster Identity Distribution System](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/cluster-identity-distribution/index.md) documentation.
+For Cluster Identity distribution to function correctly, the corresponding ProviderInterface must be properly configured. Providers included with k0rdent already have a preconfigured ProviderInterface as part of the ProviderTemplate. If you are using a custom or Bring-Your-Own provider, you must properly configure the ProviderInterface to enable Cluster Identity distribution. For detailed instructions, refer to the [Cluster Identity Distribution System](https://docs.k0rdent.io/latest/admin/access/credentials/cluster-identity-distribution/index.md) documentation.

@@ -2,9 +2,9 @@
 
 ## Overview
 
-k0rdent enables configuring HTTP/HTTPS proxy settings for all default CAPI providers deployed by the `kcm`, using a **single Kubernetes Secret**. The proxy configuration is propagated automatically from the `kcm` chart to all underlying provider charts and to the `kcm-regional` chart (see [Components segregation](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/components-segregation/index.md)), with fine-grained opt-in controls per chart.
+k0rdent enables configuring HTTP/HTTPS proxy settings for all default CAPI providers deployed by the `kcm`, using a **single Kubernetes Secret**. The proxy configuration is propagated automatically from the `kcm` chart to all underlying provider charts and to the `kcm-regional` chart (see [Components segregation](https://docs.k0rdent.io/latest/admin/regional-clusters/components-segregation/index.md)), with fine-grained opt-in controls per chart.
 
-The `kcm-regional` chart proxy configuration affects only the [telemetry](https://docs.k0rdent.io/v1.13.0/appendix/telemetry/index.md) collection.
+The `kcm-regional` chart proxy configuration affects only the [telemetry](https://docs.k0rdent.io/latest/appendix/telemetry/index.md) collection.
 
 The `kcm` controller itself **does not proxy any requests**, as all its interactions are limited to the Kubernetes API and local cluster resources.
 
@@ -76,11 +76,11 @@ global:
 
 ### Secret Propagation
 
-The `Secret` object automatically propagates to all of the existing [regional](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) clusters.
+The `Secret` object automatically propagates to all of the existing [regional](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) clusters.
 
 ## CAPI Provider Charts
 
-See: [Extended Management Configuration](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuration-guide).
+See: [Extended Management Configuration](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuration-guide).
 
 ### Enablement Flag
 
@@ -160,7 +160,7 @@ This ensures compatibility with applications that are case-sensitive when readin
 
 ## `kcm-regional` Chart
 
-See: [Extended Management Configuration](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-telemetry).
+See: [Extended Management Configuration](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-telemetry).
 
 ### Enablement Flags
 
@@ -195,7 +195,7 @@ Unlike CAPI providers, `kcm-regional`:
 
 If the conditions below are met:
 
-1. Telemetry collection is enabled (See: [Telemetry Modes](https://docs.k0rdent.io/v1.13.0/appendix/telemetry/modes/index.md))
+1. Telemetry collection is enabled (See: [Telemetry Modes](https://docs.k0rdent.io/latest/appendix/telemetry/modes/index.md))
 1. Telemetry mode is set to `online`
 1. `.Values.telemetry.controller.proxy.enabled` is `true`
 

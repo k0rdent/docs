@@ -87,7 +87,7 @@ spec:
 
 Note
 
-See [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/v1.13.0/user/services/beach-head/#deployment-of-beach-head-services) for how to use beach-head services with ClusterDeployment.
+See [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/latest/user/services/beach-head/#deployment-of-beach-head-services) for how to use beach-head services with ClusterDeployment.
 
 Now create the following `global-ingress` `MultiClusterService` object:
 
@@ -116,15 +116,15 @@ If the `MultiClusterService` matches a `ClusterDeployment` in a namespace other 
 
 ### Configuring Custom Values
 
-Refer to "Configuring Custom Values" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/v1.13.0/user/services/beach-head/#deployment-of-beach-head-services) for more information on using custom values.
+Refer to "Configuring Custom Values" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/latest/user/services/beach-head/#deployment-of-beach-head-services) for more information on using custom values.
 
 ### Templating Custom Values
 
-Refer to "Templating Custom Values" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/v1.13.0/user/services/beach-head/#configuring-custom-values) for more information about dynamic custom values.
+Refer to "Templating Custom Values" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/latest/user/services/beach-head/#configuring-custom-values) for more information about dynamic custom values.
 
 ### Service Dependencies
 
-Refer to "Service Dependencies" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/v1.13.0/user/services/beach-head/#service-dependencies) for more information about service depedencies. The only difference compared to a `ClusterDeployment` is that when using service dependencies in a `MultiClusterService` object, the dependencies will be evaluated separately for each of the matching clusters.
+Refer to "Service Dependencies" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/latest/user/services/beach-head/#service-dependencies) for more information about service depedencies. The only difference compared to a `ClusterDeployment` is that when using service dependencies in a `MultiClusterService` object, the dependencies will be evaluated separately for each of the matching clusters.
 
 ### Services Priority and Conflict
 
@@ -201,7 +201,7 @@ spec:
 
 In this example, for all matching clusters, `ingress-nginx` and `postgres-operators` defined by `mcs2` will not be deployed until `cert-manager` defined by `mcs1` has been successfully deployed.
 
-Both `dependsOn` between services within a `ClusterDeployment`/`MultiClusterService` and sequential upgrades through a `ServiceTemplateChain` gate on the service reaching `state == Deployed`. That state reflects the verifier's confirmation that the workload is actually healthy on the child cluster, not merely that Sveltos accepted the release. Dependent services and next chain steps advance only after the current service is verified. See [Service State Verification](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-service-state-verification/index.md) for the mechanics.
+Both `dependsOn` between services within a `ClusterDeployment`/`MultiClusterService` and sequential upgrades through a `ServiceTemplateChain` gate on the service reaching `state == Deployed`. That state reflects the verifier's confirmation that the workload is actually healthy on the child cluster, not merely that Sveltos accepted the release. Dependent services and next chain steps advance only after the current service is verified. See [Service State Verification](https://docs.k0rdent.io/latest/admin/ksm/ksm-service-state-verification/index.md) for the mechanics.
 
 On upgrades, `dependsOn` also gates on versions, both within a single `ClusterDeployment`/`MultiClusterService` and across `MultiClusterService` objects. A service satisfies its dependents only when all of the following are true:
 
@@ -342,4 +342,4 @@ status:
 
 ## Parameter List
 
-Refer to "Parameter List" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/v1.13.0/user/services/beach-head/#deployment-of-beach-head-services) for more information.
+Refer to "Parameter List" in [Deploy beach-head Services using Cluster Deployment](https://docs.k0rdent.io/latest/user/services/beach-head/#deployment-of-beach-head-services) for more information.

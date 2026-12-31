@@ -6,7 +6,7 @@ Follow these steps to set up a k0smotron-hosted control plane on Google Cloud:
 
    Before you start, make sure you have the following:
 
-   - A management Kubernetes cluster (Kubernetes v1.28+) deployed on GCP with [k0rdent installed](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md).
+   - A management Kubernetes cluster (Kubernetes v1.28+) deployed on GCP with [k0rdent installed](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md).
    - A GCP Cloud Controller Manager installed to manage Services with the `Load Balancer` type.
    - A [default storage class](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/) configured on the management cluster to support Persistent Volumes.
 
@@ -16,7 +16,7 @@ Follow these steps to set up a k0smotron-hosted control plane on Google Cloud:
 
 1. Create the `ClusterDeployment` manifest
 
-   The `ClusterDeployment` manifest for a GCP-hosted control plane is similar to those for standalone control plane deployments. For a detailed list of parameters, refer to the [Template Reference Guide](https://docs.k0rdent.io/v1.13.0/reference/template/template-gcp/index.md), but here is an example:
+   The `ClusterDeployment` manifest for a GCP-hosted control plane is similar to those for standalone control plane deployments. For a detailed list of parameters, refer to the [Template Reference Guide](https://docs.k0rdent.io/latest/reference/template/template-gcp/index.md), but here is an example:
 
    ```
    apiVersion: k0rdent.mirantis.com/v1beta1

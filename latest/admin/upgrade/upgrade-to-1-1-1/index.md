@@ -2,7 +2,7 @@
 
 ## API versions and upgrading from pre-1.0.0 versions
 
-Because of the change from `v1alpha1` to `v1beta1`, clusters running k0rdent versions older than v1.0.0 cannot be upgraded directly to v1.1.1. First follow the [directions](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md) to [upgrade to v1.0.0](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-1-0-0/index.md), and then perform a second upgrade to v1.1.1.
+Because of the change from `v1alpha1` to `v1beta1`, clusters running k0rdent versions older than v1.0.0 cannot be upgraded directly to v1.1.1. First follow the [directions](https://docs.k0rdent.io/latest/admin/upgrade/index.md) to [upgrade to v1.0.0](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-1-0-0/index.md), and then perform a second upgrade to v1.1.1.
 
 ## Upgrade k0rdent Observability and FinOps (KOF)
 

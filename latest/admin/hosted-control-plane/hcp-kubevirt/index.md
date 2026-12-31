@@ -6,8 +6,8 @@ Follow these steps to set up a k0smotron-hosted control plane on KubeVirt.
 
    Before you start, make sure you have the following:
 
-   - A management Kubernetes cluster (Kubernetes v1.28+) with [k0rdent installed](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md).
-   - A KubeVirt Infrastructure Cluster deployed and configured. See [KubeVirt Infrastructure Cluster Preparation](https://docs.k0rdent.io/v1.13.0/appendix/kubevirt-infra/index.md) for setup instructions.
+   - A management Kubernetes cluster (Kubernetes v1.28+) with [k0rdent installed](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md).
+   - A KubeVirt Infrastructure Cluster deployed and configured. See [KubeVirt Infrastructure Cluster Preparation](https://docs.k0rdent.io/latest/appendix/kubevirt-infra/index.md) for setup instructions.
    - Network connectivity between the management cluster and the KubeVirt Infrastructure Cluster.
    - A [default storage class](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/) configured on the management cluster to support PersistentVolumes.
    - A Service LoadBalancer solution deployed on the management cluster to provide `LoadBalancer` Services for the hosted control plane that will be accessed from the KubeVirt Infrastructure Cluster.
@@ -18,7 +18,7 @@ Follow these steps to set up a k0smotron-hosted control plane on KubeVirt.
 
 1. Prepare the management cluster
 
-   Follow the [Prepare Management Cluster: KubeVirt](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/kubevirt/index.md) guide to create a KubeVirt `Credential` object and a resource-template `ConfigMap` in the namespace where the cluster will be deployed.
+   Follow the [Prepare Management Cluster: KubeVirt](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/kubevirt/index.md) guide to create a KubeVirt `Credential` object and a resource-template `ConfigMap` in the namespace where the cluster will be deployed.
 
 1. Create the `ClusterDeployment` manifest
 

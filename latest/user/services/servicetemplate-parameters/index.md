@@ -77,7 +77,7 @@ services:
 
 ### HelmOptions Structure
 
-Per-service Helm options that override template-level `helmOptions`. See [ServiceTemplate Helm Options](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-service-templates/#spechelmoptions) for the complete list of available options.
+Per-service Helm options that override template-level `helmOptions`. See [ServiceTemplate Helm Options](https://docs.k0rdent.io/latest/admin/ksm/ksm-service-templates/#spechelmoptions) for the complete list of available options.
 
 **Example:**
 

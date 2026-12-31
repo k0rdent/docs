@@ -35,5 +35,5 @@ Integrating OIDC with Kubernetes enables the cluster to delegate authentication 
 
 k0rdent supports multiple OIDC providers to accommodate various organizational needs. These options are:
 
-- [Okta](https://docs.k0rdent.io/v1.13.0/admin/installation/auth/okta/index.md)
-- [Entra-ID](https://docs.k0rdent.io/v1.13.0/admin/installation/auth/entra-id/index.md)
+- [Okta](https://docs.k0rdent.io/latest/admin/installation/auth/okta/index.md)
+- [Entra-ID](https://docs.k0rdent.io/latest/admin/installation/auth/entra-id/index.md)

@@ -4,11 +4,11 @@
 
 Note
 
-Grafana installation and automatic configuration are now disabled in KOF by default. Please check the [Using KOF without Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/index.md) and [Grafana in KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md) guides.
+Grafana installation and automatic configuration are now disabled in KOF by default. Please check the [Using KOF without Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-using/index.md) and [Grafana in KOF](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md) guides.
 
 ## Metrics and alerts
 
-- [Prometheus UI](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-alerts/#prometheus-ui):
+- [Prometheus UI](https://docs.k0rdent.io/latest/admin/kof/kof-alerts/#prometheus-ui):
   - Run in the management cluster:
 
     ```
@@ -32,7 +32,7 @@ Grafana installation and automatic configuration are now disabled in KOF by defa
       -d 'query=up{cluster="mothership", job="kof-collectors-opencost"}' \
       | jq
     ```
-- [Alertmanager UI](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-alerts/#alertmanager-ui):
+- [Alertmanager UI](https://docs.k0rdent.io/latest/admin/kof/kof-alerts/#alertmanager-ui):
   - Run in the management cluster:
 
     ```
@@ -48,7 +48,7 @@ Grafana installation and automatic configuration are now disabled in KOF by defa
       -n kof svc/vmselect-cluster 8481:8481
     ```
 
-    To get metrics stored [from Management to Management](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management) (if any), do this port-forward in the management cluster.
+    To get metrics stored [from Management to Management](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management) (if any), do this port-forward in the management cluster.
 
   - Open <http://127.0.0.1:8481/select/0/vmui/#/dashboards>
 
@@ -114,7 +114,7 @@ KUBECONFIG=regional-kubeconfig kubectl port-forward -n kof \
 
 All examples below assume the port-forward is running on `127.0.0.1:10471`.
 
-If you don't see any traces after applying the examples, expand the details [here](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-tracing/#instrumentation-with-sdk).
+If you don't see any traces after applying the examples, expand the details [here](https://docs.k0rdent.io/latest/admin/kof/kof-tracing/#instrumentation-with-sdk).
 
 ### VictoriaTraces UI
 
@@ -154,7 +154,7 @@ curl http://127.0.0.1:10471/select/tempo/api/traces/<traceID>
 
 ## Cost Management (OpenCost)
 
-KOF includes OpenCost, which provides cost management features for Kubernetes clusters. Common metrics (also available in the pre-installed Grafana FinOps dashboards if [enabled](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md)) are:
+KOF includes OpenCost, which provides cost management features for Kubernetes clusters. Common metrics (also available in the pre-installed Grafana FinOps dashboards if [enabled](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md)) are:
 
 | Metric                   | Description                                          |
 | ------------------------ | ---------------------------------------------------- |
@@ -167,7 +167,7 @@ KOF includes OpenCost, which provides cost management features for Kubernetes cl
 Once you have this information, you can optimize your cluster. Typical optimizations include:
 
 - Identify under-utilized resources and right-size workloads
-- Budgeting and monitoring with [alerts](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-alerts/index.md)
+- Budgeting and monitoring with [alerts](https://docs.k0rdent.io/latest/admin/kof/kof-alerts/index.md)
 
 ## KOF UI
 

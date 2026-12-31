@@ -1,6 +1,6 @@
 # Install k0rdent
 
-This section assumes that you already have a kubernetes cluster installed. If you need to setup a cluster you can follow the [Create and prepare a Kubernetes cluster with k0s](https://docs.k0rdent.io/v1.13.0/admin/installation/create-mgmt-clusters/mgmt-create-k0s-single/index.md) to create a test cluster, or [Create and prepare a production grade Kubernetes cluster with EKS](https://docs.k0rdent.io/v1.13.0/admin/installation/create-mgmt-clusters/mgmt-create-eks-multi/index.md) to create something more substantial.
+This section assumes that you already have a kubernetes cluster installed. If you need to setup a cluster you can follow the [Create and prepare a Kubernetes cluster with k0s](https://docs.k0rdent.io/latest/admin/installation/create-mgmt-clusters/mgmt-create-k0s-single/index.md) to create a test cluster, or [Create and prepare a production grade Kubernetes cluster with EKS](https://docs.k0rdent.io/latest/admin/installation/create-mgmt-clusters/mgmt-create-eks-multi/index.md) to create something more substantial.
 
 The actual management cluster is a Kubernetes cluster with the k0rdent application installed. The simplest way to install k0rdent is through its Helm chart. You can find the latest release [here](https://github.com/k0rdent/kcm/tags), and from there you can deploy the Helm chart, as in:
 

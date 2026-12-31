@@ -13,12 +13,12 @@ Follow these steps to adopt an existing cluster:
    Before you start, make sure you have the following:
 
    - A kubeconfig file for the cluster you want to adopt (this file provides access credentials and configuration details for the cluster).
-   - A management cluster with k0rdent installed and running. See the [installation instructions](https://docs.k0rdent.io/v1.13.0/admin/installation/index.md) if you need to set it up.
+   - A management cluster with k0rdent installed and running. See the [installation instructions](https://docs.k0rdent.io/latest/admin/installation/index.md) if you need to set it up.
    - Network connectivity between the management cluster and the cluster to be adopted (for example, ensure firewall rules and VPNs allow communication).
 
 1. Create a Credential
 
-   Start by creating a `Credential` object that includes all required authentication details for your chosen infrastructure provider. Follow the instructions in the [Credential System](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/index.md), as well as the specific instructions for your [target infrastructure](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/index.md).
+   Start by creating a `Credential` object that includes all required authentication details for your chosen infrastructure provider. Follow the instructions in the [Credential System](https://docs.k0rdent.io/latest/admin/access/credentials/index.md), as well as the specific instructions for your [target infrastructure](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/index.md).
 
    Tip
 
@@ -52,7 +52,7 @@ Follow these steps to adopt an existing cluster:
        <CONFIGURATION>
    ```
 
-   Replace placeholders such as `<CLUSTER_NAME>`, `<NAMESPACE>`, `<VERSION>`, `<CREDENTIAL_NAME>`, and `<CONFIGURATION>` with actual values. The `dryRun` flag is useful for testing the configuration without making changes to the cluster. For more details, see the [Dry Run](https://docs.k0rdent.io/v1.13.0/appendix/appendix-dryrun/index.md) section.
+   Replace placeholders such as `<CLUSTER_NAME>`, `<NAMESPACE>`, `<VERSION>`, `<CREDENTIAL_NAME>`, and `<CONFIGURATION>` with actual values. The `dryRun` flag is useful for testing the configuration without making changes to the cluster. For more details, see the [Dry Run](https://docs.k0rdent.io/latest/appendix/appendix-dryrun/index.md) section.
 
    You can also get a list of the available templates with:
 
@@ -271,4 +271,4 @@ Now you can manage the k0rdent management cluster just as you'd manage any other
 ## Additional Tips
 
 - If you encounter issues, double-check that kubeconfig file you used for the adopted cluster is valid and matches the cluster you're trying to adopt.
-- Use the [`dryRun`](https://docs.k0rdent.io/v1.13.0/appendix/appendix-dryrun/index.md) option during the first attempt to validate the configuration without making actual changes.
+- Use the [`dryRun`](https://docs.k0rdent.io/latest/appendix/appendix-dryrun/index.md) option during the first attempt to validate the configuration without making actual changes.

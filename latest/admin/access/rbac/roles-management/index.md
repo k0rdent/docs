@@ -77,4 +77,4 @@ The names of the `ClusterRole` objects may vary depending on the Helm release na
 ## Further Reading
 
 - [RBACDefinition Examples](https://github.com/FairwindsOps/rbac-manager/tree/master/examples)
-- [Roles Summary](https://docs.k0rdent.io/v1.13.0/admin/access/rbac/roles-summary/index.md)
+- [Roles Summary](https://docs.k0rdent.io/latest/admin/access/rbac/roles-summary/index.md)

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-If you are deploying k0rdent with registry overrides (see [Configuring a Custom OCI Registry for KCM components](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-a-custom-oci-registry-for-kcm-components)), and your registry endpoint is secured with a certificate signed by an unknown Certificate Authority (CA), you must ensure that the CA certificate is trusted by your management cluster nodes before deploying k0rdent.
+If you are deploying k0rdent with registry overrides (see [Configuring a Custom OCI Registry for KCM components](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-a-custom-oci-registry-for-kcm-components)), and your registry endpoint is secured with a certificate signed by an unknown Certificate Authority (CA), you must ensure that the CA certificate is trusted by your management cluster nodes before deploying k0rdent.
 
 To do this, add the CA certificate to the system’s trust store on each management cluster node.
 

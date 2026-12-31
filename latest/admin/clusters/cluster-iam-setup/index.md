@@ -2,7 +2,7 @@
 
 Identity and authorization are core to operating multi-cluster environments. k0rdent provides a consistent mechanism for managing cluster authentication through the `ClusterAuthentication` resource.
 
-This page focuses on **authentication configuration**—how Kubernetes API servers validate user identity. Authorization is handled separately through RBAC and role bindings, which you can manage with the [`RBACPolicy`](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-rbac-policy/index.md) resource.
+This page focuses on **authentication configuration**—how Kubernetes API servers validate user identity. Authorization is handled separately through RBAC and role bindings, which you can manage with the [`RBACPolicy`](https://docs.k0rdent.io/latest/admin/clusters/cluster-rbac-policy/index.md) resource.
 
 By separating authentication policy from cluster templates and automating its propagation into hosted control planes, k0rdent removes error-prone manual steps and provides a repeatable, auditable way to enforce identity across a fleet of clusters.
 
@@ -77,7 +77,7 @@ spec:
 
 Note
 
-`ClusterAuthentication` objects can be distributed across namespaces using the `AccessManagement` resource. See [Access Management Resource](https://docs.k0rdent.io/v1.13.0/admin/access/accessmanagement/index.md) for details.
+`ClusterAuthentication` objects can be distributed across namespaces using the `AccessManagement` resource. See [Access Management Resource](https://docs.k0rdent.io/latest/admin/access/accessmanagement/index.md) for details.
 
 ## Integration with ClusterTemplates
 
@@ -113,7 +113,7 @@ If you are creating custom `ClusterTemplates`, you must explicitly reference the
 
 Warning
 
-Updating `spec.clusterAuth` changes the configuration hash and triggers a rolling recreation of control plane machines. For clusters that were initially deployed with a single control plane node, this operation may cause the cluster to lose etcd quorum during the rollout, potentially resulting in a cluster outage. For mitigation steps and additional details, see [Cluster Control Plane Rollout](https://docs.k0rdent.io/v1.13.0/admin/clusters/update-cluster/#control-plane-machines-rollout).
+Updating `spec.clusterAuth` changes the configuration hash and triggers a rolling recreation of control plane machines. For clusters that were initially deployed with a single control plane node, this operation may cause the cluster to lose etcd quorum during the rollout, potentially resulting in a cluster outage. For mitigation steps and additional details, see [Cluster Control Plane Rollout](https://docs.k0rdent.io/latest/admin/clusters/update-cluster/#control-plane-machines-rollout).
 
 ### Example: `K0smotronControlPlane` Authentication Configuration
 

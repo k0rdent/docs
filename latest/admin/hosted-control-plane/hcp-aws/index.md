@@ -6,7 +6,7 @@ Follow these steps to set up a k0smotron-hosted control plane on AWS:
 
    Before proceeding, make sure you have the following:
 
-   - A management Kubernetes cluster (Kubernetes v1.28 or later) deployed on AWS with [k0rdent installed](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md).
+   - A management Kubernetes cluster (Kubernetes v1.28 or later) deployed on AWS with [k0rdent installed](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md).
    - A [default storage class](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/) configured on the management cluster to support Persistent Volumes.
    - The VPC ID where the worker nodes will be deployed.
    - The Subnet ID and Availability Zone (AZ) for the worker nodes.
@@ -141,7 +141,7 @@ Follow these steps to set up a k0smotron-hosted control plane on AWS:
 
    Note
 
-   For EKS management clusters, update the `spec.config.managementClusterName` parameter as described in [Setting the managementClusterName parameter](https://docs.k0rdent.io/v1.13.0/reference/template/template-aws/#setting-the-managementclustername-parameter-for-hosted-control-plane-clusters).
+   For EKS management clusters, update the `spec.config.managementClusterName` parameter as described in [Setting the managementClusterName parameter](https://docs.k0rdent.io/latest/reference/template/template-aws/#setting-the-managementclustername-parameter-for-hosted-control-plane-clusters).
 
 1. Apply the `ClusterTemplate`
 

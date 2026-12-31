@@ -8,11 +8,11 @@ Before beginning the migration process, ensure you have:
 
 1. Access to both source and target management clusters with admin permissions.
 1. `kubectl` configured to access both clusters.
-1. Velero properly installed and configured on both clusters (see [Preparing for Backups](https://docs.k0rdent.io/v1.13.0/admin/backup/prepare-backups/index.md)).
+1. Velero properly installed and configured on both clusters (see [Preparing for Backups](https://docs.k0rdent.io/latest/admin/backup/prepare-backups/index.md)).
 
 ## Prepare your clusters
 
-1. **Source Cluster**: Prepare your source cluster for backups by following the instructions in [Preparing for Backups](https://docs.k0rdent.io/v1.13.0/admin/backup/prepare-backups/index.md).
+1. **Source Cluster**: Prepare your source cluster for backups by following the instructions in [Preparing for Backups](https://docs.k0rdent.io/latest/admin/backup/prepare-backups/index.md).
 1. **Target Cluster**: Similarly, prepare your target cluster with the same Velero configuration using **the same backup storage location**.
 
 ## Migration Steps

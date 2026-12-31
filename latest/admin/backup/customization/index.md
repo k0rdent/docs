@@ -78,6 +78,6 @@ The following list contains acceptable `.spec.schedule` example values:
 
 ## Putting Extra Objects in a Management Backup
 
-If you need to back up objects other than those [backed up by default](https://docs.k0rdent.io/v1.13.0/admin/backup/whats-included/index.md), you can add the label `k0rdent.mirantis.com/component="kcm"` to these objects.
+If you need to back up objects other than those [backed up by default](https://docs.k0rdent.io/latest/admin/backup/whats-included/index.md), you can add the label `k0rdent.mirantis.com/component="kcm"` to these objects.
 
 All objects containing the label will be automatically added to the management backup.

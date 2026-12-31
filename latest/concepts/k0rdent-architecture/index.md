@@ -1,6 +1,6 @@
 # k0rdent architecture
 
-The k0rdent architecture follows a [declarative approach](https://docs.k0rdent.io/v1.13.0/appendix/glossary/#declarative-approach) to cluster management using Kubernetes principles. The modular extensible architecture provides for a repeatable template-driven solution to interact with sub components such as the Cluster API (CAPI) and other Kubernetes components.
+The k0rdent architecture follows a [declarative approach](https://docs.k0rdent.io/latest/appendix/glossary/#declarative-approach) to cluster management using Kubernetes principles. The modular extensible architecture provides for a repeatable template-driven solution to interact with sub components such as the Cluster API (CAPI) and other Kubernetes components.
 
 The key principles of the architecture include:
 
@@ -68,7 +68,7 @@ To set up a regional cluster, you need an existing cluster that is accessible fr
 - A cluster created with a k0rdent ClusterDeployment, or
 - An external cluster.
 
-Learn more in [Regional Clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md).
+Learn more in [Regional Clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md).
 
 ## Cluster Deployments
 
@@ -112,7 +112,7 @@ To solve this problem, k0rdent lets you create a `Credential` object that provid
 
 Note
 
-To be sure credentials are not visible to developers, make sure to [limit access](https://docs.k0rdent.io/v1.13.0/admin/access/rbac/limiting-access/#limiting-credential-access) to the `kcm-system` namespace.
+To be sure credentials are not visible to developers, make sure to [limit access](https://docs.k0rdent.io/latest/admin/access/rbac/limiting-access/#limiting-credential-access) to the `kcm-system` namespace.
 
 ## TL;DR - Conclusion
 

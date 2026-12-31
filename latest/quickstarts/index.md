@@ -1,6 +1,6 @@
 # Guide to QuickStarts
 
-The following QuickStart chapters provide a recipe for quickly installing and trying k0rdent. Setting up k0rdent for production is detailed in the [Administrator Guide](https://docs.k0rdent.io/v1.13.0/admin/index.md).
+The following QuickStart chapters provide a recipe for quickly installing and trying k0rdent. Setting up k0rdent for production is detailed in the [Administrator Guide](https://docs.k0rdent.io/latest/admin/index.md).
 
 ## What the QuickStart covers
 
@@ -44,7 +44,7 @@ Other recent versions of 'enterprise' Linux should work with the following instr
 
 ## Limitations
 
-This QuickStart guides you in quickly creating a minimal k0rdent working environment. Setting up k0rdent for production is detailed in the [Administrator Guide](https://docs.k0rdent.io/v1.13.0/admin/index.md).
+This QuickStart guides you in quickly creating a minimal k0rdent working environment. Setting up k0rdent for production is detailed in the [Administrator Guide](https://docs.k0rdent.io/latest/admin/index.md).
 
 The current QuickStart focuses on AWS and Azure cloud environments, and guides in creating 'standalone' clusters. In k0rdent parlance, that means 'CNCF-certified Kubernetes clusters with control planes and workers hosted on cloud virtual machines.' The 'CNCF-certified Kubernetes cluster' (in this case) is the [k0s Kubernetes distro](https://k0sproject.io).
 
@@ -71,9 +71,9 @@ Plus (intermediate-term roadmap) tutorials for using k0rdent to create and manag
 
 Next you'll want to learn how to:
 
-- [Set up the Management Node and Cluster](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md)
-- [Configure and Deploy to AWS](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-aws/index.md)
-- [Configure and Deploy to Azure](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-azure/index.md)
-- [Configure and Deploy on any SSH-accessible Linux hosts](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-remote/index.md)
-- [Configure and Deploy to GCP](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-gcp/index.md)
-- [Configure and Deploy to KubeVirt](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-kubevirt/index.md)
+- [Set up the Management Node and Cluster](https://docs.k0rdent.io/latest/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md)
+- [Configure and Deploy to AWS](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-aws/index.md)
+- [Configure and Deploy to Azure](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-azure/index.md)
+- [Configure and Deploy on any SSH-accessible Linux hosts](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-remote/index.md)
+- [Configure and Deploy to GCP](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-gcp/index.md)
+- [Configure and Deploy to KubeVirt](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-kubevirt/index.md)

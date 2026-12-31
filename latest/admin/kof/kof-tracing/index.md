@@ -54,4 +54,4 @@ To get advanced traces:
 
 ## Accessing Traces
 
-Apply [Using KOF - Traces](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/#traces) or [Grafana in KOF - Traces](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/#traces).
+Apply [Using KOF - Traces](https://docs.k0rdent.io/latest/admin/kof/kof-using/#traces) or [Grafana in KOF - Traces](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/#traces).

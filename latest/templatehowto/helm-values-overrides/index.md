@@ -6,10 +6,10 @@ This document describes all Helm values that are automatically configured when d
 
 k0rdent supports several global configurations options that manages global values for cluster and provider templates:
 
-1. [Global Registry Configuration](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-a-custom-oci-registry-for-kcm-components)
-1. [Custom k0s URL Configuration](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url)
-1. [Proxy Configuration](https://docs.k0rdent.io/v1.13.0/appendix/proxy/index.md)
-1. [Configuring Automatic Provider Reload Annotations](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-automatic-provider-reload-annotations)
+1. [Global Registry Configuration](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-a-custom-oci-registry-for-kcm-components)
+1. [Custom k0s URL Configuration](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url)
+1. [Proxy Configuration](https://docs.k0rdent.io/latest/appendix/proxy/index.md)
+1. [Configuring Automatic Provider Reload Annotations](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-automatic-provider-reload-annotations)
 
 When configured, the following global values are automatically injected into all cluster and provider templates. These values can be used to configure the Helm charts of the templates and ensure consistent configuration across all clusters and providers.
 
@@ -121,7 +121,7 @@ ______________________________________________________________________
 
 ## `auth`
 
-See details in [Identity and Authorization Management](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-iam-setup/index.md).
+See details in [Identity and Authorization Management](https://docs.k0rdent.io/latest/admin/clusters/cluster-iam-setup/index.md).
 
 Set only when a `ClusterAuthentication` object is referenced in the `ClusterDeployment` spec and its `spec.authenticationConfiguration` is non-nil. The `auth.configWithAnon` field is additionally set to `true` only if anonymous authentication is explicitly configured.
 
@@ -182,7 +182,7 @@ ______________________________________________________________________
 
 ## `audit`
 
-See details in [Enabling Audit Logging](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-audit-policy/index.md).
+See details in [Enabling Audit Logging](https://docs.k0rdent.io/latest/admin/clusters/cluster-audit-policy/index.md).
 
 Set only when a `ClusterAuditPolicy` object is referenced in the `ClusterDeployment` `spec.auditPolicy`.
 

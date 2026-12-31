@@ -142,4 +142,4 @@ Once you create the `Region` object within the management cluster:
 kubectl wait --for=condition=Ready=True region/<region-name>
 ```
 
-Once the `Region` is ready, you can start creating `Credentials` and deploy clusters in that region. For more infromation, see: [Creating Credential in Region](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/creating-credential-in-region/index.md).
+Once the `Region` is ready, you can start creating `Credentials` and deploy clusters in that region. For more infromation, see: [Creating Credential in Region](https://docs.k0rdent.io/latest/admin/regional-clusters/creating-credential-in-region/index.md).

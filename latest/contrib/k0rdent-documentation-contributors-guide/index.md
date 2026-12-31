@@ -2,7 +2,7 @@
 
 k0rdent documentation is growing rapidly, and community members are very welcome to contribute by filing pull requests against documents in this repository. Thank you for your interest in k0rdent!
 
-This page gives technical guidance for contributing to k0rdent documentation. The [k0rdent documentation style guide](https://docs.k0rdent.io/v1.13.0/contrib/k0rdent-documentation-style-guide/index.md) details our markdown style and provides general recommendations for writing style.
+This page gives technical guidance for contributing to k0rdent documentation. The [k0rdent documentation style guide](https://docs.k0rdent.io/latest/contrib/k0rdent-documentation-style-guide/index.md) details our markdown style and provides general recommendations for writing style.
 
 ## How k0rdent docs are built
 
@@ -12,7 +12,7 @@ Below you'll find [instructions for setting up MkDocs locally](#install-mkdocs-t
 
 ## How k0rdent docs are written
 
-k0rdent documentation is written mostly in [CommonMark](https://commonmark.org/) as adopted by GitHub, with a few CommonMark-compatible markdown enhancements used by MkDocs, the Material theme, and extensions (see below) to enable more-readable rendering of code, glossary items, images, and admonitions (e.g., NOTE:, TIP:, WARNING:, etc.). The [k0rdent documentation style guide](https://docs.k0rdent.io/v1.13.0/contrib/k0rdent-documentation-style-guide/index.md) details our markdown style, along with those extensions.
+k0rdent documentation is written mostly in [CommonMark](https://commonmark.org/) as adopted by GitHub, with a few CommonMark-compatible markdown enhancements used by MkDocs, the Material theme, and extensions (see below) to enable more-readable rendering of code, glossary items, images, and admonitions (e.g., NOTE:, TIP:, WARNING:, etc.). The [k0rdent documentation style guide](https://docs.k0rdent.io/latest/contrib/k0rdent-documentation-style-guide/index.md) details our markdown style, along with those extensions.
 
 ## How k0rdent docs is structured
 

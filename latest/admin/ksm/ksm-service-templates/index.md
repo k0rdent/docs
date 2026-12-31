@@ -2,7 +2,7 @@
 
 Deploying an application, like deploying a cluster, involves applying a template to the management cluster. Rather than a `ClusterTemplate`, however, applications are deployed using a `ServiceTemplate`.
 
-You can find more information on [Bringing Your Own Templates](https://docs.k0rdent.io/v1.13.0/reference/template/template-byo/index.md) in the Template Guide, but this section gives you an idea of how to create a `ServiceTemplate` and use it to deploy an application to a k0rdent child cluster.
+You can find more information on [Bringing Your Own Templates](https://docs.k0rdent.io/latest/reference/template/template-byo/index.md) in the Template Guide, but this section gives you an idea of how to create a `ServiceTemplate` and use it to deploy an application to a k0rdent child cluster.
 
 Warning
 
@@ -144,7 +144,7 @@ spec:
 
 In this case, we're creating a `ServiceTemplate` called `ingress-nginx-4.11.3` in the `my-target-namespace` namespace. It defines the source of the Helm chart located in the `s3://bucket/path/to/charts` bucket and path where the Helm chart is located within the bucket.
 
-For more information on creating templates, see the [Template Guide](https://docs.k0rdent.io/v1.13.0/reference/template/index.md).
+For more information on creating templates, see the [Template Guide](https://docs.k0rdent.io/latest/reference/template/index.md).
 
 ## ServiceTemplate Specification Fields
 
@@ -567,4 +567,4 @@ If you wanted to add this service to an existing cluster, you would simply patch
 kubectl patch clusterdeployment my-cluster-deployment -n my-target-namespace --type='merge' -p '{"spec":{"serviceSpec":{"services":[{"template":"project-ingress-nginx-4.11.3","name":"ingress-nginx","namespace":"my-target-namespace"}]}}}'
 ```
 
-For more information on creating and using `ServiceTemplate` objects, see the [User Guide](https://docs.k0rdent.io/v1.13.0/user/services/index.md).
+For more information on creating and using `ServiceTemplate` objects, see the [User Guide](https://docs.k0rdent.io/latest/user/services/index.md).

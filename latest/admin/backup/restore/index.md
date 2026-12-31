@@ -6,7 +6,7 @@ Please refer to the [official migration documentation](https://velero.io/docs/v1
 
 In the event of disaster, you can restore from a backup by doing the following:
 
-1. Create a clean k0rdent installation, including `velero` and [its plugins](https://docs.k0rdent.io/v1.13.0/admin/backup/customization/#velero-installation). Specifically, you want to **avoid** creating a `Management` object and similar objects because they will be part of your restored cluster. You can remove these objects after installation, but you can also install k0rdent without them in the first place:
+1. Create a clean k0rdent installation, including `velero` and [its plugins](https://docs.k0rdent.io/latest/admin/backup/customization/#velero-installation). Specifically, you want to **avoid** creating a `Management` object and similar objects because they will be part of your restored cluster. You can remove these objects after installation, but you can also install k0rdent without them in the first place:
 
    ```
    helm install kcm oci://ghcr.io/k0rdent/kcm/charts/kcm \
@@ -23,7 +23,7 @@ In the event of disaster, you can restore from a backup by doing the following:
     --set regional.velero.initContainers[0].volumeMounts[0].name=plugins
    ```
 
-1. Create the `BackupStorageLocation`/`Secret` objects that were created during the [preparation stage](https://docs.k0rdent.io/v1.13.0/admin/backup/prepare-backups/index.md) of creating a backup (preferably the same depending on a plugin).
+1. Create the `BackupStorageLocation`/`Secret` objects that were created during the [preparation stage](https://docs.k0rdent.io/latest/admin/backup/prepare-backups/index.md) of creating a backup (preferably the same depending on a plugin).
 
 1. If a k0rdent management cluster version is less than `1.2.0`, apply the workaround to avoid failure during the restoration. [Related known issue: Velero #9023](https://github.com/vmware-tanzu/velero/issues/9023).
 
@@ -52,7 +52,7 @@ In the event of disaster, you can restore from a backup by doing the following:
 
 1. Restore the `kcm` system creating the [`Restore`](https://velero.io/docs/v1.17/api-types/restore/) object. Follow one of the case that is applicable to clusters' configuration in use:
 
-   1. If there are **no** [regional clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) or all regional clusters' infrastructure is healthy.
+   1. If there are **no** [regional clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) or all regional clusters' infrastructure is healthy.
 
       Note that it is important to set the `.spec.existingResourcePolicy` field value to `update`.
 
@@ -69,7 +69,7 @@ In the event of disaster, you can restore from a backup by doing the following:
         - '*'
       ```
 
-   1. If one or more [regional clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) require **reprovisioning**.
+   1. If one or more [regional clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) require **reprovisioning**.
 
       The following listing will create a `ConfigMap` object along with the `Restore` object, and it allows `Velero` to set the pause annotation to all of `regions` objects.
 
@@ -126,7 +126,7 @@ In the event of disaster, you can restore from a backup by doing the following:
 
 1. Wait until the `Restore` status is `Completed` and all `kcm` components are up and running.
 
-1. If there were one or more [regional clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) that required reprovisioning, then:
+1. If there were one or more [regional clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) that required reprovisioning, then:
 
    1. On the management cluster, wait for the `regions` object readiness:
 
@@ -136,7 +136,7 @@ In the event of disaster, you can restore from a backup by doing the following:
 
    1. Manually ensure that the freshly reprovisioned regional cluster runs and is accessable.
 
-   1. On the **regional** cluster, repeat the second step, creating the `BackupStorageLocation`/`Secret` objects that were created during the [preparation stage](https://docs.k0rdent.io/v1.13.0/admin/backup/prepare-backups/index.md).
+   1. On the **regional** cluster, repeat the second step, creating the `BackupStorageLocation`/`Secret` objects that were created during the [preparation stage](https://docs.k0rdent.io/latest/admin/backup/prepare-backups/index.md).
 
    1. On the **regional** cluster, restore the cluster by creating a new [`Restore`](https://velero.io/docs/v1.17/api-types/restore/) object:
 
@@ -175,7 +175,7 @@ The described caveats apply only to the `Restore` object creation step and do no
 
 Note
 
-The below mentioned exclusions (`excludedResources`) are applicable to any of the `Restore` examples on this page, including those tailored for [regional clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md).
+The below mentioned exclusions (`excludedResources`) are applicable to any of the `Restore` examples on this page, including those tailored for [regional clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md).
 
 ### Azure (CAPZ)
 

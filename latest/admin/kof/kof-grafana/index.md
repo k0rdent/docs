@@ -2,9 +2,9 @@
 
 Note
 
-Grafana installation and automatic configuration are now disabled in KOF by default. Please check the [Using KOF without Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/index.md) and [Grafana in KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md) guides.
+Grafana installation and automatic configuration are now disabled in KOF by default. Please check the [Using KOF without Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-using/index.md) and [Grafana in KOF](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md) guides.
 
-Explore the [Using KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/index.md) guide showing how to use KOF without Grafana.
+Explore the [Using KOF](https://docs.k0rdent.io/latest/admin/kof/kof-using/index.md) guide showing how to use KOF without Grafana.
 
 ## Install and enable Grafana
 
@@ -32,7 +32,7 @@ If you want to install Grafana manually and enable its support in KOF, apply the
         enabled: true
   ```
 
-- Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+- Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
   ```
   helm upgrade -i --reset-values \
@@ -192,7 +192,7 @@ Port forwarding, as described above, is a quick solution.
 
 Single Single-On provides better experience. If you want to enable it, please apply this advanced guide: [Dex SSO for Grafana](https://github.com/k0rdent/kof/blob/main/docs/dex-sso.md).
 
-See also [Multi-tenancy in KOF: Usage Examples](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-multi-tenancy/#usage-examples) for additional Dex SSO examples.
+See also [Multi-tenancy in KOF: Usage Examples](https://docs.k0rdent.io/latest/admin/kof/kof-multi-tenancy/#usage-examples) for additional Dex SSO examples.
 
 ## Uninstall Grafana
 

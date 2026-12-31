@@ -99,7 +99,7 @@ The controller automatically creates the `HelmChart` object based on the chartSp
 
 Note
 
-`ClusterTemplate` and `ServiceTemplate` objects should reside in the same namespace as the `ClusterDeployment` referencing them. The `ClusterDeployment` can't reference the Template from another namespace (the creation request will be declined by the admission webhook). All `ClusterTemplate` and `ServiceTemplate` objects shipped with KCM reside in the system namespace (defaults to `kcm-system`). To get the instructions on how to distribute Templates along multiple namespaces, read [Template Life Cycle Management](https://docs.k0rdent.io/v1.13.0/reference/template/#template-life-cycle-management).
+`ClusterTemplate` and `ServiceTemplate` objects should reside in the same namespace as the `ClusterDeployment` referencing them. The `ClusterDeployment` can't reference the Template from another namespace (the creation request will be declined by the admission webhook). All `ClusterTemplate` and `ServiceTemplate` objects shipped with KCM reside in the system namespace (defaults to `kcm-system`). To get the instructions on how to distribute Templates along multiple namespaces, read [Template Life Cycle Management](https://docs.k0rdent.io/latest/reference/template/#template-life-cycle-management).
 
 ### Alternative Template Sources
 

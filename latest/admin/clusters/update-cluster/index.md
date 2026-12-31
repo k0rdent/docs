@@ -48,7 +48,7 @@ spec:
 
 As you can see from the `.spec`, the `aws-standalone-cp-1-0-43` template can be applied to a cluster that also uses the `aws-standalone-cp-1-0-43` template, or it can be used as an upgrade from a cluster that uses `aws-standalone-cp-0.0.2`. You wouldn't be able to use this template to update a cluster that uses any other `ClusterTemplate`.
 
-Similarly, the `AccessManagement` object must have properly configured `spec.accessRules` with the allowed `ClusterTemplateChain` objects (listed as `resources` entries of `kind: ClusterTemplateChain`) and their target namespaces. For more information, see [Template Life Cycle Management](https://docs.k0rdent.io/v1.13.0/reference/template/#template-life-cycle-management).
+Similarly, the `AccessManagement` object must have properly configured `spec.accessRules` with the allowed `ClusterTemplateChain` objects (listed as `resources` entries of `kind: ClusterTemplateChain`) and their target namespaces. For more information, see [Template Life Cycle Management](https://docs.k0rdent.io/latest/reference/template/#template-life-cycle-management).
 
 Note
 
@@ -56,11 +56,11 @@ Support for displaying all available Cluster Templates for updates in the `Clust
 
 Note
 
-By default, a k0s version change replaces the worker machines of k0s-based clusters. To update k0s on the existing machines instead, enable the experimental [Cluster API in-place updates](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-cluster-api-in-place-updates).
+By default, a k0s version change replaces the worker machines of k0s-based clusters. To update k0s on the existing machines instead, enable the experimental [Cluster API in-place updates](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-cluster-api-in-place-updates).
 
 # Control Plane Machines Rollout
 
-Certain cluster configuration changes trigger an automatic rollout of control plane machines. For example, updating the [ClusterAuditPolicy](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-audit-policy/index.md) or [ClusterAuthentication](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-iam-setup/index.md) reference in the `ClusterDeployment` spec initiates a control plane rollout.
+Certain cluster configuration changes trigger an automatic rollout of control plane machines. For example, updating the [ClusterAuditPolicy](https://docs.k0rdent.io/latest/admin/clusters/cluster-audit-policy/index.md) or [ClusterAuthentication](https://docs.k0rdent.io/latest/admin/clusters/cluster-iam-setup/index.md) reference in the `ClusterDeployment` spec initiates a control plane rollout.
 
 There is a known issue that can affect clusters initially deployed with a single control plane node. During the rollout, `etcd` may become unavailable if the cluster temporarily loses quorum. This can occur when the departing control plane node is removed before quorum is safely maintained, preventing the cluster from scaling below the quorum threshold (for example, from two control plane nodes to one).
 

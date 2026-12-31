@@ -2,7 +2,7 @@
 
 k0rdent provides release notes for each official release.
 
-Read the [release notes for k0rdent v1.13.0](https://docs.k0rdent.io/v1.13.0/release-notes/release-notes-v1.13.0/index.md).
+Read the [release notes for k0rdent v1.13.0](https://docs.k0rdent.io/latest/release-notes/release-notes-v1.13.0/index.md).
 
 Previous versions:
 

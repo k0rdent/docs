@@ -65,7 +65,7 @@ spec:
 
 ## Configuring some of k0s, k0smotron parameters
 
-- `k0s.arch` (string): Defines K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
+- `k0s.arch` (string): Defines K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
 - `k0s.cpArgs` only standalone (array of strings): A list of extra arguments to be passed to k0s controller. See: <https://docs.k0sproject.io/stable/cli/k0s_controller>.
 - `k0s.workerArgs` (array of strings): A list of extra arguments for configuring the k0s worker node. See: <https://docs.k0sproject.io/stable/cli/k0s_worker>.
 - `k0smotron.controllerPlaneFlags` only hosted (array of strings): The `controllerPlaneFlags` parameter enables you to configure additional flags for the k0s control plane and to override existing flags. The default flags are kept unless they are explicitly overriden. Flags with arguments must be specified as a single string, such as `--some-flag=argument`.
@@ -105,11 +105,11 @@ Enabling encryption at rest affects newly written data. Existing etcd objects ar
 
 Warning
 
-When deploying an EKS cluster please note that [additional steps](https://docs.k0rdent.io/v1.13.0/troubleshooting/admin-troubleshooting-aws-vpcs/index.md) may be needed for proper VPC removal.
+When deploying an EKS cluster please note that [additional steps](https://docs.k0rdent.io/latest/troubleshooting/admin-troubleshooting-aws-vpcs/index.md) may be needed for proper VPC removal.
 
 Warning
 
-You may encounter an issue where EKS machines are not created due to the `ControlPlaneIsStable` preflight check failure during EKS cluster deployment. Please follow this [instruction](https://docs.k0rdent.io/v1.13.0/troubleshooting/known-issues-eks/#eks-machines-are-not-created-controlplaneisstable-preflight-check-failed) to apply the workaround.
+You may encounter an issue where EKS machines are not created due to the `ControlPlaneIsStable` preflight check failure during EKS cluster deployment. Please follow this [instruction](https://docs.k0rdent.io/latest/troubleshooting/known-issues-eks/#eks-machines-are-not-created-controlplaneisstable-preflight-check-failed) to apply the workaround.
 
 EKS templates use parameters similar to AWS and the resulting EKS `ClusterDeployment` looks something like this:
 

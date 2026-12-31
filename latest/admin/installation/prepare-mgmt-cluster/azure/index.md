@@ -4,7 +4,7 @@ Standalone clusters can be deployed on Azure instances. Follow these steps to ma
 
 1. Install k0rdent
 
-   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
+   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
 
 1. The Azure CLI
 
@@ -48,7 +48,7 @@ Standalone clusters can be deployed on Azure instances. Follow these steps to ma
 
 1. Find Your Subscription ID
 
-   Creating a child cluster requires a structure of credentials that link to user identities on the provider system without exposing the actual username and password to users. You can find more information on [k0rdent Credentials](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/index.md), but for Azure, this involves creating an `AzureClusterIdentity` and a Service Principal (SP) to let CAPZ (Cluster API Azure) communicate with the cloud provider.
+   Creating a child cluster requires a structure of credentials that link to user identities on the provider system without exposing the actual username and password to users. You can find more information on [k0rdent Credentials](https://docs.k0rdent.io/latest/admin/access/credentials/index.md), but for Azure, this involves creating an `AzureClusterIdentity` and a Service Principal (SP) to let CAPZ (Cluster API Azure) communicate with the cloud provider.
 
    On Azure, the lowest level of this hierarchy is the subscription, which ties to your billing information for Azure. Your Azure user must have at least one subscription for you to use it with k0rdent, so if you're working with a new account make sure to [create a new subscription with billing information](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/create-subscription) before you start.
 
@@ -91,7 +91,7 @@ Standalone clusters can be deployed on Azure instances. Follow these steps to ma
 
    Note
 
-   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
    ```
    apiVersion: v1
@@ -183,7 +183,7 @@ Standalone clusters can be deployed on Azure instances. Follow these steps to ma
 
    Note
 
-   The `ConfigMap` name, in this case, needs to be exactly `azure-cluster-identity-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+   The `ConfigMap` name, in this case, needs to be exactly `azure-cluster-identity-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
    ```
    apiVersion: v1

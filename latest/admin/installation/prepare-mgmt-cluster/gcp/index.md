@@ -6,7 +6,7 @@ Standalone clusters can be deployed on GCP instances. Follow these steps to make
 
 1. Install k0rdent
 
-   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
+   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running.
 
 1. The gcloud CLI
 
@@ -99,7 +99,7 @@ Standalone clusters can be deployed on GCP instances. Follow these steps to make
 
    Note
 
-   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
    You can then apply the YAML to your cluster:
 
@@ -143,7 +143,7 @@ Standalone clusters can be deployed on GCP instances. Follow these steps to make
 
    Note
 
-   The `ConfigMap` name, in this case, needs to be exactly `gcp-cloud-sa-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+   The `ConfigMap` name, in this case, needs to be exactly `gcp-cloud-sa-resource-template`. See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
    ```
    apiVersion: v1

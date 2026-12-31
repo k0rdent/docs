@@ -29,6 +29,6 @@ Understanding this architectural pattern is essential before diving into specifi
 
 In k0rdent, templates are not just convenience wrappers, they're the backbone of how infrastructure and services are declared, standardized, and delivered.
 
-- [The Templating System – Common Threads](https://docs.k0rdent.io/v1.13.0/templatehowto/the-templating-system-common-threads/index.md)
-- [Creating and Modifying Templates](https://docs.k0rdent.io/v1.13.0/templatehowto/modifying-clusterTemplates/index.md)
-- [Helm Values Overrides](https://docs.k0rdent.io/v1.13.0/templatehowto/helm-values-overrides/index.md)
+- [The Templating System – Common Threads](https://docs.k0rdent.io/latest/templatehowto/the-templating-system-common-threads/index.md)
+- [Creating and Modifying Templates](https://docs.k0rdent.io/latest/templatehowto/modifying-clusterTemplates/index.md)
+- [Helm Values Overrides](https://docs.k0rdent.io/latest/templatehowto/helm-values-overrides/index.md)

@@ -6,9 +6,9 @@ Follow these steps to install and prepare a [k0s kubernetes](https://k0sproject.
 
    The first step is to create the actual cluster itself. Again, the actual distribution used for the management cluster isn't important, as long as it's a CNCF-compliant distribution. That means you can use an existing EKS cluster, or whatever is your normal corporate standard.
 
-   To make things simple this guide uses [k0s](https://github.com/k0sproject/k0s/), a small, convenient, and fully-functional distribution. For more granular instructions, including those for creating a cluster accessible from a different server, see the [k0s multi-node instructions](https://docs.k0rdent.io/v1.13.0/admin/installation/create-mgmt-clusters/mgmt-create-k0s-multi/index.md):
+   To make things simple this guide uses [k0s](https://github.com/k0sproject/k0s/), a small, convenient, and fully-functional distribution. For more granular instructions, including those for creating a cluster accessible from a different server, see the [k0s multi-node instructions](https://docs.k0rdent.io/latest/admin/installation/create-mgmt-clusters/mgmt-create-k0s-multi/index.md):
 
-   For details on how to enable audit logging on the management cluster, see [enabling audit logging](https://docs.k0rdent.io/v1.13.0/admin/installation/create-mgmt-clusters/enabling-audit/index.md).
+   For details on how to enable audit logging on the management cluster, see [enabling audit logging](https://docs.k0rdent.io/latest/admin/installation/create-mgmt-clusters/enabling-audit/index.md).
 
    ```
    curl --proto '=https' --tlsv1.2 -sSf https://get.k0s.sh | sudo sh

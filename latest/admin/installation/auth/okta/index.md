@@ -11,7 +11,7 @@ Before you begin, ensure that your environment meets the following prerequisites
 Make sure your development machine has the following installed:
 
 - **[Docker](https://docs.docker.com/):** Container runtime to build and run containerized applications.
-- **k0rdent Management Cluster:** Although k0s is used in this guide, you may use any [k0rdent management cluster](https://docs.k0rdent.io/v1.13.0/admin/installation/create-mgmt-clusters/index.md) (for example, [Minikube](https://minikube.sigs.k8s.io/docs/start/), [MicroK8s](https://microk8s.io/), or a cloud-based cluster) that supports deploying k0rdent.
+- **k0rdent Management Cluster:** Although k0s is used in this guide, you may use any [k0rdent management cluster](https://docs.k0rdent.io/latest/admin/installation/create-mgmt-clusters/index.md) (for example, [Minikube](https://minikube.sigs.k8s.io/docs/start/), [MicroK8s](https://microk8s.io/), or a cloud-based cluster) that supports deploying k0rdent.
 - **[Helm](https://helm.sh/):** A package manager for Kubernetes to install and manage applications.
 - **[Coreutils](https://www.gnu.org/software/coreutils/):** Standard UNIX utilities for various file operations.
 - **[jq](https://stedolan.github.io/jq/):** A lightweight and flexible command-line JSON processor.

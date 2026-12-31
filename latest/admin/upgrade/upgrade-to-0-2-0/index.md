@@ -2,7 +2,7 @@
 
 In k0rdent 0.2.0, the `k0smotron` management component has been renamed to `cluster-api-provider-k0sproject-k0smotron`. To safely upgrade from `0.1.0` to `0.2.0`, follow the upgrade guide and perform the additional manual steps outlined below:
 
-1. Follow the [upgrading guide](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md) and create a new `Release` object (steps 1-2).
+1. Follow the [upgrading guide](https://docs.k0rdent.io/latest/admin/upgrade/index.md) and create a new `Release` object (steps 1-2).
 
 1. Verify the new `Release` status
 
@@ -20,7 +20,7 @@ In k0rdent 0.2.0, the `k0smotron` management component has been renamed to `clus
    kubectl -n kcm-system delete bootstrapproviders.operator.cluster.x-k8s.io k0sproject-k0smotron
    ```
 
-1. Instead of the step 3 from [Upgrading guide](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md) you need to edit the `Management` object. Run:
+1. Instead of the step 3 from [Upgrading guide](https://docs.k0rdent.io/latest/admin/upgrade/index.md) you need to edit the `Management` object. Run:
 
    ```
    kubectl edit managements.k0rdent.mirantis.com kcm
@@ -61,4 +61,4 @@ In k0rdent 0.2.0, the `k0smotron` management component has been renamed to `clus
      release: kcm-0-2-0
    ```
 
-1. Follow the [Upgrading guide](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md) and verify the upgrade (step 4).
+1. Follow the [Upgrading guide](https://docs.k0rdent.io/latest/admin/upgrade/index.md) and verify the upgrade (step 4).

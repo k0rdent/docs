@@ -6,7 +6,7 @@ In order to pass credentials to k0rdent so it can take action, the following has
 
    Note
 
-   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
    ```
    apiVersion: v1
@@ -40,7 +40,7 @@ In order to pass credentials to k0rdent so it can take action, the following has
 
    Note
 
-   A `Credential` may optionally specify the `spec.region` field. When set, all `ClusterDeployment` objects that reference this `Credential` will be deployed to the corresponding regional cluster. In this case, the required `ClusterIdentity` resources must exist in that regional cluster. For k0rdent v1.5.0 the `ClusterIdentity` resources for regional `Credential` are automatically synced with the regional cluster. Learn more in [Creating a Credential in a Region](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/creating-credential-in-region/index.md).
+   A `Credential` may optionally specify the `spec.region` field. When set, all `ClusterDeployment` objects that reference this `Credential` will be deployed to the corresponding regional cluster. In this case, the required `ClusterIdentity` resources must exist in that regional cluster. For k0rdent v1.5.0 the `ClusterIdentity` resources for regional `Credential` are automatically synced with the regional cluster. Learn more in [Creating a Credential in a Region](https://docs.k0rdent.io/latest/admin/regional-clusters/creating-credential-in-region/index.md).
 
    ```
    apiVersion: k0rdent.mirantis.com/v1beta1
@@ -78,7 +78,7 @@ In order to pass credentials to k0rdent so it can take action, the following has
          instanceType: t3.small
    ```
 
-   As you can see, the user doesn't have to pass anything but the name of the `Credential` in order to deploy the cluster. So all an administrator has to do is add these `Credential`objects to the system and make them available. Note also that the `Credential` has to be available in the `ClusterDeployment`s namespace. (See [Cloud provider credentials propagation](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/credentials-propagation/index.md) for more information on how that works. )
+   As you can see, the user doesn't have to pass anything but the name of the `Credential` in order to deploy the cluster. So all an administrator has to do is add these `Credential`objects to the system and make them available. Note also that the `Credential` has to be available in the `ClusterDeployment`s namespace. (See [Cloud provider credentials propagation](https://docs.k0rdent.io/latest/admin/access/credentials/credentials-propagation/index.md) for more information on how that works. )
 
 1. Optionally, certain credentials MAY be propagated to the `ClusterDeployment` after it is created.
 

@@ -2,7 +2,7 @@
 
 This page gives style guidance to our Markdown, and makes some general recommendations regarding writing style for docs. It is *not* a complete style guide. In most cases, Project k0rdent aspires to follow style recommendations adopted by the Kubernetes Project's SIG Docs group. Please see the [Kubernetes Documentation Style Guide](https://kubernetes.io/docs/contribute/style/style-guide/) for details.
 
-If you are looking for technical recommendations about how to contribute to docs, these are found in the [k0rdent Documentation Contributors Guide](https://docs.k0rdent.io/v1.13.0/contrib/k0rdent-documentation-contributors-guide/index.md).
+If you are looking for technical recommendations about how to contribute to docs, these are found in the [k0rdent Documentation Contributors Guide](https://docs.k0rdent.io/latest/contrib/k0rdent-documentation-contributors-guide/index.md).
 
 ## Our Markdown style, theme, and extensions
 

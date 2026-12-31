@@ -47,17 +47,17 @@ There are a few historical names that may show up in the code and in older docs,
 
 ## Quick Start
 
-See the [k0rdent Quick Start Guide](https://docs.k0rdent.io/v1.13.0/quickstarts/index.md) to get started with a small deployment.
+See the [k0rdent Quick Start Guide](https://docs.k0rdent.io/latest/quickstarts/index.md) to get started with a small deployment.
 
 ## Supported Providers
 
 k0rdent leverages the Cluster API provider ecosystem; the following providers have had `ProviderTemplates` created and validated, and more are in the works.
 
-- [AWS](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/aws/index.md)
-- [Azure](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/azure/index.md)
-- [vSphere](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/vmware/index.md)
-- [OpenStack](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/openstack/index.md)
-- [GCP](https://docs.k0rdent.io/v1.13.0/admin/installation/prepare-mgmt-cluster/gcp/index.md)
+- [AWS](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/aws/index.md)
+- [Azure](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/azure/index.md)
+- [vSphere](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/vmware/index.md)
+- [OpenStack](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/openstack/index.md)
+- [GCP](https://docs.k0rdent.io/latest/admin/installation/prepare-mgmt-cluster/gcp/index.md)
 
 k0rdent also includes a way to add custom providers, so it's possible to integrate it with other hyperscalers, or even into an existing local infrastructure.
 
@@ -69,12 +69,12 @@ Documentation related to the development process and developer-specific notes is
 
 This documentation covers all aspects of administering, using, and contributing to k0rdent, including:
 
-- [k0rdent concepts](https://docs.k0rdent.io/v1.13.0/concepts/index.md)
-- [QuickStarts](https://docs.k0rdent.io/v1.13.0/quickstarts/index.md)
-- [Administrator Guide](https://docs.k0rdent.io/v1.13.0/admin/index.md)
-- [User Guide](https://docs.k0rdent.io/v1.13.0/user/index.md)
-- [k0rdent Templates Reference](https://docs.k0rdent.io/v1.13.0/reference/template/index.md)
-- [Troubleshooting](https://docs.k0rdent.io/v1.13.0/troubleshooting/index.md)
-- [Glossary](https://docs.k0rdent.io/v1.13.0/appendix/glossary/index.md)
-- [Appendix](https://docs.k0rdent.io/v1.13.0/appendix/index.md)
-- [Contributor's Guide](https://docs.k0rdent.io/v1.13.0/contrib/index.md)
+- [k0rdent concepts](https://docs.k0rdent.io/latest/concepts/index.md)
+- [QuickStarts](https://docs.k0rdent.io/latest/quickstarts/index.md)
+- [Administrator Guide](https://docs.k0rdent.io/latest/admin/index.md)
+- [User Guide](https://docs.k0rdent.io/latest/user/index.md)
+- [k0rdent Templates Reference](https://docs.k0rdent.io/latest/reference/template/index.md)
+- [Troubleshooting](https://docs.k0rdent.io/latest/troubleshooting/index.md)
+- [Glossary](https://docs.k0rdent.io/latest/appendix/glossary/index.md)
+- [Appendix](https://docs.k0rdent.io/latest/appendix/index.md)
+- [Contributor's Guide](https://docs.k0rdent.io/latest/contrib/index.md)

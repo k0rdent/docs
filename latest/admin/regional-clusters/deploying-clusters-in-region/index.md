@@ -4,5 +4,5 @@ The process of creating a `ClusterDeployment` does not change when targeting a `
 
 See:
 
-- [Creating Credential in Region](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/creating-credential-in-region/index.md) for details about regional credential setup.
-- [Deploying a Cluster](https://docs.k0rdent.io/v1.13.0/admin/clusters/deploy-cluster/index.md) for cluster deployment instruction.
+- [Creating Credential in Region](https://docs.k0rdent.io/latest/admin/regional-clusters/creating-credential-in-region/index.md) for details about regional credential setup.
+- [Deploying a Cluster](https://docs.k0rdent.io/latest/admin/clusters/deploy-cluster/index.md) for cluster deployment instruction.

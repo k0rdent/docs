@@ -13,7 +13,7 @@ Configure the storage class, space, retention, and replication to balance cost, 
 
 Review the next guides to make **informed decision:**
 
-- [Storage Class Requirements for VictoriaMetrics Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#storage-class-requirements-for-victoriametrics-cluster)
+- [Storage Class Requirements for VictoriaMetrics Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#storage-class-requirements-for-victoriametrics-cluster)
 - [VictoriaMetrics Cluster Resizing and Scalability](https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/#cluster-resizing-and-scalability)
 - [VictoriaMetrics Replication and Data Safety](https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/#replication-and-data-safety)
 - [VictoriaLogs Cluster Replication](https://docs.victoriametrics.com/victorialogs/cluster/#replication) and [discussion](https://github.com/VictoriaMetrics/VictoriaLogs/issues/166#issuecomment-3043600409)
@@ -146,16 +146,16 @@ There are multiple places where the storage can be customized using these values
 
 ### All regional clusters at once
 
-Add these values to the `kof-values.yaml` file under the `kof-regional.values.storage` key as described in the step 5 of the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster) section.
+Add these values to the `kof-values.yaml` file under the `kof-regional.values.storage` key as described in the step 5 of the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster) section.
 
 ### Specific regional cluster
 
-Add these values to the regional `ClusterDeployment` as the `spec.config.clusterAnnotations."k0rdent.mirantis.com/kof-storage-values"` described in the step 10 of the [Regional Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#regional-cluster) section.
+Add these values to the regional `ClusterDeployment` as the `spec.config.clusterAnnotations."k0rdent.mirantis.com/kof-storage-values"` described in the step 10 of the [Regional Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#regional-cluster) section.
 
 ### Regionless setup
 
-Add these values to the placeholders in the [Regionless](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#regionless) section.
+Add these values to the placeholders in the [Regionless](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#regionless) section.
 
 ### Management to Management case
 
-Add these values to the placeholders in the [From Management to Management](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management) section.
+Add these values to the placeholders in the [From Management to Management](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management) section.

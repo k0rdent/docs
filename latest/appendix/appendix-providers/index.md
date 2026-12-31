@@ -73,9 +73,9 @@ Providers are registered through `ProviderInterface` CR, each [provider Helm cha
 
 Modifications to the `Management` Spec are needed to enable newly added provider.
 
-For detailed information, refer to [Extended Management Configuration](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/index.md).
+For detailed information, refer to [Extended Management Configuration](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/index.md).
 
-Every `ProviderInterface` must carry the standard Cluster API provider label `cluster.x-k8s.io/provider: <role>-<name>` (for example, `infrastructure-aws`) so k0rdent can discover it. See [ProviderInterface Required Labels](https://docs.k0rdent.io/v1.13.0/reference/provider-interface/#required-labels) for details.
+Every `ProviderInterface` must carry the standard Cluster API provider label `cluster.x-k8s.io/provider: <role>-<name>` (for example, `infrastructure-aws`) so k0rdent can discover it. See [ProviderInterface Required Labels](https://docs.k0rdent.io/latest/reference/provider-interface/#required-labels) for details.
 
 ### Configuration Examples
 

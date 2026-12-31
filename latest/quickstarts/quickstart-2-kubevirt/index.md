@@ -2,17 +2,17 @@
 
 Note
 
-The KubeVirt provider is available starting from k0rdent 1.7.0. See [Enable KubeVirt Provider](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-1-7-0/#enable-kubevirt-provider) for instructions on how to enable the KubeVirt provider on an existing management cluster after upgrading to 1.7.0.
+The KubeVirt provider is available starting from k0rdent 1.7.0. See [Enable KubeVirt Provider](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-1-7-0/#enable-kubevirt-provider) for instructions on how to enable the KubeVirt provider on an existing management cluster after upgrading to 1.7.0.
 
 k0rdent supports using KubeVirt to create and manage clusters backed by [KubeVirt](https://kubevirt.io/) virtual machines (VMs). This QuickStart guides you through the process of creating a cluster using KubeVirt VMs as the target machines.
 
-If you haven't yet created a management node and installed k0rdent, go back to [QuickStart 1 - Management node and cluster](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
+If you haven't yet created a management node and installed k0rdent, go back to [QuickStart 1 - Management node and cluster](https://docs.k0rdent.io/latest/quickstarts/quickstart-1-mgmt-node-and-cluster/index.md).
 
-Note that if you have already done one of the other quickstarts, such as our AWS QuickStart ([QuickStart 2 - AWS target environment](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-aws/index.md)) or ([QuickStart 2 - Azure target environment](https://docs.k0rdent.io/v1.13.0/quickstarts/quickstart-2-azure/index.md)), you can use the same management cluster, continuing here with steps to add the ability to manage KubeVirt clusters. The k0rdent management cluster can accommodate multiple provider and credential setups, enabling management of multiple infrastructures. A big benefit of k0rdent is that it provides a single point of control and visibility across multiple clusters on multiple clouds and infrastructures.
+Note that if you have already done one of the other quickstarts, such as our AWS QuickStart ([QuickStart 2 - AWS target environment](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-aws/index.md)) or ([QuickStart 2 - Azure target environment](https://docs.k0rdent.io/latest/quickstarts/quickstart-2-azure/index.md)), you can use the same management cluster, continuing here with steps to add the ability to manage KubeVirt clusters. The k0rdent management cluster can accommodate multiple provider and credential setups, enabling management of multiple infrastructures. A big benefit of k0rdent is that it provides a single point of control and visibility across multiple clusters on multiple clouds and infrastructures.
 
 ## Prerequisites
 
-You must have a KubeVirt Infrastructure Cluster already set up and running. This cluster hosts the KubeVirt VMs that form the target cluster. Follow the instructions in [KubeVirt Infrastructure Cluster Preparation](https://docs.k0rdent.io/v1.13.0/appendix/kubevirt-infra/index.md) to prepare the KubeVirt Infrastructure Cluster.
+You must have a KubeVirt Infrastructure Cluster already set up and running. This cluster hosts the KubeVirt VMs that form the target cluster. Follow the instructions in [KubeVirt Infrastructure Cluster Preparation](https://docs.k0rdent.io/latest/appendix/kubevirt-infra/index.md) to prepare the KubeVirt Infrastructure Cluster.
 
 ## Create a Secret object containing the KubeVirt Infrastructure Cluster kubeconfig
 
@@ -94,7 +94,7 @@ Now create the k0rdent `ClusterIdentity` resource template `ConfigMap`. As in pr
 
 Note
 
-The `ConfigMap` name, in this case, needs to be exactly `$SECRET_NAME-resource-template` (in this case `kubevirt-kubeconfig-resource-template`). See [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for details.
+The `ConfigMap` name, in this case, needs to be exactly `$SECRET_NAME-resource-template` (in this case `kubevirt-kubeconfig-resource-template`). See [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for details.
 
 ```
 cat > kubevirt-kubeconfig-resource-template.yaml << EOF
@@ -261,13 +261,13 @@ clusterdeployment.k0rdent.mirantis.com "my-kubevirt-clusterdeployment1" deleted
 
 ## Troubleshooting
 
-For troubleshooting KubeVirt cluster deployment issues, refer to the [Troubleshooting KubeVirt Clusters](https://docs.k0rdent.io/v1.13.0/troubleshooting/known-issues-kubevirt/index.md) guide.
+For troubleshooting KubeVirt cluster deployment issues, refer to the [Troubleshooting KubeVirt Clusters](https://docs.k0rdent.io/latest/troubleshooting/known-issues-kubevirt/index.md) guide.
 
 ## Next Steps
 
 Now that you've finished the QuickStart, we have some suggestions for what to do next:
 
-Check out the [Administrator Guide](https://docs.k0rdent.io/v1.13.0/admin/index.md) ...
+Check out the [Administrator Guide](https://docs.k0rdent.io/latest/admin/index.md) ...
 
 - For a more detailed view of k0rdent setup for production
 - For details about setting up k0rdent to manage clusters on VMware and OpenStack

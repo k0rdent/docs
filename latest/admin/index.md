@@ -81,7 +81,7 @@ graph LR;
 
 By abstracting everything out to create a standard `Credential` object, users never have to have access to actual credentials (lowercase "c"). This enables the administrator to keep those credentials private, and to rotate them as necessary without disturbing users or their applications. The administrator simply updates the `Credential` object and everything continues to work.
 
-You can find more information on creating these `Credential` objects in [the Credentials chapter](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/index.md).
+You can find more information on creating these `Credential` objects in [the Credentials chapter](https://docs.k0rdent.io/latest/admin/access/credentials/index.md).
 
 ## k0rdent and GitOps
 
@@ -97,23 +97,23 @@ The main difference is that k0rdent's way of representing clusters and services 
 
 The k0rdent initialization process involves tools such as Helm and FluxCD.
 
-1. [`helm install kcm`](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md) brings up the bootstrap components (yellow in the above diagram).
+1. [`helm install kcm`](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md) brings up the bootstrap components (yellow in the above diagram).
 1. `kcm-controller-manager` sets up webhooks to validate its `CustomResource` objects, then cert-manager handles the webhooks’ certificates.
 1. `kcm-controller-manager` generates a `Release` object corresponding to the KCM helm chart version.
 1. `kcm-controller-manager` (or rather the [release-controller](https://github.com/k0rdent/kcm/blob/main/internal/controller/release_controller.go) inside it) generates template objects (`ProviderTemplate`/`ClusterTemplate`/`ServiceTemplate`) corresponding to a `Release` to be further processed.
 1. `kcm-controller-manager` generates a `HelmRelease` object for every standard template. Note that this includes the KCM helm chart itself.
 1. [Flux](https://github.com/fluxcd/flux2) (source-controller and helm-controller pods) reconciles the *HelmRelease* objects. In other words, it installs all the helm charts referred to in the templates. **After this point, the deployment is completely controlled by Flux.**
-1. `kcm-controller-manager` creates a `Management` object that refers to the above `Release` and the `ProviderTemplate` objects. The `Management` object represents the k0rdent management cluster as a whole. The management cluster Day-2 operations (such as [upgrade](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md)) are executed by manipulating the `Release` and `Management` objects.
-1. `kcm-controller-manager` generates an empty `AccessManagement` object. `AccessManagement` defines [access rules](https://docs.k0rdent.io/v1.13.0/admin/access/accessmanagement/index.md) for `ClusterTemplate`, `ServiceTemplate`, `Credential`, `ClusterAuthentication` and other objects propagation across user namespaces. Further, the `AccessManagement` might be edited and used along with admin-created `ClusterTemplateChain`, `ServiceTemplateChain`, `Credential`, `ClusterAuthentication` or any other namespaced objects.
+1. `kcm-controller-manager` creates a `Management` object that refers to the above `Release` and the `ProviderTemplate` objects. The `Management` object represents the k0rdent management cluster as a whole. The management cluster Day-2 operations (such as [upgrade](https://docs.k0rdent.io/latest/admin/upgrade/index.md)) are executed by manipulating the `Release` and `Management` objects.
+1. `kcm-controller-manager` generates an empty `AccessManagement` object. `AccessManagement` defines [access rules](https://docs.k0rdent.io/latest/admin/access/accessmanagement/index.md) for `ClusterTemplate`, `ServiceTemplate`, `Credential`, `ClusterAuthentication` and other objects propagation across user namespaces. Further, the `AccessManagement` might be edited and used along with admin-created `ClusterTemplateChain`, `ServiceTemplateChain`, `Credential`, `ClusterAuthentication` or any other namespaced objects.
 
 This Administration Guide provides information on:
 
-- [Installing and preparing k0rdent for use](https://docs.k0rdent.io/v1.13.0/admin/installation/index.md)
-- [Working with clusters](https://docs.k0rdent.io/v1.13.0/admin/clusters/index.md)
-- [Working with services](https://docs.k0rdent.io/v1.13.0/admin/ksm/index.md)
-- [Hosted control planes](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/index.md)
-- [k0rdent Observability & FinOps](https://docs.k0rdent.io/v1.13.0/admin/kof/index.md)
-- [Upgrading k0rdent](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md)
-- [Access Management (Credentials and RBAC)](https://docs.k0rdent.io/v1.13.0/admin/access/index.md)
-- [Backup and Restore](https://docs.k0rdent.io/v1.13.0/admin/backup/index.md)
-- [Regional Clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md)
+- [Installing and preparing k0rdent for use](https://docs.k0rdent.io/latest/admin/installation/index.md)
+- [Working with clusters](https://docs.k0rdent.io/latest/admin/clusters/index.md)
+- [Working with services](https://docs.k0rdent.io/latest/admin/ksm/index.md)
+- [Hosted control planes](https://docs.k0rdent.io/latest/admin/hosted-control-plane/index.md)
+- [k0rdent Observability & FinOps](https://docs.k0rdent.io/latest/admin/kof/index.md)
+- [Upgrading k0rdent](https://docs.k0rdent.io/latest/admin/upgrade/index.md)
+- [Access Management (Credentials and RBAC)](https://docs.k0rdent.io/latest/admin/access/index.md)
+- [Backup and Restore](https://docs.k0rdent.io/latest/admin/backup/index.md)
+- [Regional Clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md)

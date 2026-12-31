@@ -11,7 +11,7 @@ Backing up KOF requires backing up the following:
 
 ## Health Monitoring
 
-To implement health monitoring apply the steps in the [Verification](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/index.md) section.
+To implement health monitoring apply the steps in the [Verification](https://docs.k0rdent.io/latest/admin/kof/kof-verification/index.md) section.
 
 ## Uninstallation
 

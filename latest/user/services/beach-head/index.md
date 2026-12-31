@@ -43,7 +43,7 @@ In the example above, the fields under `serviceSpec` are relevant to the deploym
 
 Note
 
-Refer to the [Template Guide](https://docs.k0rdent.io/v1.13.0/reference/template/index.md) for more detail about these fields.
+Refer to the [Template Guide](https://docs.k0rdent.io/latest/reference/template/index.md) for more detail about these fields.
 
 This example `ClusterDeployment` object deploys kyverno and ingress-nginx, as referred to by their service templates respectively, on the target cluster. As before, the `ServiceTemplate` includes information on the service. For example, here is the `ServiceTemplate` for kyverno:
 
@@ -65,7 +65,7 @@ spec:
         name: k0rdent-catalog
 ```
 
-The `k0rdent-catalog` helm repository hosts the actual kyverno chart version 3.2.6. For more details see the [Bring your own Templates](https://docs.k0rdent.io/v1.13.0/reference/template/template-byo/index.md) guide.
+The `k0rdent-catalog` helm repository hosts the actual kyverno chart version 3.2.6. For more details see the [Bring your own Templates](https://docs.k0rdent.io/latest/reference/template/template-byo/index.md) guide.
 
 ## Configuring Custom Values
 

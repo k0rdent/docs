@@ -14,7 +14,7 @@ Before migrating or upgrading, it's recommended to create a backup of your Victo
 
 1. Ensure that you have enough free disk space (e.g. check the total used size of volumes allocated to your regional cluster). Victoria Logs/Metrics usually compress the data. Commands to fetch the data compress data too, but it stores data in a JSON line format, so requires 5 times more space.
 
-1. Ensure the connectivity to the regional cluster (e.g. do it on the Mothership cluster that surely has connectivity). If you are using Istio service mesh, consider to run a container in the Mothership cluster with attached properly sized volume in the kof namespace for connectivity to regional cluster endpoints. Check the k0rdent [cluster documentation](https://docs.k0rdent.io/v1.13.0/admin/clusters/deploy-cluster/index.md) to retrieve kubernetes configuration.
+1. Ensure the connectivity to the regional cluster (e.g. do it on the Mothership cluster that surely has connectivity). If you are using Istio service mesh, consider to run a container in the Mothership cluster with attached properly sized volume in the kof namespace for connectivity to regional cluster endpoints. Check the k0rdent [cluster documentation](https://docs.k0rdent.io/latest/admin/clusters/deploy-cluster/index.md) to retrieve kubernetes configuration.
 
 ### Backup Victoria Metrics
 
@@ -223,9 +223,9 @@ To migrate data with transformation please consider one of the following options
   ls values-*.bak
   ```
 
-- Ideally, [create a backup](https://docs.k0rdent.io/v1.13.0/admin/backup/index.md) of everything including VictoriaMetrics/Logs data volumes.
+- Ideally, [create a backup](https://docs.k0rdent.io/latest/admin/backup/index.md) of everything including VictoriaMetrics/Logs data volumes.
 
-- Open the latest version of the [Installing KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/index.md) guide.
+- Open the latest version of the [Installing KOF](https://docs.k0rdent.io/latest/admin/kof/kof-install/index.md) guide.
 
 - Make sure you see the expected new version in the top navigation bar.
 
@@ -241,7 +241,7 @@ To migrate data with transformation please consider one of the following options
 
   - Run all `helm upgrade` commands with the new `--version` and files as documented.
 
-- Do the same for other [KOF guides](https://docs.k0rdent.io/v1.13.0/admin/kof/#guides).
+- Do the same for other [KOF guides](https://docs.k0rdent.io/latest/admin/kof/#guides).
 
 - Apply each relevant "Upgrade to" section of this page from older to newer.
 
@@ -264,18 +264,18 @@ If you want to keep the old "instant upgrade" behavior, set `autoUpgrade: true` 
 
 Warning
 
-If you tested both [Istio](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#istio) and non-Istio options in the same environment, make sure that `kof` namespace has `istio-injection=enabled` label if and only if istio integration with KOF is enabled. Otherwise `kof-regional` MCS may uninstall the storage, leading to the data loss.
+If you tested both [Istio](https://docs.k0rdent.io/latest/admin/kof/kof-install/#istio) and non-Istio options in the same environment, make sure that `kof` namespace has `istio-injection=enabled` label if and only if istio integration with KOF is enabled. Otherwise `kof-regional` MCS may uninstall the storage, leading to the data loss.
 
 KOF v1.10.0 introduces:
 
-- [Regionless](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#regionless) setup option. There are no regional clusters in this case. Child clusters send metrics/logs/traces to the management cluster for storage.
-- Simplified [From Management to Management](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management) (M2M) and [From Management to Regional](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-regional) (M2R) options. Note that `kof-storage`/`kof-collectors` are removed from `kof` umbrella chart in favor of dynamic M2M option.
-- [Audit logs](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/#audit-logs) in a dedicated VictoriaLogs cluster.
-- S3-compatible [Cold Storage Exporter](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#cold-storage-exporter) and [Audit Logs Exporter](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#audit-logs-exporter).
+- [Regionless](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#regionless) setup option. There are no regional clusters in this case. Child clusters send metrics/logs/traces to the management cluster for storage.
+- Simplified [From Management to Management](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management) (M2M) and [From Management to Regional](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-regional) (M2R) options. Note that `kof-storage`/`kof-collectors` are removed from `kof` umbrella chart in favor of dynamic M2M option.
+- [Audit logs](https://docs.k0rdent.io/latest/admin/kof/kof-retention/#audit-logs) in a dedicated VictoriaLogs cluster.
+- S3-compatible [Cold Storage Exporter](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#cold-storage-exporter) and [Audit Logs Exporter](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#audit-logs-exporter).
 - File storage to persist export data.
 - Aggregation and multi-tenancy for traces.
 - Vlogxy is replaced with VLCluster multi-level selection.
-- Example of [Auto-instrumentation](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-tracing/#auto-instrumentation) and OpenTelemetry [SDK usage](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-tracing/#instrumentation-with-sdk) in kof-operator.
+- Example of [Auto-instrumentation](https://docs.k0rdent.io/latest/admin/kof/kof-tracing/#auto-instrumentation) and OpenTelemetry [SDK usage](https://docs.k0rdent.io/latest/admin/kof/kof-tracing/#instrumentation-with-sdk) in kof-operator.
 
 ### Upgrade Procedure
 
@@ -291,9 +291,9 @@ KOF v1.10.0 introduces:
    kubectl patch helmrelease kof-regional -n kof --type=merge -p '{"spec":{"values":{"collectors":{"opentelemetry-kube-stack":{"collectors":{"target-allocator":{"volumes":[{"name":"fix","emptyDir":{}}],"volumeMounts":[{"name":"fix","mountPath":"/tmp/fix"}]},"cluster":{"volumes":[{"name":"fix","emptyDir":{}}],"volumeMounts":[{"name":"fix","mountPath":"/tmp/fix"}]}}}}}}}'
    ```
 
-1. Follow the [instructions](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md) to upgrade KCM.
+1. Follow the [instructions](https://docs.k0rdent.io/latest/admin/upgrade/index.md) to upgrade KCM.
 
-1. If you are using [k0rdent-istio](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#istio):
+1. If you are using [k0rdent-istio](https://docs.k0rdent.io/latest/admin/kof/kof-install/#istio):
 
    Do **not** upgrade KOF before starting the Istio upgrade.
 
@@ -316,9 +316,9 @@ KOF v1.10.0 introduces:
    kubectl get mcs -o name | grep "ca-cert-propagation-" | xargs -r kubectl delete
    ```
 
-1. If you stored data [from management to management](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management)
+1. If you stored data [from management to management](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management)
 
-   We're now using a different approach to store management data, which you can learn about [here](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management). To seamlessly migrate to the new approach, follow these steps:
+   We're now using a different approach to store management data, which you can learn about [here](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management). To seamlessly migrate to the new approach, follow these steps:
 
    Remove orphaned HelmReleases:
 
@@ -342,9 +342,9 @@ KOF v1.10.0 introduces:
    ' kof-values.yaml
    ```
 
-1. If you stored data [from management to regional](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-regional)
+1. If you stored data [from management to regional](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-regional)
 
-   We're now using a different approach to store management data, which you can learn about [here](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-regional). To seamlessly migrate to the new approach, follow these steps:
+   We're now using a different approach to store management data, which you can learn about [here](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-regional). To seamlessly migrate to the new approach, follow these steps:
 
    Remove orphaned HelmRelease:
 
@@ -381,7 +381,7 @@ KOF v1.10.0 introduces:
    ]'
    ```
 
-1. Follow the [KOF Verification](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/index.md) guide to ensure KOF is functioning correctly.
+1. Follow the [KOF Verification](https://docs.k0rdent.io/latest/admin/kof/kof-verification/index.md) guide to ensure KOF is functioning correctly.
 
 ## Upgrade to v1.9.0
 
@@ -397,7 +397,7 @@ KOF v1.9.0 introduces a [Gateway API](http://gateway-api.sigs.k8s.io/) support.
 
 1. **Migrate to Gateway API from Nginx Ingress**
 
-   Nginx Ingress will be removed and Envoy Gateway be created instead. That might cause a downtime while DNS is propagated from Nginx Ingress to Gateway IP address. If the downtime is not acceptable, consider deploying a new regional cluster with Gateway API and following the [migration to a new cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#data-migration-to-a-new-regional-cluster)
+   Nginx Ingress will be removed and Envoy Gateway be created instead. That might cause a downtime while DNS is propagated from Nginx Ingress to Gateway IP address. If the downtime is not acceptable, consider deploying a new regional cluster with Gateway API and following the [migration to a new cluster](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#data-migration-to-a-new-regional-cluster)
 
    Update kof-values.yaml:
 
@@ -412,9 +412,9 @@ KOF v1.9.0 introduces a [Gateway API](http://gateway-api.sigs.k8s.io/) support.
          enabled: true
    ```
 
-   If you are using [DNS auto-config](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#dns-auto-config) DNS will be switched automatically.
+   If you are using [DNS auto-config](https://docs.k0rdent.io/latest/admin/kof/kof-install/#dns-auto-config) DNS will be switched automatically.
 
-   In case of [Manual DNS config](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/#manual-dns-config), apply gateway address.
+   In case of [Manual DNS config](https://docs.k0rdent.io/latest/admin/kof/kof-verification/#manual-dns-config), apply gateway address.
 
 1. **Upgrade the umbrella chart**:
 
@@ -442,11 +442,11 @@ KOF v1.8.0 introduces a new umbrella chart that consolidates the installation of
 
 **Before upgrading to v1.8.0, you MUST create a backup of your Victoria Metrics and Victoria Logs data.**
 
-The structural changes may require reinstallation of storage components, which could result in data loss if backups are not available. Follow the [Data Backup](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#data-backup) section at the top of this page to create backups of all your regional clusters.
+The structural changes may require reinstallation of storage components, which could result in data loss if backups are not available. Follow the [Data Backup](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#data-backup) section at the top of this page to create backups of all your regional clusters.
 
 #### Upgrade Procedure
 
-1. **Create backups** as described in the [Data Backup](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#data-backup) section for all regional clusters.
+1. **Create backups** as described in the [Data Backup](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#data-backup) section for all regional clusters.
 
 1. **Backup current Helm values** for all KOF charts:
 
@@ -540,8 +540,8 @@ yq -i '
 
 #### Verification
 
-1. After upgrade, follow the [KOF Verification](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/index.md) guide to ensure KOF is functioning correctly.
-1. **(If needed) Restore data** from backups if any storage components were reinstalled and verification shows data loss. Follow the restore procedures in the [Data Backup](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#data-backup) section.
+1. After upgrade, follow the [KOF Verification](https://docs.k0rdent.io/latest/admin/kof/kof-verification/index.md) guide to ensure KOF is functioning correctly.
+1. **(If needed) Restore data** from backups if any storage components were reinstalled and verification shows data loss. Follow the restore procedures in the [Data Backup](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#data-backup) section.
 
 ### Istio Upgrade
 
@@ -566,7 +566,7 @@ Use this command to upgrade Istio:
 
 Notice the big changes:
 
-- Grafana installation and automatic configuration are now disabled in KOF by default. You can [install and enable Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md) or [use KOF without Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/index.md).
+- Grafana installation and automatic configuration are now disabled in KOF by default. You can [install and enable Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md) or [use KOF without Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-using/index.md).
 
 - [Tracing](https://docs.k0rdent.io/next/admin/kof/kof-tracing/) now uses VictoriaTraces instead of Jaeger.
 
@@ -658,7 +658,7 @@ Before upgrading `kof-mothership`, ensure the following steps are completed:
      oci://ghcr.io/k0rdent/kof/charts/kof-operators --version 1.6.0
    ```
 
-1. Obtain the `regional-kubeconfig` file during the [KOF Verification](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/index.md) step and make sure to upgrade `kof-operators` using the `--take-ownership` flag on each KOF Regional cluster:
+1. Obtain the `regional-kubeconfig` file during the [KOF Verification](https://docs.k0rdent.io/latest/admin/kof/kof-verification/index.md) step and make sure to upgrade `kof-operators` using the `--take-ownership` flag on each KOF Regional cluster:
 
    ```
    KUBECONFIG=regional-kubeconfig helm upgrade --take-ownership \
@@ -686,7 +686,7 @@ To prevent data loss and ensure a smooth migration, follow these steps:
 
 If you follow all instructions, KOF should not be uninstalled during the Istio upgrade process. However, to avoid potential data loss, perform the following step:
 
-Follow the instructions in [Back Up Data from Istio Clusters](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#1-back-up-data-from-istio-clusters) from the v1.5.0 upgrade guide.
+Follow the instructions in [Back Up Data from Istio Clusters](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#1-back-up-data-from-istio-clusters) from the v1.5.0 upgrade guide.
 
 #### 2. Patch MultiClusterServices
 
@@ -726,7 +726,7 @@ kubectl get mcs -o name | grep "remote-secret-propagation-" | xargs -r kubectl d
 
 #### 5. Upgrade KOF
 
-First upgrade the KOF operator using `--take-ownership` by following the instructions at the beginning of the [Upgrade to v1.6.0 version](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#upgrade-to-v160) section. After that, upgrade the KOF components as usual (kof-mothership, kof-regional, kof-child, etc.).
+First upgrade the KOF operator using `--take-ownership` by following the instructions at the beginning of the [Upgrade to v1.6.0 version](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#upgrade-to-v160) section. After that, upgrade the KOF components as usual (kof-mothership, kof-regional, kof-child, etc.).
 
 #### 6. Deploy the new Istio chart
 
@@ -757,13 +757,13 @@ KUBECONFIG=remote-kubeconfig kubectl delete pods -n kof --all
 
 #### 8. (Optional) Restore Data
 
-If, for some reason, your data on regional clusters was corrupted or KOF was uninstalled during the Istio upgrade process, follow the instructions in [Restore Data](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#9-restore-data)
+If, for some reason, your data on regional clusters was corrupted or KOF was uninstalled during the Istio upgrade process, follow the instructions in [Restore Data](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#9-restore-data)
 
 ## Upgrade to v1.5.0
 
 Note
 
-To use the new [KCM Regional Clusters](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md) with KOF, please apply the [KCM Region With KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-kcm-region/index.md) guide on top of the steps below.
+To use the new [KCM Regional Clusters](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md) with KOF, please apply the [KCM Region With KOF](https://docs.k0rdent.io/latest/admin/kof/kof-kcm-region/index.md) guide on top of the steps below.
 
 **Important!!!**
 
@@ -802,7 +802,7 @@ EOF
 
 Note
 
-To estimate how much storage you need for the backup, open the [kof-ui](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/#kof-ui), navigate to the `VictoriaMetrics/Logs` section, and click the `VictoriaMetrics storage` pod name on the cluster you want to back up. Find the `Data Size` metric and multiply this value by at least two (or by at least five for VictoriaLogs). This is because the metric shows data compressed using the VictoriaMetrics algorithm, while the backup will be stored in a simple gzip format, which does not compress as efficiently.
+To estimate how much storage you need for the backup, open the [kof-ui](https://docs.k0rdent.io/latest/admin/kof/kof-using/#kof-ui), navigate to the `VictoriaMetrics/Logs` section, and click the `VictoriaMetrics storage` pod name on the cluster you want to back up. Find the `Data Size` metric and multiply this value by at least two (or by at least five for VictoriaLogs). This is because the metric shows data compressed using the VictoriaMetrics algorithm, while the backup will be stored in a simple gzip format, which does not compress as efficiently.
 
 #### Create a Backup Pod with `curl`
 
@@ -856,7 +856,7 @@ kubectl exec -it -n kof <BACKUP_DEPLOYMENT_POD_NAME> -- /bin/sh
 
 #### Back Up VictoriaMetrics/Logs Data
 
-For instructions on creating backups of VictoriaMetrics and log data, refer to the [Data Backup](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#data-backup) section.
+For instructions on creating backups of VictoriaMetrics and log data, refer to the [Data Backup](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#data-backup) section.
 
 #### (Optional) Download Backups Locally
 
@@ -995,7 +995,7 @@ kubectl exec -it -n kof <BACKUP_DEPLOYMENT_POD_NAME> -- /bin/sh
 
 #### Restore VictoriaMetrics/Logs Data
 
-Follow the restore steps in the [Data Backup](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#data-backup) section to import backups into VM/VL.
+Follow the restore steps in the [Data Backup](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#data-backup) section to import backups into VM/VL.
 
 ## Upgrade to v1.4.0
 
@@ -1021,7 +1021,7 @@ Before upgrading any helm chart:
 
 - If you have set `storage` values of the `kof-regional` chart, update them in the same way.
 
-- If you are not using [Istio](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#istio), then on the step 8 of the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster) upgrade please apply this temporary workaround for the [Reconciling MultiClusterService](https://github.com/k0rdent/kcm/issues/1914) issue:
+- If you are not using [Istio](https://docs.k0rdent.io/latest/admin/kof/kof-install/#istio), then on the step 8 of the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster) upgrade please apply this temporary workaround for the [Reconciling MultiClusterService](https://github.com/k0rdent/kcm/issues/1914) issue:
 
   ```
   kubectl rollout restart -n kcm-system deploy/kcm-controller-manager
@@ -1071,7 +1071,7 @@ ______________________________________________________________________
   -f https://github.com/grafana/grafana-operator/releases/download/v5.18.0/crds.yaml
   ```
 
-- After you get `regional-kubeconfig` file on the [KOF Verification](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/index.md) step, please run the following for each regional cluster:
+- After you get `regional-kubeconfig` file on the [KOF Verification](https://docs.k0rdent.io/latest/admin/kof/kof-verification/index.md) step, please run the following for each regional cluster:
 
   ```
   KUBECONFIG=regional-kubeconfig kubectl apply --server-side --force-conflicts \

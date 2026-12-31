@@ -42,7 +42,7 @@ The following parameters are available for `controlPlane` (for standalone cluste
 
 - `k0s.version` (string): K0s version.
 - `k0s.api.extraArgs` (object): Map of key-values (strings) for any extra arguments to pass down to the Kubernetes API server process.
-- `k0s.arch` (string): Defines the K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
+- `k0s.arch` (string): Defines the K0s Arch in its download URL. Available if [global.k0sURL](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuring-a-global-k0s-url) is set. Possible values: `"amd64"` (default), `"arm64"`, `"arm"`.
 - `k0s.cpArgs` only standalone (array of strings): A list of extra arguments to be passed to k0s controller. See: <https://docs.k0sproject.io/stable/cli/k0s_controller>.
 - `k0s.workerArgs` (array of strings): A list of extra arguments for configuring the k0s worker node. See: <https://docs.k0sproject.io/stable/cli/k0s_worker>.
 

@@ -2,13 +2,13 @@
 
 Important
 
-In some circumstances, upgrades involve additional manual steps. Be sure to check the additional instructions for upgrading to k0rdent [`0.2.0`](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-0-2-0/index.md), [`0.3.0`](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-0-3-0/index.md), [`1.0.0`](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-1-0-0/index.md), [`1.1.1`](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-1-1-1/index.md), or [`1.7.0`](https://docs.k0rdent.io/v1.13.0/admin/upgrade/upgrade-to-1-7-0/index.md).
+In some circumstances, upgrades involve additional manual steps. Be sure to check the additional instructions for upgrading to k0rdent [`0.2.0`](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-0-2-0/index.md), [`0.3.0`](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-0-3-0/index.md), [`1.0.0`](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-1-0-0/index.md), [`1.1.1`](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-1-1-1/index.md), or [`1.7.0`](https://docs.k0rdent.io/latest/admin/upgrade/upgrade-to-1-7-0/index.md).
 
 Note
 
 If upgrading from versions of k0rdent prior to v1.0.0, upgrade to v1.0.0 first to facilitate the change from `alpha` to `beta` APIs.
 
-Upgrading k0rdent involves making upgrades to the `Management` object. To do that, you must have the `Global Admin` role. (For detailed information about k0rdent RBAC roles and permissions, refer to the [RBAC documentation](https://docs.k0rdent.io/v1.13.0/admin/access/rbac/index.md).) Follow these steps to upgrade k0rdent:
+Upgrading k0rdent involves making upgrades to the `Management` object. To do that, you must have the `Global Admin` role. (For detailed information about k0rdent RBAC roles and permissions, refer to the [RBAC documentation](https://docs.k0rdent.io/latest/admin/access/rbac/index.md).) Follow these steps to upgrade k0rdent:
 
 1. Create a new `Release` object
 

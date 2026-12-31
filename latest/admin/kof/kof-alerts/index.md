@@ -4,7 +4,7 @@
 
 At this point you have metrics collected and visualized. It is important to check them manually, but it is even better to **automate detection and notification about the issues found in the data.**
 
-We believe the rules should be configured using YAML IaC (Infrastructure as Code), while you can perform temporary management such as Silences using the [Alertmanager UI](#alertmanager-ui) or [Grafana UI](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/create-silence/) if Grafana is [installed and enabled](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md).
+We believe the rules should be configured using YAML IaC (Infrastructure as Code), while you can perform temporary management such as Silences using the [Alertmanager UI](#alertmanager-ui) or [Grafana UI](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/create-silence/) if Grafana is [installed and enabled](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md).
 
 [Alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) and [recording rules](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/#recording-rules) in KOF are based on the [PrometheusRules](https://github.com/prometheus-community/helm-charts/tree/5a42485c22e5beb3da772b32fbfd18719793bc5e/charts/kube-prometheus-stack/templates/prometheus/rules-1.14) from the [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack#readme) chart with per-cluster [customization](#custom-rules) options.
 
@@ -41,7 +41,7 @@ Let's start with the demo of an alert sent and received.
                        - url: $WEBHOOK_URL
    ```
 
-1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
    ```
    helm upgrade -i --reset-values \
@@ -107,18 +107,18 @@ See the demo in the [Grafana Alerting UI](#grafana-alerting-ui) section where Al
 
 To access the Grafana Alerting UI:
 
-1. [Install and enable Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md).
+1. [Install and enable Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md).
 1. Open: Grafana - Alerting - and then "Alert rules" or "Silences", like this:
 
 ## Prometheus UI
 
 There are few places where you can find the graph of the firing alert:
 
-1. Grafana - Alerting - Alert rules - rule - See graph (if [Grafana is enabled](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md)).
+1. Grafana - Alerting - Alert rules - rule - See graph (if [Grafana is enabled](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md)).
 
    This shows the graph in Grafana UI, as in the [Grafana Alerting UI](#grafana-alerting-ui) demo above.
 
-1. Grafana - Alerting - Groups - group - alert - See source - Graph (if [Grafana is enabled](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md)).
+1. Grafana - Alerting - Groups - group - alert - See source - Graph (if [Grafana is enabled](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md)).
 
    This shows the graph in Prometheus UI.
 
@@ -132,11 +132,11 @@ To enable Promxy Prometheus UI, please run this command in the management cluste
 kubectl port-forward -n kof svc/kof-mothership-promxy 8082:8082
 ```
 
-If you expose the Prometheus UI with some external domain, please set `kof-mothership.values.promxy.extraArgs."web.external-url"` in `kof-values.yaml` file and reapply it as described in the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster) section.
+If you expose the Prometheus UI with some external domain, please set `kof-mothership.values.promxy.extraArgs."web.external-url"` in `kof-values.yaml` file and reapply it as described in the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster) section.
 
 ## Custom rules
 
-You can update or create rules for all or specific clusters in a centralized way, passing [values](https://github.com/k0rdent/kof/blob/332f66ff03bae8abd37cc7e754dd8d7a42d059a7/charts/kof-mothership/values.yaml#L484-L537) to the `kof-mothership` chart [installed in the management cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster).
+You can update or create rules for all or specific clusters in a centralized way, passing [values](https://github.com/k0rdent/kof/blob/332f66ff03bae8abd37cc7e754dd8d7a42d059a7/charts/kof-mothership/values.yaml#L484-L537) to the `kof-mothership` chart [installed in the management cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster).
 
 For example, let's update the `CPUThrottlingHigh` alert in the `kubernetes-resources` group:
 
@@ -194,7 +194,7 @@ For example, let's update the `CPUThrottlingHigh` alert in the `kubernetes-resou
 
 1. You may update or create more rules, like the `ContainerHighMemoryUsage` alert that was added [on demand](https://github.com/k0rdent/kof/pull/317) from the [awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts) collection.
 
-1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
    ```
    helm upgrade -i --reset-values \
@@ -244,7 +244,7 @@ graph TB
 
 ## Mothership recording rules
 
-If you've [selected to store](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/index.md) KOF data of the management cluster in the same management cluster, then:
+If you've [selected to store](https://docs.k0rdent.io/latest/admin/kof/kof-storing/index.md) KOF data of the management cluster in the same management cluster, then:
 
 1. Copy the generated mothership recording rules from the output `ConfigMap` to a YAML file:
 
@@ -253,7 +253,7 @@ If you've [selected to store](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-stor
    | yq -r .data.values > vmrules.yaml
    ```
 
-1. Add `-f vmrules.yaml` to the `helm upgrade ... kof-storage` command described in the [From Management to Management](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management) section and apply it.
+1. Add `-f vmrules.yaml` to the `helm upgrade ... kof-storage` command described in the [From Management to Management](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management) section and apply it.
 
 ## Execution of rules
 
@@ -285,6 +285,6 @@ sequenceDiagram
 
 - Recording `VMRules` are executed by `VMAlert`, reading and writing to `VMStorage` - all this happens in `kof-storage` in each regional cluster.
 
-  The [From Management to Management](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/#from-management-to-management) case is special: `VMRules` are provided by `kof-storage` chart in the management cluster, while `VMAlert` and `VMStorage` are provided by `kof-mothership` - to avoid having two VictoriaMetrics engines in the same cluster.
+  The [From Management to Management](https://docs.k0rdent.io/latest/admin/kof/kof-storing/#from-management-to-management) case is special: `VMRules` are provided by `kof-storage` chart in the management cluster, while `VMAlert` and `VMStorage` are provided by `kof-mothership` - to avoid having two VictoriaMetrics engines in the same cluster.
 
 - Alerting rules are executed by Promxy in `kof-mothership` in the management cluster, reading metrics from all regional `VMStorages`, writing to the management `VMStorage`, and notifying `VMAlertManager` in the management cluster.

@@ -41,7 +41,7 @@ Performance issues and cost spikes usually come from the same workloads, so you 
 - **Aggregation:** [Promxy](https://github.com/jacksontj/promxy) for Prometheus-compatible fan-out.
 - **Control:** kof-operators for lifecycle and configuration.
 
-KOF is deployed through Helm charts and MultiClusterServices: `kof-operators`, `kof-mothership`, `kof-storage`, `kof-collectors`, plus per-role services such as `kof-child` and `kof-regional`. (See [KOF architecture](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-architecture/index.md).)
+KOF is deployed through Helm charts and MultiClusterServices: `kof-operators`, `kof-mothership`, `kof-storage`, `kof-collectors`, plus per-role services such as `kof-child` and `kof-regional`. (See [KOF architecture](https://docs.k0rdent.io/latest/admin/kof/kof-architecture/index.md).)
 
 ## KOF in Action: A Day in the Life (and A Sudden Cost Spike)
 
@@ -137,7 +137,7 @@ With this setup you can:
 - Use CI/CD pipelines to run `helm upgrade --install` against your management and regional clusters.
 - Manage dashboards, retention policies, and observability settings as code for consistency across environments.
 
-Other sections in this documentation, such as [Dashboard Lifecycle](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/index.md) and [Retention](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md) assume you have such a repo and a CI/CD pipeline in place.
+Other sections in this documentation, such as [Dashboard Lifecycle](https://docs.k0rdent.io/latest/admin/kof/kof-using/index.md) and [Retention](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md) assume you have such a repo and a CI/CD pipeline in place.
 
 ### DIY Stack vs. KOF
 
@@ -158,20 +158,20 @@ Other sections in this documentation, such as [Dashboard Lifecycle](https://docs
 
 Get started with the basic documentation:
 
-- [Architecture](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-architecture/index.md)
-- [Installing KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/index.md)
-- [Verifying the KOF installation](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-verification/index.md)
-- [Using KOF with Grafana and Mirantis Grafana Dashboards](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md)
-- [KCM Region With KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-kcm-region/index.md)
-- [Storing KOF data](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/index.md)
-- [Using KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/index.md)
-- [KOF Alerts](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-alerts/index.md)
-- [KOF Tracing](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-tracing/index.md)
-- [KOF Multi-tenancy](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-multi-tenancy/index.md)
-- [Retention and Replication](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md)
-- [Resources Requirements](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-resources/index.md)
-- [Maintaining KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-maintainence/index.md)
-- [Upgrading KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/index.md)
-- [FAQ](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-faq/index.md)
+- [Architecture](https://docs.k0rdent.io/latest/admin/kof/kof-architecture/index.md)
+- [Installing KOF](https://docs.k0rdent.io/latest/admin/kof/kof-install/index.md)
+- [Verifying the KOF installation](https://docs.k0rdent.io/latest/admin/kof/kof-verification/index.md)
+- [Using KOF with Grafana and Mirantis Grafana Dashboards](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md)
+- [KCM Region With KOF](https://docs.k0rdent.io/latest/admin/kof/kof-kcm-region/index.md)
+- [Storing KOF data](https://docs.k0rdent.io/latest/admin/kof/kof-storing/index.md)
+- [Using KOF](https://docs.k0rdent.io/latest/admin/kof/kof-using/index.md)
+- [KOF Alerts](https://docs.k0rdent.io/latest/admin/kof/kof-alerts/index.md)
+- [KOF Tracing](https://docs.k0rdent.io/latest/admin/kof/kof-tracing/index.md)
+- [KOF Multi-tenancy](https://docs.k0rdent.io/latest/admin/kof/kof-multi-tenancy/index.md)
+- [Retention and Replication](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md)
+- [Resources Requirements](https://docs.k0rdent.io/latest/admin/kof/kof-resources/index.md)
+- [Maintaining KOF](https://docs.k0rdent.io/latest/admin/kof/kof-maintainence/index.md)
+- [Upgrading KOF](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/index.md)
+- [FAQ](https://docs.k0rdent.io/latest/admin/kof/kof-faq/index.md)
 
 Once you have KOF up and running, check [k0rdent/kof/docs](https://github.com/k0rdent/kof/tree/v1.10.0/docs) for advanced guides.

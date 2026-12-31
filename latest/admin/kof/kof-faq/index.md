@@ -2,7 +2,7 @@
 
 ## What is full‑stack observability in KOF?
 
-OpenTelemetry collects metrics, logs, and traces; data is stored in VictoriaMetrics, VictoriaLogs, and VictoriaTraces, and visualized [with or without Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md).
+OpenTelemetry collects metrics, logs, and traces; data is stored in VictoriaMetrics, VictoriaLogs, and VictoriaTraces, and visualized [with or without Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md).
 
 ## How do I collect telemetry from a new service?
 
@@ -68,4 +68,4 @@ Deploy collectors/storage per tenant namespace and restrict access with RBAC. Th
 
 ## How do I control retention policies?
 
-Configure the `retentionPeriod` for VictoriaMetrics and VictoriaLogs. You can find more information in [KOF Retention](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md).
+Configure the `retentionPeriod` for VictoriaMetrics and VictoriaLogs. You can find more information in [KOF Retention](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md).

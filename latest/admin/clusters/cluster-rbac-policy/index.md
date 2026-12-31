@@ -2,7 +2,7 @@
 
 k0rdent can manage authorization inside child clusters through the `RBACPolicy` resource. An `RBACPolicy` is a role catalog: a list of bindings, each mapping one Kubernetes `ClusterRole` to a set of users and groups. The RBAC operator, which is part of the KCM controller, applies the catalog to the child cluster of every `ClusterDeployment` that references it, and keeps it in sync.
 
-`RBACPolicy` complements [`ClusterAuthentication`](https://docs.k0rdent.io/v1.13.0/admin/clusters/cluster-iam-setup/index.md): `ClusterAuthentication` defines how the child cluster API server identifies users, while `RBACPolicy` defines what those users are allowed to do.
+`RBACPolicy` complements [`ClusterAuthentication`](https://docs.k0rdent.io/latest/admin/clusters/cluster-iam-setup/index.md): `ClusterAuthentication` defines how the child cluster API server identifies users, while `RBACPolicy` defines what those users are allowed to do.
 
 ## RBACPolicy Resource
 
@@ -85,7 +85,7 @@ spec:
 
 Note
 
-`RBACPolicy` objects can be distributed across namespaces using the [`AccessManagement`](https://docs.k0rdent.io/v1.13.0/admin/access/accessmanagement/index.md) resource.
+`RBACPolicy` objects can be distributed across namespaces using the [`AccessManagement`](https://docs.k0rdent.io/latest/admin/access/accessmanagement/index.md) resource.
 
 ## How the RBAC Operator Works
 
@@ -128,7 +128,7 @@ kubectl -n kcm-system get clusterdeployment cluster-name \
 
 `RBACPolicy` objects are as privileged as the child clusters they reach: rules are applied with the Cluster API admin kubeconfig, so arbitrary rules, including wildcards, are accepted and the Kubernetes `escalate` and `bind` protections of the child cluster do not apply. Grant permission to manage `RBACPolicy` objects only to users who already have administrative access to the target clusters.
 
-k0rdent ships the following roles for `RBACPolicy` objects, which are aggregated into the [namespace-scoped roles](https://docs.k0rdent.io/v1.13.0/admin/access/rbac/roles-summary/index.md):
+k0rdent ships the following roles for `RBACPolicy` objects, which are aggregated into the [namespace-scoped roles](https://docs.k0rdent.io/latest/admin/access/rbac/roles-summary/index.md):
 
 - `kcm-rbacpolicies-creator-role` – Full access to `RBACPolicy` objects. Aggregated into the Namespace Admin role.
 - `kcm-rbacpolicies-viewer-role` – Read-only access to `RBACPolicy` objects. Aggregated into the Namespace Editor and Namespace Viewer roles.

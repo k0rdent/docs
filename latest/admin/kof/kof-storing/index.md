@@ -26,7 +26,7 @@ When deploying VictoriaMetrics Cluster (used by KOF for metrics storage), consid
 - **Required Space:** Storage requirements depend on your metrics volume, retention period, and replication factor. As a starting point, allocate at least 10–50 GiB per `vmstorage` pod for small clusters, and plan for growth based on actual ingestion rates and retention settings.
 - **Volume Binding Mode:** `WaitForFirstConsumer` is recommended for better pod scheduling and to ensure volumes are provisioned in the correct availability zone or node pool.
 
-See also [KOF Retention and Replication](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md) guide and [From Management to Management](#from-management-to-management) option for the non-default storage class, space, retention, and replication details.
+See also [KOF Retention and Replication](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md) guide and [From Management to Management](#from-management-to-management) option for the non-default storage class, space, retention, and replication details.
 
 ## Regionless
 
@@ -34,7 +34,7 @@ In the regionless setup there are no regional clusters. All child clusters and t
 
 Warning
 
-If you already have regional clusters, applying this option unprovisions them, which may result in data loss. Create backups as described in the [Data Backup](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-upgrade/#data-backup) section for all regional clusters.
+If you already have regional clusters, applying this option unprovisions them, which may result in data loss. Create backups as described in the [Data Backup](https://docs.k0rdent.io/latest/admin/kof/kof-upgrade/#data-backup) section for all regional clusters.
 
 To apply this option:
 
@@ -45,7 +45,7 @@ To apply this option:
      enabled: true
    ```
 
-   If you have applied the [Istio](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#istio) section:
+   If you have applied the [Istio](https://docs.k0rdent.io/latest/admin/kof/kof-install/#istio) section:
 
    To allow child clusters to communicate with the management cluster, use the following values during the Istio installation or upgrade:
 
@@ -89,7 +89,7 @@ To apply this option:
 
    If you want to use a non-default storage class, space, retention, replication:
 
-   Replace placeholders using [KOF Retention and Replication](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/#examples-of-values) guide and merge this to `kof-values.yaml`:
+   Replace placeholders using [KOF Retention and Replication](https://docs.k0rdent.io/latest/admin/kof/kof-retention/#examples-of-values) guide and merge this to `kof-values.yaml`:
 
    ```
    kof-regional:
@@ -103,7 +103,7 @@ To apply this option:
            # ...
    ```
 
-1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
    ```
    helm upgrade -i --reset-values \
@@ -115,7 +115,7 @@ To apply this option:
 
    Please use helm v3 [for now](https://github.com/k0rdent/kof/issues/1121).
 
-1. If you have not applied the [Istio](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#istio) section:
+1. If you have not applied the [Istio](https://docs.k0rdent.io/latest/admin/kof/kof-install/#istio) section:
 
    Apply the workaround for [k0rdent/kcm issue #2677](https://github.com/k0rdent/kcm/issues/2677):
 
@@ -204,9 +204,9 @@ Otherwise, to apply this option:
 
    To disable the audit logs cluster entirely, set `vlcluster_audit.enabled: false` under `kof-storage.values`.
 
-   See details in the [KOF Retention and Replication](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/index.md) guide.
+   See details in the [KOF Retention and Replication](https://docs.k0rdent.io/latest/admin/kof/kof-retention/index.md) guide.
 
-1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
    ```
    helm upgrade -i --reset-values \
@@ -234,7 +234,7 @@ To apply this option:
            name: $REGIONAL_CLUSTER_NAME
    ```
 
-   Make sure to replace `$REGIONAL_CLUSTER_NAME` with its value configured [here](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#regional-cluster).
+   Make sure to replace `$REGIONAL_CLUSTER_NAME` with its value configured [here](https://docs.k0rdent.io/latest/admin/kof/kof-install/#regional-cluster).
 
    If your management cluster is not [k0s](https://k0sproject.io/):
 
@@ -254,7 +254,7 @@ To apply this option:
                    value: etc/kubernetes
    ```
 
-1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
    ```
    helm upgrade -i --reset-values \
@@ -362,7 +362,7 @@ For now, however, just for the sake of this demo, you can use the most straightf
 
    Please take especial care merging the `env` list manually to avoid overwriting it.
 
-1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+1. Apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
    ```
    helm upgrade -i --reset-values \
@@ -507,7 +507,7 @@ To apply this option, use the following AWS S3 setup as an example or reference:
 
 ## Audit Logs Exporter
 
-In addition to keeping audit log events in the [dedicated VictoriaLogs cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-retention/#audit-logs), KOF can export this data to S3-compatible storage like [AWS S3](https://aws.amazon.com/s3/) or [MinIO](https://www.min.io/).
+In addition to keeping audit log events in the [dedicated VictoriaLogs cluster](https://docs.k0rdent.io/latest/admin/kof/kof-retention/#audit-logs), KOF can export this data to S3-compatible storage like [AWS S3](https://aws.amazon.com/s3/) or [MinIO](https://www.min.io/).
 
 Unlike the [Cold Storage Exporter](#cold-storage-exporter), the data is saved as [NDJSON](https://github.com/ndjson/ndjson-spec) files with signed manifests for compliance. You can query it using log analysis tools.
 

@@ -19,15 +19,15 @@ The main goal of the feature is to provide:
 
 [`Velero`](https://velero.io/) is an open-source tool that simplifies backing up and restoring clusters as well as individual resources. It seamlessly integrates into the k0rdent management environment to provide robust disaster recovery capabilities.
 
-The `velero` instance is part of the Helm chart that installs k0rdent, which means that it can be [customized](https://docs.k0rdent.io/v1.13.0/admin/backup/customization/#velero-installation) if necessary.
+The `velero` instance is part of the Helm chart that installs k0rdent, which means that it can be [customized](https://docs.k0rdent.io/latest/admin/backup/customization/#velero-installation) if necessary.
 
 k0rdent manages the schedule and is responsible for collecting data to be included in a backup.
 
-- [Preparing for Backups](https://docs.k0rdent.io/v1.13.0/admin/backup/prepare-backups/index.md)
-- [Scheduled Management Backups](https://docs.k0rdent.io/v1.13.0/admin/backup/scheduled-backups/index.md)
-- [Management Backup on Demand](https://docs.k0rdent.io/v1.13.0/admin/backup/ondemand-backups/index.md)
-- [What's Included in a Backup](https://docs.k0rdent.io/v1.13.0/admin/backup/whats-included/index.md)
-- [Restoring From Backup](https://docs.k0rdent.io/v1.13.0/admin/backup/restore/index.md)
-- [Upgrades and Rollbacks](https://docs.k0rdent.io/v1.13.0/admin/backup/upgrades-rollbacks/index.md)
-- [Caveats](https://docs.k0rdent.io/v1.13.0/admin/backup/caveats/index.md)
-- [Customization](https://docs.k0rdent.io/v1.13.0/admin/backup/customization/index.md)
+- [Preparing for Backups](https://docs.k0rdent.io/latest/admin/backup/prepare-backups/index.md)
+- [Scheduled Management Backups](https://docs.k0rdent.io/latest/admin/backup/scheduled-backups/index.md)
+- [Management Backup on Demand](https://docs.k0rdent.io/latest/admin/backup/ondemand-backups/index.md)
+- [What's Included in a Backup](https://docs.k0rdent.io/latest/admin/backup/whats-included/index.md)
+- [Restoring From Backup](https://docs.k0rdent.io/latest/admin/backup/restore/index.md)
+- [Upgrades and Rollbacks](https://docs.k0rdent.io/latest/admin/backup/upgrades-rollbacks/index.md)
+- [Caveats](https://docs.k0rdent.io/latest/admin/backup/caveats/index.md)
+- [Customization](https://docs.k0rdent.io/latest/admin/backup/customization/index.md)

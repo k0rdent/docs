@@ -82,7 +82,7 @@ This table explains how a network request travels from KOF child cluster to KOF 
 | Istio                                                                                                                                                       | No Istio                                                                                                                                                                                                   |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Collector container in KOF child cluster sends data to `http://$REGIONAL_CLUSTER_NAME-vmauth:8427`                                                          | Collector container in KOF child cluster sends data to `https://vmauth.$REGIONAL_DOMAIN`                                                                                                                   |
-| Istio sidecar intercepts and routes this request to external IP address of `istio-gateway-$REGIONAL_CLUSTER_HASH` LoadBalancer, port 15443 (mTLS).          | [DNS](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#dns-auto-config) resolves this name to external IP/hostname of `gateway-$REGIONAL_CLUSTER_NAME` LoadBalancer, request reaches port 443 (TLS). |
+| Istio sidecar intercepts and routes this request to external IP address of `istio-gateway-$REGIONAL_CLUSTER_HASH` LoadBalancer, port 15443 (mTLS).          | [DNS](https://docs.k0rdent.io/latest/admin/kof/kof-install/#dns-auto-config) resolves this name to external IP/hostname of `gateway-$REGIONAL_CLUSTER_NAME` LoadBalancer, request reaches port 443 (TLS). |
 | This LoadBalancer exposes KOF regional [Istio east‑west Gateway](https://istio.io/latest/docs/setup/install/multicluster/multi-primary_multi-network/).     | This LoadBalancer exposes KOF regional Envoy Gateway or equivalent Gateway or Ingress.                                                                                                                     |
 | The Gateway routes this request to Istio sidecar of `vmauth` Pod. The sidecar terminates mTLS and routes this request to the workload container, port 8427. | The Gateway or Ingress terminates TLS and routes this request to `vmauth` Service in its cluster, port 8427.                                                                                               |
 
@@ -216,7 +216,7 @@ observed objects
 
 ### kof-child
 
-- [MultiClusterService](https://github.com/k0rdent/kof/blob/v1.10.0/charts/kof-child/templates/child-multi-cluster-service.yaml) which configures and installs `kof-collectors` and other charts to child clusters and [optionally](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-storing/index.md) to the management cluster
+- [MultiClusterService](https://github.com/k0rdent/kof/blob/v1.10.0/charts/kof-child/templates/child-multi-cluster-service.yaml) which configures and installs `kof-collectors` and other charts to child clusters and [optionally](https://docs.k0rdent.io/latest/admin/kof/kof-storing/index.md) to the management cluster
 
 ### kof-storage
 

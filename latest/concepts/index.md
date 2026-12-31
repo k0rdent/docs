@@ -4,5 +4,5 @@ k0rdent addresses the complexities of modern infrastructure by helping platform 
 
 This section of the documentation includes:
 
-- [Why k0rdent?](https://docs.k0rdent.io/v1.13.0/concepts/why-k0rdent/index.md)
-- [k0rdent architecture](https://docs.k0rdent.io/v1.13.0/concepts/k0rdent-architecture/index.md)
+- [Why k0rdent?](https://docs.k0rdent.io/latest/concepts/why-k0rdent/index.md)
+- [k0rdent architecture](https://docs.k0rdent.io/latest/concepts/k0rdent-architecture/index.md)

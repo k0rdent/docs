@@ -4,7 +4,7 @@ The Disaster Recovery Feature provides a way to create backups on each `kcm` upg
 
 ## Automatic Management Backups
 
-Each `ManagementBackup` with a *non-empty* `.spec.schedule` field can enable the automatic creation of backups before [upgrading](https://docs.k0rdent.io/v1.13.0/admin/upgrade/index.md) to a new version.
+Each `ManagementBackup` with a *non-empty* `.spec.schedule` field can enable the automatic creation of backups before [upgrading](https://docs.k0rdent.io/latest/admin/upgrade/index.md) to a new version.
 
 To enable, set the `.spec.performOnManagementUpgrade` to `true`.
 
@@ -30,11 +30,11 @@ Automatically created backups have the label `k0rdent.mirantis.com/release-backu
 
 If during the `kcm` upgrade a failure happens, a rollback operation should be performed to restore the `kcm` to its before-the-upgrade state:
 
-1. Follow the first 2 steps from the [restoration section](https://docs.k0rdent.io/v1.13.0/admin/backup/restore/index.md), creating a clean `kcm` installation and `BackupStorageLocation`/`Secret`.
+1. Follow the first 2 steps from the [restoration section](https://docs.k0rdent.io/latest/admin/backup/restore/index.md), creating a clean `kcm` installation and `BackupStorageLocation`/`Secret`.
 
    Warning
 
-   Please consider the [restoration caveats](https://docs.k0rdent.io/v1.13.0/admin/backup/caveats/index.md) section before proceeding.
+   Please consider the [restoration caveats](https://docs.k0rdent.io/latest/admin/backup/caveats/index.md) section before proceeding.
 
 1. Create the `ConfigMap` object with patches to revert the `Management` `.spec.release`, substitute the `<version-before-upgrade>` with the version of `kcm` before the upgrade, and create the `Restore` object, propagating the `ConfigMap` to it:
 

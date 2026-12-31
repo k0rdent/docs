@@ -4,7 +4,7 @@ To enable users to deploy child clusers on vSphere, follow these steps:
 
 1. Create a k0rdent management cluster
 
-   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/v1.13.0/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running, as well as a local install of `kubectl`.
+   Follow the instructions in [Install k0rdent](https://docs.k0rdent.io/latest/admin/installation/install-k0rdent/index.md) to create a management cluster with k0rdent running, as well as a local install of `kubectl`.
 
 1. Install a vSphere instance version `6.7.0` or higher.
 
@@ -38,7 +38,7 @@ To enable users to deploy child clusers on vSphere, follow these steps:
 
 1. vSphere Credentials
 
-   To enable k0rdent to access vSphere resources, create the appropriate credentials objects. For a full explanation of how `Credential` objects work, see the [main Credentials chapter](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/index.md), but for now, follow these steps:
+   To enable k0rdent to access vSphere resources, create the appropriate credentials objects. For a full explanation of how `Credential` objects work, see the [main Credentials chapter](https://docs.k0rdent.io/latest/admin/access/credentials/index.md), but for now, follow these steps:
 
    Create a `Secret` object with the username and password.
 
@@ -50,7 +50,7 @@ To enable users to deploy child clusers on vSphere, follow these steps:
 
    Note
 
-   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
    ```
    apiVersion: v1
@@ -133,7 +133,7 @@ To enable users to deploy child clusers on vSphere, follow these steps:
 
    Note
 
-   The ConfigMap name needs to be exactly `vsphere-cluster-identity-resource-template`, see [naming the template configmap](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#naming-the-template-configmap) for more detail.
+   The ConfigMap name needs to be exactly `vsphere-cluster-identity-resource-template`, see [naming the template configmap](https://docs.k0rdent.io/latest/appendix/appendix-providers/#naming-the-template-configmap) for more detail.
 
    ```
    apiVersion: v1
@@ -276,7 +276,7 @@ To enable users to deploy child clusers on vSphere, follow these steps:
          network: <VSPHERE_NETWORK>
    ```
 
-   For more information about the available configuration options, see the [vSphere Template Parameters](https://docs.k0rdent.io/v1.13.0/reference/template/template-vsphere/index.md).
+   For more information about the available configuration options, see the [vSphere Template Parameters](https://docs.k0rdent.io/latest/reference/template/template-vsphere/index.md).
 
    Apply the YAML to your management cluster:
 

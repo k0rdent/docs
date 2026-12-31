@@ -46,7 +46,7 @@ For KOF v1.8.0+, the umbrella chart uses FluxCD to orchestrate component install
      -o=jsonpath={.data.value} | base64 -d > child-kubeconfig
    ```
 
-   If the child cluster is created in [KCM Region](https://docs.k0rdent.io/v1.13.0/admin/regional-clusters/index.md), run:
+   If the child cluster is created in [KCM Region](https://docs.k0rdent.io/latest/admin/regional-clusters/index.md), run:
 
    ```
    KUBECONFIG=regional-kubeconfig kubectl get secret \
@@ -89,7 +89,7 @@ For KOF v1.8.0+, the umbrella chart uses FluxCD to orchestrate component install
 
 ## Manual DNS config
 
-If you've opted out of [DNS auto-config](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#dns-auto-config) and [Istio](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#istio), you will need to do the following:
+If you've opted out of [DNS auto-config](https://docs.k0rdent.io/latest/admin/kof/kof-install/#dns-auto-config) and [Istio](https://docs.k0rdent.io/latest/admin/kof/kof-install/#istio), you will need to do the following:
 
 1. Get the `ADDRESS` of `gateway`:
 
@@ -105,7 +105,7 @@ If you've opted out of [DNS auto-config](https://docs.k0rdent.io/v1.13.0/admin/k
    echo vmauth.$REGIONAL_DOMAIN
    ```
 
-   Only if Grafana is [installed and enabled](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md) in the regional cluster too (not just in the management cluster), do the same for:
+   Only if Grafana is [installed and enabled](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md) in the regional cluster too (not just in the management cluster), do the same for:
 
    ```
    echo grafana.$REGIONAL_DOMAIN
@@ -113,4 +113,4 @@ If you've opted out of [DNS auto-config](https://docs.k0rdent.io/v1.13.0/admin/k
 
 ## KOF UI
 
-You can use the KOF UI to find and debug errors or misconfigurations. Check the [Access to the KOF UI](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-using/#kof-ui) section to learn how to access it and read about its features.
+You can use the KOF UI to find and debug errors or misconfigurations. Check the [Access to the KOF UI](https://docs.k0rdent.io/latest/admin/kof/kof-using/#kof-ui) section to learn how to access it and read about its features.

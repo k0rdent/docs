@@ -2,7 +2,7 @@
 
 To deploy clusters correctly, the `ClusterIdentity` object (for example, `AWSClusterStaticIdentity`) and all of its referenced resources (such as `Secrets`) must exist in the same cluster where the CAPI objects are created. This configuration is different for each provider.
 
-Starting from v1.5.0 the Cluster Identity Distribution system was introduced. This applies to the regional `Credential` objects (with `spec.region`) and for the `Credential` distributed by the k0rdent AccessManagement system (Credentials with `k0rdent.mirantis.com/managed: "true"` label) (see [The Credential Distribution System](https://docs.k0rdent.io/v1.13.0/admin/access/credentials/credentials-propagation/#the-credential-distribution-system)).
+Starting from v1.5.0 the Cluster Identity Distribution system was introduced. This applies to the regional `Credential` objects (with `spec.region`) and for the `Credential` distributed by the k0rdent AccessManagement system (Credentials with `k0rdent.mirantis.com/managed: "true"` label) (see [The Credential Distribution System](https://docs.k0rdent.io/latest/admin/access/credentials/credentials-propagation/#the-credential-distribution-system)).
 
 Warning
 
@@ -19,7 +19,7 @@ When you create a `Credential` object, Cluster Identity distribution begins. The
 
    Note
 
-   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/v1.13.0/appendix/appendix-providers/#credential-secret) for details.
+   The name of the `Secret` must follow a specific pattern. See [credential secret](https://docs.k0rdent.io/latest/appendix/appendix-providers/#credential-secret) for details.
 
    ```
    apiVersion: k0rdent.mirantis.com/v1beta1
@@ -74,7 +74,7 @@ The `ProviderInterface` object which is a part of the `ProviderTemplate` should 
 
 Note
 
-Custom or out-of-tree `ProviderInterface` objects must also carry the standard Cluster API provider label `cluster.x-k8s.io/provider: <role>-<name>` (for example, `infrastructure-azure`) so k0rdent can discover them. See [ProviderInterface Required Labels](https://docs.k0rdent.io/v1.13.0/reference/provider-interface/#required-labels) for details.
+Custom or out-of-tree `ProviderInterface` objects must also carry the standard Cluster API provider label `cluster.x-k8s.io/provider: <role>-<name>` (for example, `infrastructure-azure`) so k0rdent can discover them. See [ProviderInterface Required Labels](https://docs.k0rdent.io/latest/reference/provider-interface/#required-labels) for details.
 
 The example of the `ProviderInterface` object for the Azure provider:
 

@@ -111,7 +111,7 @@ This is used for server certificate verification only - mutual TLS (mTLS) is not
 
 Note
 
-If you’re using a private registry signed by an unknown certificate authority, refer to [Private Secure Registry Usage](https://docs.k0rdent.io/v1.13.0/appendix/private-secure-registry/index.md) for the required prerequisites.
+If you’re using a private registry signed by an unknown certificate authority, refer to [Private Secure Registry Usage](https://docs.k0rdent.io/latest/appendix/private-secure-registry/index.md) for the required prerequisites.
 
 Example Configuration:
 
@@ -197,7 +197,7 @@ This is used for server certificate verification only - mutual TLS (mTLS) is not
 
 Note
 
-If you’re using a private registry signed by an unknown certificate authority, refer to [Private Secure Registry Usage](https://docs.k0rdent.io/v1.13.0/appendix/private-secure-registry/index.md) for the required prerequisites.
+If you’re using a private registry signed by an unknown certificate authority, refer to [Private Secure Registry Usage](https://docs.k0rdent.io/latest/appendix/private-secure-registry/index.md) for the required prerequisites.
 
 Example Configuration:
 
@@ -436,7 +436,7 @@ This value accepts standard duration format (e.g., 20m, 1h).
 
 ### Configuring Telemetry
 
-To configure [Telemetry](https://docs.k0rdent.io/v1.13.0/appendix/telemetry/index.md) options via the [Management](https://docs.k0rdent.io/v1.13.0/reference/crds/#management) object, set values under the `telemetry` block. For example, you can disable collection by setting `mode` to `disabled`:
+To configure [Telemetry](https://docs.k0rdent.io/latest/appendix/telemetry/index.md) options via the [Management](https://docs.k0rdent.io/latest/reference/crds/#management) object, set values under the `telemetry` block. For example, you can disable collection by setting `mode` to `disabled`:
 
 ```
 spec:
@@ -447,7 +447,7 @@ spec:
           mode: disabled
 ```
 
-Follow the [telemetry configuration page](https://docs.k0rdent.io/v1.13.0/appendix/telemetry/configuration/index.md) for all of the possible values.
+Follow the [telemetry configuration page](https://docs.k0rdent.io/latest/appendix/telemetry/configuration/index.md) for all of the possible values.
 
 ### Configuring ImagePullSecrets
 
@@ -455,7 +455,7 @@ Starting with k0rdent v1.6.0, a new flag (`controller.imagePullSecret`) has been
 
 Note
 
-If the `Management` object also defines custom Projectsveltos agent or drift detection patches, use the structured patch format consistently. Mixing legacy bare patches with KCM-generated image pull secret patches can cause [Sveltos PatchTransformer errors](https://docs.k0rdent.io/v1.13.0/troubleshooting/known-issues-sveltos-patch-formats/index.md).
+If the `Management` object also defines custom Projectsveltos agent or drift detection patches, use the structured patch format consistently. Mixing legacy bare patches with KCM-generated image pull secret patches can cause [Sveltos PatchTransformer errors](https://docs.k0rdent.io/latest/troubleshooting/known-issues-sveltos-patch-formats/index.md).
 
 After the secret has been created, you can reference it by name in the helm chart values on:
 

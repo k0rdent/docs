@@ -6,7 +6,7 @@ When you deploy a service to a cluster, you can specify a `ServiceTemplateChain`
 
 Info
 
-Before you begin, make sure all templates you're going to add to `ServiceTemplateChain` exist in system namespace (normally `kcm-system`). Templates can be propagated to other namespaces using [Template Life Cycle Management](https://docs.k0rdent.io/v1.13.0/reference/template/index.md).
+Before you begin, make sure all templates you're going to add to `ServiceTemplateChain` exist in system namespace (normally `kcm-system`). Templates can be propagated to other namespaces using [Template Life Cycle Management](https://docs.k0rdent.io/latest/reference/template/index.md).
 
 First, you need to create a `ServiceTemplateChain` object:
 

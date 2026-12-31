@@ -44,13 +44,13 @@ Dependent resources (secrets, VMUser object) will be updated or created automati
 
 ## Usage Examples
 
-The next examples show how to test multi-tenancy using local management cluster with [Grafana in KOF](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md) integrated with local [Dex SSO](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/#single-sign-on) exposed as `dex.example.com:32000` and configured to use Google OIDC provider.
+The next examples show how to test multi-tenancy using local management cluster with [Grafana in KOF](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md) integrated with local [Dex SSO](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/#single-sign-on) exposed as `dex.example.com:32000` and configured to use Google OIDC provider.
 
 Other dashboarding tools, [OIDC providers](https://dexidp.io/docs/connectors/oidc/), and remote management cluster can be used instead. Please adapt these reference examples to your own case.
 
 ## Single Sign-On
 
-KOF uses [Dex SSO](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/#single-sign-on) to identify the tenant of the user:
+KOF uses [Dex SSO](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/#single-sign-on) to identify the tenant of the user:
 
 ```
 sequenceDiagram
@@ -83,11 +83,11 @@ flowchart TB
 
 ## Sign In Options
 
-KOF provides multiple options to sign in to [Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/index.md) for different levels of access.
+KOF provides multiple options to sign in to [Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/index.md) for different levels of access.
 
 ### Full Access
 
-Username and password from [grafana-admin-credentials](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/#install-and-enable-grafana) grant full access to all tenants and features.
+Username and password from [grafana-admin-credentials](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/#install-and-enable-grafana) grant full access to all tenants and features.
 
 ### SSO Admin
 
@@ -139,7 +139,7 @@ To enable this option and Dex in general with [Usage Examples](#usage-examples) 
    EOF
    ```
 
-1. Add this patch to the existing `kof-values.yaml` file and then apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-install/#management-cluster):
+1. Add this patch to the existing `kof-values.yaml` file and then apply `kof-values.yaml` to the [Management Cluster](https://docs.k0rdent.io/latest/admin/kof/kof-install/#management-cluster):
 
    ```
    helm upgrade -i --reset-values \
@@ -176,7 +176,7 @@ To enable this option and Dex in general with [Usage Examples](#usage-examples) 
    kubectl port-forward svc/kof-mothership-dex 32000:5554 -n kof
    ```
 
-1. Apply the [Install and enable Grafana](https://docs.k0rdent.io/v1.13.0/admin/kof/kof-grafana/#install-and-enable-grafana).
+1. Apply the [Install and enable Grafana](https://docs.k0rdent.io/latest/admin/kof/kof-grafana/#install-and-enable-grafana).
 
 1. Integrate Grafana with Dex:
 

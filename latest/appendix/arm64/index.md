@@ -10,6 +10,6 @@ As a result, the Infoblox provider will fail to start during the installation pr
 
 ### Workaround
 
-To install K0rdent without the Infoblox provider you should use a **custom management configuration** that excludes `cluster-api-provider-infoblox` from the list of enabled providers. Follow the official configuration guide here: [Extended Management Configuration Guide](https://docs.k0rdent.io/v1.13.0/appendix/appendix-extend-mgmt/#configuration-guide).
+To install K0rdent without the Infoblox provider you should use a **custom management configuration** that excludes `cluster-api-provider-infoblox` from the list of enabled providers. Follow the official configuration guide here: [Extended Management Configuration Guide](https://docs.k0rdent.io/latest/appendix/appendix-extend-mgmt/#configuration-guide).
 
 This will allow K0rdent to be deployed successfully on ARM64 infrastructure without relying on unsupported components.

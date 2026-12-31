@@ -10,7 +10,7 @@ Each entry in `.status.services[]` contains:
 - `name`: Service name
 - `namespace`: Service namespace
 - `template`: ServiceTemplate name used
-- `version`: Application version confirmed on cluster at the last successful verification. For Helm services this is only populated once the verifier has cross-checked the deploy against the child cluster; see [Service State Verification](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-service-state-verification/index.md) for the underlying mechanics.
+- `version`: Application version confirmed on cluster at the last successful verification. For Helm services this is only populated once the verifier has cross-checked the deploy against the child cluster; see [Service State Verification](https://docs.k0rdent.io/latest/admin/ksm/ksm-service-state-verification/index.md) for the underlying mechanics.
 - `state`: Current deployment state (see below)
 - `lastDeployedHash`: Fingerprint of the chart, values, and patches at which the service was most recently confirmed `Deployed`. Guaranteed non-empty whenever `state` is `Deployed`. Helm services only.
 - `failureMessage`: Error message if state is `Failed`
@@ -45,7 +45,7 @@ services:
         message: "1 Pod unhealthy: podinfo/podinfo-d959ff8fc-2sw84 (podinfo: not ready, rule kcm-system/kcm-default-health-rules#3)"
 ```
 
-Conditions clear automatically once the underlying resources become healthy. See [Service State Verification](https://docs.k0rdent.io/v1.13.0/admin/ksm/ksm-service-state-verification/index.md) for how the verifier decides what "healthy" means and how to author custom rules.
+Conditions clear automatically once the underlying resources become healthy. See [Service State Verification](https://docs.k0rdent.io/latest/admin/ksm/ksm-service-state-verification/index.md) for how the verifier decides what "healthy" means and how to author custom rules.
 
 ## ClusterDeployment Status Example
 
@@ -114,7 +114,7 @@ NAME                                       READY   STATUS    RESTARTS   AGE
 ingress-nginx-controller-cbcf8bf58-zhvph   1/1     Running   0          24m
 ```
 
-You can get more information on how to access the child cluster in the [create a cluster deployment](https://docs.k0rdent.io/v1.13.0/admin/clusters/deploy-cluster/index.md) chapter, and more on `ServiceTemplate` objects in the [Template Guide](https://docs.k0rdent.io/v1.13.0/reference/template/index.md).
+You can get more information on how to access the child cluster in the [create a cluster deployment](https://docs.k0rdent.io/latest/admin/clusters/deploy-cluster/index.md) chapter, and more on `ServiceTemplate` objects in the [Template Guide](https://docs.k0rdent.io/latest/reference/template/index.md).
 
 ## Checking Service Upgrade Paths
 
@@ -134,7 +134,7 @@ status:
               version: 4.12.0
 ```
 
-This shows which ServiceTemplates the current service can be upgraded to. See [Service Upgrade](https://docs.k0rdent.io/v1.13.0/user/services/service-upgrade/index.md) for more details.
+This shows which ServiceTemplates the current service can be upgraded to. See [Service Upgrade](https://docs.k0rdent.io/latest/user/services/service-upgrade/index.md) for more details.
 
 ## Monitoring Commands
 

@@ -8,19 +8,19 @@ For either of these cases, a better choice may be a "hosted control plane".
 
 A hosted control plane is a Kubernetes setup in which the control plane components (such as the API server, etcd, and controllers) run as pods inside the management cluster instead of separate controller nodes. This architecture centralizes control plane management and improves scalability by sharing resources in the management cluster. Need more controllers? Spin up another pod. Need fewer controllers? Remove some pods.
 
-It's important to remember that if a child cluster's control plane goes down, workloads will continue on indefinitely, but you won't be able to manage the cluster. So be sure to [back up your management cluster](https://docs.k0rdent.io/v1.13.0/admin/backup/index.md) after deploying important child clusters!
+It's important to remember that if a child cluster's control plane goes down, workloads will continue on indefinitely, but you won't be able to manage the cluster. So be sure to [back up your management cluster](https://docs.k0rdent.io/latest/admin/backup/index.md) after deploying important child clusters!
 
 Hosted control planes are managed by [k0smotron](https://k0smotron.io/), which makes it possible for Kubernetes controller nodes and worker nodes to reside not only in different clusters, but even in different clouds.
 
 Instructions for setting up a hosted control plane vary slighting depending on the provider.
 
-- [AWS](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/hcp-aws/index.md)
-- [Azure](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/hcp-azure/index.md)
-- [OpenStack](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/hcp-openstack/index.md)
-- [VMware](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/hcp-vmware/index.md)
-- [GCP](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/hcp-gcp/index.md)
-- [KubeVirt](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/hcp-kubevirt/index.md)
+- [AWS](https://docs.k0rdent.io/latest/admin/hosted-control-plane/hcp-aws/index.md)
+- [Azure](https://docs.k0rdent.io/latest/admin/hosted-control-plane/hcp-azure/index.md)
+- [OpenStack](https://docs.k0rdent.io/latest/admin/hosted-control-plane/hcp-openstack/index.md)
+- [VMware](https://docs.k0rdent.io/latest/admin/hosted-control-plane/hcp-vmware/index.md)
+- [GCP](https://docs.k0rdent.io/latest/admin/hosted-control-plane/hcp-gcp/index.md)
+- [KubeVirt](https://docs.k0rdent.io/latest/admin/hosted-control-plane/hcp-kubevirt/index.md)
 
 Additionally, hosted control plane clusters support ingress configuration. For more information, see:
 
-- [Ingress Support for Hosted Control Planes](https://docs.k0rdent.io/v1.13.0/admin/hosted-control-plane/ingress/index.md)
+- [Ingress Support for Hosted Control Planes](https://docs.k0rdent.io/latest/admin/hosted-control-plane/ingress/index.md)

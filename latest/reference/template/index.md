@@ -207,7 +207,7 @@ The example of `ClusterTemplate` Management:
 
    Note
 
-   The previous configuration format, which lists chain names in the `clusterTemplateChains` and `serviceTemplateChains` fields of an access rule, is deprecated but still supported for backward compatibility. For details, see [Access Management Resource](https://docs.k0rdent.io/v1.13.0/admin/access/accessmanagement/#backward-compatibility).
+   The previous configuration format, which lists chain names in the `clusterTemplateChains` and `serviceTemplateChains` fields of an access rule, is deprecated but still supported for backward compatibility. For details, see [Access Management Resource](https://docs.k0rdent.io/latest/admin/access/accessmanagement/#backward-compatibility).
 
 The kcm controllers will deliver all the `ClusterTemplate` objects across the target namespaces. As a result, the following new objects should be created:
 
@@ -220,12 +220,12 @@ Note
 1. The target `ClusterTemplate` defined as being available for the upgrade should reference the same helm chart name as the source `ClusterTemplate`. Otherwise, after the upgrade is triggered, the cluster will be removed and then recreated from scratch, even if the objects in the helm chart are the same.
 1. The target template should not affect immutable fields or any other incompatible internal objects upgrades, otherwise the upgrade will fail.
 
-- [Removing predefined templates](https://docs.k0rdent.io/v1.13.0/reference/template/template-predefined/index.md)
-- [Bring-your-own (BYO) templates](https://docs.k0rdent.io/v1.13.0/reference/template/template-byo/index.md)
-- [Templates for Amazon Web Services](https://docs.k0rdent.io/v1.13.0/reference/template/template-aws/index.md)
-- [Templates for Azure](https://docs.k0rdent.io/v1.13.0/reference/template/template-azure/index.md)
-- [Templates for Google Cloud Platform](https://docs.k0rdent.io/v1.13.0/reference/template/template-gcp/index.md)
-- [Templates for OpenStack](https://docs.k0rdent.io/v1.13.0/reference/template/template-openstack/index.md)
-- [Templates for vSphere](https://docs.k0rdent.io/v1.13.0/reference/template/template-vsphere/index.md)
-- [Templates for Remote deployments using SSH](https://docs.k0rdent.io/v1.13.0/reference/template/template-remote/index.md)
-- [Templates for KubeVirt](https://docs.k0rdent.io/v1.13.0/reference/template/template-kubevirt/index.md)
+- [Removing predefined templates](https://docs.k0rdent.io/latest/reference/template/template-predefined/index.md)
+- [Bring-your-own (BYO) templates](https://docs.k0rdent.io/latest/reference/template/template-byo/index.md)
+- [Templates for Amazon Web Services](https://docs.k0rdent.io/latest/reference/template/template-aws/index.md)
+- [Templates for Azure](https://docs.k0rdent.io/latest/reference/template/template-azure/index.md)
+- [Templates for Google Cloud Platform](https://docs.k0rdent.io/latest/reference/template/template-gcp/index.md)
+- [Templates for OpenStack](https://docs.k0rdent.io/latest/reference/template/template-openstack/index.md)
+- [Templates for vSphere](https://docs.k0rdent.io/latest/reference/template/template-vsphere/index.md)
+- [Templates for Remote deployments using SSH](https://docs.k0rdent.io/latest/reference/template/template-remote/index.md)
+- [Templates for KubeVirt](https://docs.k0rdent.io/latest/reference/template/template-kubevirt/index.md)

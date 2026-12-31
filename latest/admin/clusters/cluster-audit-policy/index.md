@@ -254,7 +254,7 @@ If you are creating custom `ClusterTemplates`, you must explicitly reference the
 
 Warning
 
-Updating `spec.auditPolicy` changes the configuration hash and triggers a rolling recreation of control plane machines. For clusters that were initially deployed with a single control plane node, this operation may cause the cluster to lose etcd quorum during the rollout, potentially resulting in a cluster outage. For mitigation steps and additional details, see [Cluster Control Plane Rollout](https://docs.k0rdent.io/v1.13.0/admin/clusters/update-cluster/#control-plane-machines-rollout).
+Updating `spec.auditPolicy` changes the configuration hash and triggers a rolling recreation of control plane machines. For clusters that were initially deployed with a single control plane node, this operation may cause the cluster to lose etcd quorum during the rollout, potentially resulting in a cluster outage. For mitigation steps and additional details, see [Cluster Control Plane Rollout](https://docs.k0rdent.io/latest/admin/clusters/update-cluster/#control-plane-machines-rollout).
 
 Additionally, you can configure the Kubernetes API server audit log backend using the following API server parameters: `audit-log-path`, `audit-log-maxage`, `audit-log-maxbackup`, `audit-log-maxsize`. When `audit-log-path` is set to `"-"`, the API server writes audit logs to standard output instead of a file. In this mode, log rotation and retention are managed externally, and the `audit-log-max*` settings do not apply.
 
