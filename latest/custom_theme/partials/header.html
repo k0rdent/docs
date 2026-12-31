@@ -1,0 +1,93 @@
+{#-
+  The standard Mirantis docs header. Copied from mkdocs-material 9.5.49, partials/header.html;
+  re-copy if the Material pin in requirements.txt moves, and reapply the changes marked
+  "docs header":
+    * The logo button holds the Mirantis wordmark and the rule, or is left out (wordmark: false).
+    * The first title topic is the product name as text, long and short forms, linked home.
+    * The repository link is rendered only when repo_link is true.
+  The text comes from extra.header in mkdocs.yml. Sizes and positions are in
+  stylesheets/header.css; the version selector, search label and Ctrl+K are in
+  javascripts/header.js. The same three files are used on every Mirantis docs site.
+-#}
+{% set h = config.extra.header or {} %}
+{% set mdt = {
+  "product": h.product | d(config.site_name),
+  "product_short": h.product_short | d(h.product | d(config.site_name)),
+  "label": h.label | d("Documentation"),
+  "label_short": h.label_short | d("Docs"),
+  "wordmark": h.wordmark | d(true),
+  "repo_link": h.repo_link | d(false),
+} %}
+{% set home = config.extra.homepage | d(nav.homepage.url, true) | url %}
+{% set class = "md-header mdt-header" %}
+{% if mdt.wordmark %}{% set class = class ~ " mdt-header--wordmark" %}{% endif %}
+{% if mdt.repo_link %}{% set class = class ~ " mdt-header--repo" %}{% endif %}
+{% if "navigation.tabs.sticky" in features %}
+  {% set class = class ~ " md-header--shadow md-header--lifted" %}
+{% elif "navigation.tabs" not in features %}
+  {% set class = class ~ " md-header--shadow" %}
+{% endif %}
+<header class="{{ class }}" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    {#- docs header: wordmark and rule -#}
+    {% if mdt.wordmark %}
+      <a href="{{ home }}" title="{{ config.site_name | e }}" class="md-header__button md-logo mdt-mark" aria-label="{{ config.site_name }}" data-md-component="logo">
+        <img class="mdt-wordmark" src="{{ 'img/mirantis-logo-horizontal-inverted-one-color.svg' | url }}" width="203" height="21.5" alt="Mirantis">
+        <span class="mdt-rule" aria-hidden="true"></span>
+      </a>
+    {% endif %}
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          {#- docs header: product name -#}
+          <a class="md-ellipsis mdt-name" href="{{ home }}" title="{{ config.site_name | e }}">
+            <span class="mdt-name--long">{{ mdt.product }} {{ mdt.label }}</span>
+            <span class="mdt-name--short">{{ mdt.product_short }} {{ mdt.label_short }}</span>
+          </a>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            {% if page.meta and page.meta.title %}
+              {{ page.meta.title }}
+            {% else %}
+              {{ page.title }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if config.extra.alternate %}
+      {% include "partials/alternate.html" %}
+    {% endif %}
+    {% if "material/search" in config.plugins %}
+      <label class="md-header__button md-icon" for="__search">
+        {% set icon = config.theme.icon.search or "material/magnify" %}
+        {% include ".icons/" ~ icon ~ ".svg" %}
+      </label>
+      {% include "partials/search.html" %}
+    {% endif %}
+    {#- docs header: repository link only when asked for -#}
+    {% if config.repo_url and mdt.repo_link %}
+      <div class="md-header__source">
+        {% include "partials/source.html" %}
+      </div>
+    {% endif %}
+  </nav>
+  {% if "navigation.tabs.sticky" in features %}
+    {% if "navigation.tabs" in features %}
+      {% include "partials/tabs.html" %}
+    {% endif %}
+  {% endif %}
+</header>
