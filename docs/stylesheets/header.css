@@ -1,0 +1,380 @@
+/* ===========================================================================
+ * The standard Mirantis docs header (the same file on every Mirantis docs site).
+ * Markup: custom_theme/partials/header.html. Behaviour: javascripts/header.js.
+ *
+ * The approved spec (header gallery, December 2026), in CSS pixels:
+ *
+ *   Bar        76px, black.
+ *   Desktop    Mirantis wordmark 21.5px tall (its letters are 21px), a 1px #757575 rule
+ *              running 7.3px above the letters' tops to 12.6px below their baseline with
+ *              18px either side, then "<Product> Documentation" in Overpass 500 with 16px
+ *              capitals on the MIRANTIS baseline. The MIRANTIS capitals are centred in the
+ *              bar: 27.5px above, 27.5px below. Header content starts 72px from the left.
+ *              Without the wordmark (k0rdent OSS) the text's own capitals are centred.
+ *   Phones     No wordmark, no rule: "<Short> Docs" with 15.2px capitals, centred. The version
+ *              selector moves into the navigation drawer. Applies wherever Material uses the
+ *              drawer (below 76.25em), so tablets get it too.
+ *   Right      Version selector and search pill centred on the bar's midline.
+ *
+ * HOW THE TEXT LANDS ON A BASELINE WITHOUT MEASURING AT RUN TIME. Overpass's capitals are
+ * 0.703125em tall, and with line-height:1 its baseline sits 0.75em below the top of the line
+ * box (measured in Chromium, 2026-12-17: (1 + ascent 0.883 - descent 0.383) / 2). So for a cap
+ * height C the font size is C / 0.703125, and to put the baseline at y the box's top goes at
+ * y - 1.0666667 C. All of it is driven by two custom properties:
+ *
+ *   --mdt-cap    the text's capital height
+ *   --mdt-base   where its baseline goes, measured from the top of the bar
+ *
+ * The script only touches --mdt-cap, and only to shrink a name that would not otherwise fit.
+ * ======================================================================== */
+
+.mdt-header {
+  --mdt-bar: 76px;
+  --mdt-cap: 16px;
+  background-color: #000;
+  color: #fff;
+}
+
+
+.mdt-header .md-header__inner {
+  height: var(--mdt-bar);
+  max-width: none;
+  padding: 0 60px;
+}
+
+/* ---- Wordmark and rule (desktop) ------------------------------------------- */
+
+.mdt-header .md-header__button.mdt-mark {
+  align-items: flex-start;
+  align-self: flex-start;
+  display: flex;
+  height: var(--mdt-bar);
+  margin: 0 0 0 12px;
+  padding: 0;
+}
+
+/* Material sets logo images to 1.2rem tall; this one is sized by the spec. The letters span
+   0.1535 to 12.641 of the file's 12.7942 height, so the image's top goes 0.258px above
+   the letters' top at 27.5px. */
+.mdt-header .md-header__button.mdt-mark img.mdt-wordmark {
+  display: block;
+  height: 21.5px;
+  margin-top: calc(var(--mdt-bar) / 2 - 10.5px - 0.258px);
+  width: auto;
+}
+
+.mdt-header .mdt-rule {
+  background: #757575;
+  display: block;
+  flex-shrink: 0;
+  height: calc(21px + 7.3px + 12.6px);
+  margin: calc(var(--mdt-bar) / 2 - 10.5px - 7.3px) 18px 0;
+  width: 1px;
+}
+
+/* ---- Product name and scrolled page title ---------------------------------- */
+
+.mdt-header .md-header__title {
+  height: var(--mdt-bar);
+  line-height: normal;
+  margin-left: 12px;
+  margin-right: 16px;
+}
+
+.mdt-header--wordmark .md-header__title {
+  margin-left: 0;
+}
+
+.mdt-header .md-header__topic {
+  align-items: flex-start;
+  height: var(--mdt-bar);
+}
+
+/* --mdt-base is worked out here, next to the text, so that when the script shrinks --mdt-cap on
+   this element the baseline follows it. Centre the text's own capitals ... */
+.mdt-header .md-header__topic > .md-ellipsis {
+  --mdt-base: calc(var(--mdt-bar) / 2 + var(--mdt-cap) / 2);
+  color: #fff;
+  display: block;
+  font-family: Overpass, var(--md-text-font-family, sans-serif), sans-serif;
+  font-size: calc(var(--mdt-cap) / 0.703125);
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1;
+  margin-top: calc(var(--mdt-base) - var(--mdt-cap) * 1.0666667);
+  /* Room for descenders inside the overflow clip; the top, and so the baseline, don't move. */
+  padding-bottom: 0.3em;
+  text-transform: none;
+}
+
+/* ... unless the wordmark is there, in which case share its baseline: 38 + 21/2 = 48.5px. */
+.mdt-header--wordmark .md-header__topic > .md-ellipsis {
+  --mdt-base: calc(var(--mdt-bar) / 2 + 10.5px);
+}
+
+.mdt-header .mdt-name {
+  text-decoration: none;
+}
+
+.mdt-header .mdt-name:hover,
+.mdt-header .mdt-name:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mdt-header .mdt-name--short {
+  display: none;
+}
+
+/* Material moves the first topic aside when the page title takes over on scroll, and the
+   version selector (which it injects there) would go with it. The script relocates the
+   selector, so here the product name only fades. */
+.mdt-header .md-header__title--active .md-header__topic:first-child {
+  opacity: 0;
+}
+
+/* ---- Right-hand side: version selector, search, repository link ------------- */
+
+.mdt-header .md-header__inner > .md-version {
+  align-items: center;
+  align-self: center;
+  display: flex;
+  flex-shrink: 0;
+  font-family: Overpass, var(--md-text-font-family, sans-serif), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  height: auto;
+  margin: 0 8px 0 24px;
+}
+
+.mdt-header .md-header__inner > .md-version .md-version__current {
+  color: #fff;
+  line-height: 24px;
+  margin-left: 0;
+  margin-right: 0;
+  top: 0;
+}
+
+[dir=ltr] .mdt-header .md-version__current::after {
+  margin-left: 8px;
+}
+
+.mdt-header .md-version__list {
+  font-size: 0.7rem;
+  top: 0;
+}
+
+/* Until the script moves it, Material's version selector sits inside the title. Keep it out of
+   sight there so it neither flashes nor takes room from the product name. */
+.mdt-header .md-header__topic .md-version {
+  display: none;
+}
+
+.mdt-header .md-header__source {
+  display: none;
+}
+
+.mdt-header--repo .md-header__source {
+  display: block;
+}
+
+/* Search: a "Search  Ctrl+K" pill that opens a centred floating panel (from the k0rdent AI
+   docs). Material's own search index, worker and results markup are untouched. */
+@media screen and (min-width: 60em) {
+  .mdt-header .md-search__inner {
+    float: none !important;
+    height: 0 !important;
+    left: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    position: fixed !important;
+    right: auto !important;
+    top: 0 !important;
+    width: 0 !important;
+  }
+  [data-md-toggle="search"]:checked ~ .mdt-header .md-search__inner {
+    height: 100% !important;
+    left: 0 !important;
+    opacity: 1 !important;
+    width: 100% !important;
+  }
+}
+
+[data-md-toggle="search"]:checked ~ .mdt-header .md-search__inner {
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-md-toggle="search"]:checked ~ .mdt-header .md-search__form,
+[data-md-toggle="search"]:checked ~ .mdt-header .md-search__output {
+  pointer-events: auto;
+}
+
+.mdt-header .md-header__button[for="__search"] {
+  align-items: center;
+  align-self: center;
+  background-color: rgba(11, 12, 15, 0.54);
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color--light);
+  display: flex;
+  gap: 0.5rem;
+  height: 1.6rem;
+  margin: 0 0.2rem;
+  padding: 0 0.5rem;
+  transition: background-color 0.25s, border-color 0.25s;
+  width: auto;
+}
+
+.mdt-header .md-header__button[for="__search"]:hover {
+  background-color: var(--md-default-bg-color--lighter);
+  color: var(--md-default-fg-color);
+}
+
+.mdt-header .md-header__button[for="__search"] .md-search__label,
+.mdt-header .md-header__button[for="__search"] .md-search__shortcut {
+  font-family: Overpass, var(--md-text-font-family, sans-serif), sans-serif;
+}
+
+.mdt-header .md-header__button[for="__search"] .md-search__label {
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.mdt-header .md-header__button[for="__search"] .md-search__shortcut {
+  background-color: var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  font-size: 0.55rem;
+  line-height: 1.1rem;
+  padding: 0 0.3rem;
+}
+
+.mdt-header .md-header__button[for="__search"] svg {
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+[data-md-toggle="search"]:checked ~ .mdt-header .md-search__form {
+  background-color: var(--md-code-bg-color);
+  border-radius: 0.8rem 0.8rem 0 0;
+  box-shadow: var(--md-shadow-z3);
+  margin: 4rem auto 0;
+  max-width: 40rem;
+}
+
+[data-md-toggle="search"]:checked ~ .mdt-header .md-search__output {
+  background-color: var(--md-code-bg-color);
+  border-radius: 0 0 0.8rem 0.8rem;
+  left: 50%;
+  max-width: 40rem;
+  top: 6.4rem;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+}
+
+/* The results list fills the panel's width and takes the panel's colour (Material gives it a
+   fixed narrower width and the page colour, which showed as a darker block on the right). */
+[data-md-toggle="search"]:checked ~ .mdt-header .md-search__scrollwrap {
+  background-color: transparent;
+  width: 100%;
+}
+
+/* Desktop: the results sit directly under the search field, so the two read as one panel. */
+@media screen and (min-width: 60em) {
+  [data-md-toggle="search"]:checked ~ .mdt-header .md-search__output {
+    top: 5.9rem;
+  }
+}
+
+[data-md-toggle="search"]:checked ~ .mdt-header .md-search__overlay {
+  backdrop-filter: blur(1px);
+}
+
+/* ---- The page under a taller bar ------------------------------------------ */
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar {
+    top: var(--mdt-bar, 76px);
+  }
+}
+
+:root {
+  --mdt-bar: 76px;
+}
+
+.md-typeset :target {
+  --md-scroll-margin: calc(var(--mdt-bar) + 1.2rem);
+}
+
+/* ---- Version selector in the navigation drawer ------------------------------ */
+
+.mdt-drawer-version {
+  display: none;
+}
+
+/* ---- Phones and tablets: wherever Material uses the drawer ------------------ */
+
+@media screen and (max-width: 76.234375em) {
+  .mdt-header {
+    --mdt-cap: 15.2px;
+  }
+  .mdt-header--wordmark .md-header__topic > .md-ellipsis {
+    --mdt-base: calc(var(--mdt-bar) / 2 + var(--mdt-cap) / 2);
+  }
+  .mdt-header .md-header__inner {
+    padding: 0 12px;
+  }
+  /* No wordmark, no rule (the art director's phone design). */
+  .mdt-header .md-header__button.mdt-mark {
+    display: none;
+  }
+  .mdt-header .md-header__title,
+  .mdt-header--wordmark .md-header__title {
+    margin-left: 8px;
+  }
+  .mdt-header .mdt-name--long {
+    display: none;
+  }
+  .mdt-header .mdt-name--short {
+    display: inline;
+  }
+  .mdt-header .md-header__inner > .md-version {
+    display: none;
+  }
+  .mdt-drawer-version {
+    display: block;
+    font-size: 0.7rem;
+    padding: 0.6rem 0.8rem;
+  }
+  .mdt-drawer-version summary {
+    cursor: pointer;
+  }
+  .mdt-drawer-version ul {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+  }
+  .mdt-drawer-version a {
+    color: inherit;
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.8rem;
+  }
+  .mdt-drawer-version a[aria-current="true"] {
+    color: var(--md-accent-fg-color);
+  }
+}
+
+@media screen and (max-width: 44.984375em) {
+  .mdt-header .md-header__button[for="__search"] .md-search__label,
+  .mdt-header .md-header__button[for="__search"] .md-search__shortcut {
+    display: none;
+  }
+  .mdt-header .md-header__button[for="__search"] {
+    background-color: transparent;
+    padding: 0 0.3rem;
+  }
+  .mdt-header .md-header__button[for="__search"] svg {
+    height: 1.2rem;
+    width: 1.2rem;
+  }
+}
