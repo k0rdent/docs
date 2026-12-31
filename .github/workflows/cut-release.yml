@@ -126,6 +126,17 @@ jobs:
           git checkout -q -b "$BRANCH"
           find .github/workflows -type f ! -name caller.yml -delete
           rm -f .github/docs-ci.yml
+          # "Edit this page" links (only on sites that set edit_uri, such as
+          # k0rdent OSS) must point at the release branch, not the default
+          # branch: a correction to a released version is a PR against that
+          # version's branch, and merging it rebuilds that version. Sites
+          # without edit_uri are untouched.
+          if grep -qE "^edit_uri:.*/edit/${GITHUB_REF_NAME}/" mkdocs.yml; then
+            sed -i -E "s|^(edit_uri:.*/edit/)${GITHUB_REF_NAME}/|\1${BRANCH}/|" mkdocs.yml
+            grep -qE "^edit_uri:.*/edit/${BRANCH}/" mkdocs.yml || {
+              echo "::error::Could not point edit_uri at $BRANCH"; exit 1; }
+            echo "edit_uri now points at $BRANCH"
+          fi
           git add -A
           git commit -q -m "Cut $BRANCH from ${GITHUB_REF_NAME}
 
