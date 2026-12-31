@@ -2,11 +2,11 @@
 
 The home of the consolidated documentation for k0rdent sponsored by Mirantis.
 
-[k0rdent Docs](https://k0rdent.github.io/docs)
+[k0rdent Docs](https://docs.k0rdent.io/)
 
-This project utilises Mkdocs with the Material theme and Mermaid for
-diagrams. Currently the docs are published using github actions on github pages
-from the branch gh-pages.
+This project uses MkDocs with the Material theme and Mermaid for diagrams, with the same theme,
+header and tooling as the Mirantis docs sites. The docs are published by GitHub Actions to GitHub
+Pages, from the `gh-pages` branch.
 
 Development is tracked under [k0rdent](https://github.com/orgs/k0rdent/projects/4) on github.
 
@@ -36,38 +36,46 @@ docs/
 
 
 
-## Setting up MKdocs and dependancies
+## Building the site locally
 
-1. Setup python Virtual Environment
-  ```bash
-    python3 -m venv ./mkdocs
-    source ./mkdocs/bin/activate
-  ```
-2. Install MkDocs
-  ```bash
-    pip install mkdocs
-  ```
-3. Install plugins
-  ```bash
-    pip install mkdocs-mermaid2-plugin
-    pip install mkdocs-material
-    pip install markdown-callouts
-  ```
+```bash
+make serve    # live preview on http://localhost:8000, reloading as you save (PORT=8001 make serve for another port)
+make build    # the same strict build CI runs (mkdocs build --strict); make check does the same
+make clean    # remove the build output and the local Python environment
+```
 
+This is the standard Makefile, the same in every Mirantis docs repo. It installs exactly what
+`requirements.txt` pins, which is what CI installs:
 
+* With [uv](https://docs.astral.sh/uv/) installed, there is nothing to set up: uv builds the
+  environment from `requirements.txt` on demand, in about a second, and caches it.
+* Without uv, the first `make serve` or `make build` creates a Python environment in `.venv` and
+  installs `requirements.txt` into it, and reinstalls whenever `requirements.txt` changes.
 
-## Run MKdocs for dev
+`make setup` still works if you're used to it: it prepares the environment straight away instead of
+on the first serve or build.
 
-- Start the live-reloading docs server.
+Use `requirements.txt` rather than installing packages by name; otherwise a page can pass locally and
+fail in CI. `--strict` turns warnings into errors: it fails on a link to a page or an anchor that
+doesn't exist.
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+Without `make`, the same thing by hand:
 
-## MKdocs Commands
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/mkdocs serve
+```
 
-- `mkdocs new [dir-name]` - Create a new project.
-- `mkdocs build` - Build the documentation site.
-- `mkdocs -h` - Print help message and exit.
+To preview in Docker instead, with no local Python at all:
 
+```bash
+make docker-serve   # builds the image from Dockerfile, then serves on http://localhost:8000
+make docker-clean   # removes the image
+```
+
+(Before the standard Makefile these were `make build`, `make run` and `make clean`; `make build` is
+now the strict build above.)
 
 
 # Documentation Standards
